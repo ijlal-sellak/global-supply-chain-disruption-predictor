@@ -1,0 +1,16 @@
+﻿# Environnements virtuels et secrets
+.env
+venv/
+env/
+__pycache__/
+*.pyc
+
+# IDE et OS
+.vscode/
+.idea/
+.DS_Store
+
+# Logs et données temporaires
+*.log
+tmp/
+data/
