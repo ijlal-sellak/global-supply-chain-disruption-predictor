@@ -5,7 +5,7 @@
 ![Pipeline Big Data — Vue simplifiée](Pipeline%20Big%20Data%20_%20Vue%20simplifi%C3%A9e.png)
 
 ## **Statut :**
-  - Livrable Semaine 1 - En cours
+  - Livrable Semaine 1 - fait
 
 ## Structure du projet
 - infra/ : Configuration Docker Compose (Spark, HDFS, Kafka)
