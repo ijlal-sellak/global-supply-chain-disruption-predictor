@@ -78,10 +78,10 @@ global-supply-chain-disruption-predictor/
 Projet académique réalisé dans le cadre du module **Big Data Plateformes & Big Data Analytics**, à l'École des Sciences de l'Information (ESI), Rabat.
 
 **Membres de l'équipe :**
-- Kawtar El-bay
-- Aya Sdour
-- Ijlal Sellak
-- Douae Oukaddi
+- Kawtar El-bay - MEMBER 4
+- Aya Sdour - MEMBER 2
+- Ijlal Sellak - MEMBER 1
+- Douae Oukaddi - MEMBER 3
 
 **Encadrante :** Pr. El Ghali Btihal
 
