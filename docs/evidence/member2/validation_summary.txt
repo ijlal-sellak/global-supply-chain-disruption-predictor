@@ -1,0 +1,15 @@
+Member 2 - DataCo Ingestion Validation
+Date: 2026-10-31
+
+Sample events: 12
+Average delay (days): -0.08333333333333333
+
+Shipping mode: Standard Class
+Events: 12
+
+Kafka topic: supply_chain_events
+Producer test: 10 messages published
+Console consumer: 10 messages received
+Python consumer: 10 messages verified
+
+Git branch: feature/kafka-ingestion

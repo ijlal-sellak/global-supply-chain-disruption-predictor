@@ -1,0 +1,13 @@
+Member 2 - Real DataCo Kafka Validation
+Date: 2026-10-31
+
+Dataset: DataCo Smart Supply Chain
+Prepared unique orders: 65752
+Late delivery risk fraction: 0.5482
+
+Kafka topic: supply_chain_real_test
+Producer published: 100 events
+Kafka partition 0 end offset: 100
+Python consumer verified: 100 messages
+
+Result: PASS
