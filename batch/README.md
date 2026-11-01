@@ -1,6 +1,7 @@
 # Module Batch - Spark SQL & KPI
 
-**Responsable :** Membre 4
+**Responsable :** Membre 4 kawtar El-bay
+
 **Objectif :** Calculer les indicateurs (KPI) sur les données archivées en Parquet.
 
 ## Commandes
