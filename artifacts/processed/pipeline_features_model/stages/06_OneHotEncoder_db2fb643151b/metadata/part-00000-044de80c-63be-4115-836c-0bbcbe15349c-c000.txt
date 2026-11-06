@@ -1,0 +1,1 @@
+{"class":"org.apache.spark.ml.feature.OneHotEncoderModel","timestamp":1794005658295,"sparkVersion":"4.3.0","uid":"OneHotEncoder_db2fb643151b","paramMap":{"inputCol":"destination_country_idx","outputCol":"destination_country_vec"},"defaultParamMap":{"dropLast":true,"handleInvalid":"error","outputCol":"OneHotEncoder_db2fb643151b__output"}}
