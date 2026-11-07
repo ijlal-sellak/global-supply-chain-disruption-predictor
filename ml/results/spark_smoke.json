@@ -1,0 +1,6 @@
+{
+  "status": "passed",
+  "spark": "4.3.0",
+  "python": "3.11.9",
+  "java": "17.0.12"
+}

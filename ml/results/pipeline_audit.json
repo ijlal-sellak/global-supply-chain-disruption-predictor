@@ -1,0 +1,205 @@
+{
+  "loadable": false,
+  "error": "An error occurred while calling o688.collectToPython.\n: org.apache.spark.SparkException: [FAILED_READ_FILE.NO_HINT] Encountered error while reading file file:///C:/Users/sdour/Documents/global-supply-chain-team/artifacts/processed/pipeline_features_model/metadata/part-00000-503557a5-9571-4521-9922-ea347b4693aa-c000.txt.  SQLSTATE: KD001\r\n\tat org.apache.spark.sql.errors.QueryExecutionErrors$.cannotReadFilesError(QueryExecutionErrors.scala:920)\r\n\tat org.apache.spark.sql.execution.datasources.v2.FileDataSourceV2$.attachFilePath(FileDataSourceV2.scala:142)\r\n\tat org.apache.spark.sql.execution.datasources.FileScanRDD$$anon$1.hasNext(FileScanRDD.scala:153)\r\n\tat scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)\r\n\tat org.apache.spark.sql.execution.SparkPlan.$anonfun$getByteArrayRdd$2(SparkPlan.scala:418)\r\n\tat org.apache.spark.rdd.RDD.$anonfun$mapPartitionsInternal$2(RDD.scala:960)\r\n\tat org.apache.spark.rdd.RDD.$anonfun$mapPartitionsInternal$2$adapted(RDD.scala:960)\r\n\tat org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:57)\r\n\tat org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:374)\r\n\tat org.apache.spark.rdd.RDD.iterator(RDD.scala:338)\r\n\tat org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)\r\n\tat org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:240)\r\n\tat org.apache.spark.scheduler.Task.run(Task.scala:147)\r\n\tat org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:903)\r\n\tat org.apache.spark.u",
+  "missing_data": [
+    "stages\\00_Imputer_3f804b02e2ab",
+    "stages\\01_StringIndexer_c0cbc57a86cf",
+    "stages\\02_StringIndexer_6cbf79976b2f",
+    "stages\\03_StringIndexer_d1bc5ff31c7f",
+    "stages\\04_StringIndexer_3decac7c6938",
+    "stages\\05_OneHotEncoder_ffc02ef487f3",
+    "stages\\06_OneHotEncoder_db2fb643151b",
+    "stages\\07_OneHotEncoder_5985b0a52e09",
+    "stages\\08_OneHotEncoder_4fde5be67d58"
+  ],
+  "metadata": [
+    {
+      "class": "org.apache.spark.ml.PipelineModel",
+      "timestamp": 1794005643314,
+      "sparkVersion": "4.3.0",
+      "uid": "PipelineModel_82b966b871e4",
+      "paramMap": {
+        "stageUids": [
+          "Imputer_3f804b02e2ab",
+          "StringIndexer_c0cbc57a86cf",
+          "StringIndexer_6cbf79976b2f",
+          "StringIndexer_d1bc5ff31c7f",
+          "StringIndexer_3decac7c6938",
+          "OneHotEncoder_ffc02ef487f3",
+          "OneHotEncoder_db2fb643151b",
+          "OneHotEncoder_5985b0a52e09",
+          "OneHotEncoder_4fde5be67d58",
+          "VectorAssembler_e01080242755"
+        ]
+      },
+      "defaultParamMap": {}
+    },
+    {
+      "class": "org.apache.spark.ml.feature.ImputerModel",
+      "timestamp": 1794005644319,
+      "sparkVersion": "4.3.0",
+      "uid": "Imputer_3f804b02e2ab",
+      "paramMap": {
+        "inputCols": [
+          "scheduled_shipping_days"
+        ],
+        "outputCols": [
+          "scheduled_shipping_days_imputed"
+        ],
+        "strategy": "mean"
+      },
+      "defaultParamMap": {
+        "missingValue": "NaN",
+        "outputCol": "Imputer_3f804b02e2ab__output",
+        "relativeError": 0.001,
+        "strategy": "mean"
+      }
+    },
+    {
+      "class": "org.apache.spark.ml.feature.StringIndexerModel",
+      "timestamp": 1794005646384,
+      "sparkVersion": "4.3.0",
+      "uid": "StringIndexer_c0cbc57a86cf",
+      "paramMap": {
+        "handleInvalid": "keep",
+        "inputCol": "shipping_mode",
+        "outputCol": "shipping_mode_idx"
+      },
+      "defaultParamMap": {
+        "handleInvalid": "error",
+        "outputCol": "StringIndexer_c0cbc57a86cf__output",
+        "stringOrderType": "frequencyDesc"
+      }
+    },
+    {
+      "class": "org.apache.spark.ml.feature.StringIndexerModel",
+      "timestamp": 1794005649118,
+      "sparkVersion": "4.3.0",
+      "uid": "StringIndexer_6cbf79976b2f",
+      "paramMap": {
+        "handleInvalid": "keep",
+        "inputCol": "destination_country",
+        "outputCol": "destination_country_idx"
+      },
+      "defaultParamMap": {
+        "handleInvalid": "error",
+        "outputCol": "StringIndexer_6cbf79976b2f__output",
+        "stringOrderType": "frequencyDesc"
+      }
+    },
+    {
+      "class": "org.apache.spark.ml.feature.StringIndexerModel",
+      "timestamp": 1794005651565,
+      "sparkVersion": "4.3.0",
+      "uid": "StringIndexer_d1bc5ff31c7f",
+      "paramMap": {
+        "handleInvalid": "keep",
+        "inputCol": "destination_region",
+        "outputCol": "destination_region_idx"
+      },
+      "defaultParamMap": {
+        "handleInvalid": "error",
+        "outputCol": "StringIndexer_d1bc5ff31c7f__output",
+        "stringOrderType": "frequencyDesc"
+      }
+    },
+    {
+      "class": "org.apache.spark.ml.feature.StringIndexerModel",
+      "timestamp": 1794005654421,
+      "sparkVersion": "4.3.0",
+      "uid": "StringIndexer_3decac7c6938",
+      "paramMap": {
+        "handleInvalid": "keep",
+        "inputCol": "market",
+        "outputCol": "market_idx"
+      },
+      "defaultParamMap": {
+        "handleInvalid": "error",
+        "outputCol": "StringIndexer_3decac7c6938__output",
+        "stringOrderType": "frequencyDesc"
+      }
+    },
+    {
+      "class": "org.apache.spark.ml.feature.OneHotEncoderModel",
+      "timestamp": 1794005656447,
+      "sparkVersion": "4.3.0",
+      "uid": "OneHotEncoder_ffc02ef487f3",
+      "paramMap": {
+        "inputCol": "shipping_mode_idx",
+        "outputCol": "shipping_mode_vec"
+      },
+      "defaultParamMap": {
+        "dropLast": true,
+        "handleInvalid": "error",
+        "outputCol": "OneHotEncoder_ffc02ef487f3__output"
+      }
+    },
+    {
+      "class": "org.apache.spark.ml.feature.OneHotEncoderModel",
+      "timestamp": 1794005658295,
+      "sparkVersion": "4.3.0",
+      "uid": "OneHotEncoder_db2fb643151b",
+      "paramMap": {
+        "inputCol": "destination_country_idx",
+        "outputCol": "destination_country_vec"
+      },
+      "defaultParamMap": {
+        "dropLast": true,
+        "handleInvalid": "error",
+        "outputCol": "OneHotEncoder_db2fb643151b__output"
+      }
+    },
+    {
+      "class": "org.apache.spark.ml.feature.OneHotEncoderModel",
+      "timestamp": 1794005661293,
+      "sparkVersion": "4.3.0",
+      "uid": "OneHotEncoder_5985b0a52e09",
+      "paramMap": {
+        "inputCol": "destination_region_idx",
+        "outputCol": "destination_region_vec"
+      },
+      "defaultParamMap": {
+        "dropLast": true,
+        "handleInvalid": "error",
+        "outputCol": "OneHotEncoder_5985b0a52e09__output"
+      }
+    },
+    {
+      "class": "org.apache.spark.ml.feature.OneHotEncoderModel",
+      "timestamp": 1794005663739,
+      "sparkVersion": "4.3.0",
+      "uid": "OneHotEncoder_4fde5be67d58",
+      "paramMap": {
+        "inputCol": "market_idx",
+        "outputCol": "market_vec"
+      },
+      "defaultParamMap": {
+        "dropLast": true,
+        "handleInvalid": "error",
+        "outputCol": "OneHotEncoder_4fde5be67d58__output"
+      }
+    },
+    {
+      "class": "org.apache.spark.ml.feature.VectorAssembler",
+      "timestamp": 1794005665885,
+      "sparkVersion": "4.3.0",
+      "uid": "VectorAssembler_e01080242755",
+      "paramMap": {
+        "handleInvalid": "keep",
+        "inputCols": [
+          "scheduled_shipping_days_imputed",
+          "shipping_mode_vec",
+          "destination_country_vec",
+          "destination_region_vec",
+          "market_vec"
+        ],
+        "outputCol": "features"
+      },
+      "defaultParamMap": {
+        "handleInvalid": "error",
+        "outputCol": "VectorAssembler_e01080242755__output"
+      }
+    }
+  ],
+  "action": "Obtain complete original fitted pipeline from its author; do not refit or reorder categories."
+}

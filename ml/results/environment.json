@@ -1,0 +1,24 @@
+{
+  "numpy": "1.24.3",
+  "matplotlib": "3.7.2",
+  "pytest": "8.3.4",
+  "reportlab": "4.4.3",
+  "status": "passed",
+  "spark": "4.3.0",
+  "python": "3.11.9",
+  "java": "17.0.12",
+  "installed_distributions": {
+    "Pillow": "10.0.0",
+    "cycler": "0.12.1",
+    "fonttools": "4.56.0",
+    "kiwisolver": "1.4.8",
+    "matplotlib": "3.7.2",
+    "numpy": "1.24.3",
+    "packaging": "23.2",
+    "pyparsing": "3.0.9",
+    "pytest": "8.3.4",
+    "python-dateutil": "2.9.0.post0",
+    "reportlab": "4.4.3",
+    "six": "1.17.0"
+  }
+}
