@@ -1,0 +1,122 @@
+{
+  "logistic_regression": {
+    "status": "passed",
+    "rows": 20,
+    "identical_predictions": true,
+    "schema": {
+      "type": "struct",
+      "fields": [
+        {
+          "name": "order_id",
+          "type": "long",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "event_id",
+          "type": "string",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "event_time",
+          "type": "timestamp",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "prediction",
+          "type": "integer",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "probability_late",
+          "type": "double",
+          "nullable": true,
+          "metadata": {}
+        }
+      ]
+    }
+  },
+  "random_forest": {
+    "status": "passed",
+    "rows": 20,
+    "identical_predictions": true,
+    "schema": {
+      "type": "struct",
+      "fields": [
+        {
+          "name": "order_id",
+          "type": "long",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "event_id",
+          "type": "string",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "event_time",
+          "type": "timestamp",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "prediction",
+          "type": "integer",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "probability_late",
+          "type": "double",
+          "nullable": true,
+          "metadata": {}
+        }
+      ]
+    }
+  },
+  "gbt": {
+    "status": "passed",
+    "rows": 20,
+    "identical_predictions": true,
+    "schema": {
+      "type": "struct",
+      "fields": [
+        {
+          "name": "order_id",
+          "type": "long",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "event_id",
+          "type": "string",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "event_time",
+          "type": "timestamp",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "prediction",
+          "type": "integer",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "probability_late",
+          "type": "double",
+          "nullable": true,
+          "metadata": {}
+        }
+      ]
+    }
+  }
+}
