@@ -124,7 +124,95 @@ Travaux prévus dans cette phase :
 - Vérification de la cohérence des données traitées.
 - Documentation des résultats et préparation des éléments du rapport.
 
-**Résultat attendu :** produire des indicateurs analytiques permettant d'étudier l'activité portuaire et de préparer les futures analyses prédictives.
+**Résultat :** produire des indicateurs analytiques permettant d'étudier l'activité portuaire et de préparer les futures analyses prédictives.
+
+
+### Semaine 3 — Préparation des données et développement des modèles prédictifs
+Objectif : préparer les données pour le Machine Learning, développer et comparer plusieurs modèles de prédiction du risque de retard de livraison, puis préparer leur intégration dans le pipeline Big Data.
+
+Cette phase est organisée autour de quatre responsabilités complémentaires.
+#### MEMBER 1 — Ijlal Sellak : Data Quality, Data Processing et Spark SQL
+Composant principal : Python, PySpark, Spark SQL et Parquet
+
+Travaux réalisés :
+- Chargement du dataset DataCo contenant 65 752 commandes et 15 colonnes.
+- Définition et validation du schéma des données.
+- Vérification des valeurs manquantes, doublons et incohérences temporelles.
+- Nettoyage des données et conservation des valeurs de retard négatives justifiées.
+- Exportation des données nettoyées au format Parquet avec compression Snappy.
+- Développement de six analyses Spark SQL portant sur les retards, pays, régions, modes d'expédition, statuts de livraison et tendances mensuelles.
+- Exportation des résultats analytiques au format CSV.
+Résultats obtenus :
+- 65 752 commandes conservées après nettoyage.
+- Aucun doublon ni valeur manquante détecté.
+- Six analyses Spark SQL réalisées.
+- Taux global de risque de retard : 54,82 %.
+Résultat : un dataset nettoyé, validé et structuré, accompagné d'indicateurs analytiques exploitables pour les étapes de Machine Learning.
+#### MEMBER 2 — Kawtar El-bay : Feature Engineering et contrat ML
+Composant principal : PySpark et Spark MLlib
+
+Travaux réalisés :
+- Définition du contrat de données pour les modèles prédictifs.
+- Identification de la variable cible late_delivery_risk.
+- Exclusion des variables susceptibles de provoquer une fuite de données (data leakage).
+- Développement du script spark/jobs/02_features.py.
+- Encodage des variables catégorielles avec StringIndexer et OneHotEncoder.
+- Préparation des variables numériques et assemblage des caractéristiques avec VectorAssembler.
+- Séparation des données en ensembles d'entraînement et de test.
+- Sauvegarde du pipeline de transformation.
+- Test de transformation d'un événement JSON simulant une entrée Kafka.
+Résultats obtenus :
+- Ensemble d'entraînement : 52 452 commandes (environ 80 %).
+- Ensemble de test : 13 300 commandes (environ 20 %).
+- Génération des vecteurs de caractéristiques destinés aux modèles Spark MLlib.
+Résultat : un pipeline de Feature Engineering permettant de transformer les données nettoyées en caractéristiques exploitables par les algorithmes de Machine Learning.
+#### MEMBER 3 — Aya Sdour : Entraînement et comparaison des modèles Machine Learning
+Composant principal : Apache Spark MLlib
+
+Travaux réalisés :
+- Chargement et validation des ensembles d'entraînement et de test au format Parquet.
+- Vérification de la variable cible et des vecteurs de 196 caractéristiques.
+- Vérification de l'absence de chevauchement entre les commandes d'entraînement et de test.
+- Développement et entraînement de trois modèles de classification supervisée :
+  - Logistic Regression.
+  - Random Forest.
+  - Gradient-Boosted Trees (GBT).
+- Évaluation des performances avec les métriques Accuracy, Precision, Recall, F1-score et AUC.
+- Comparaison des performances et des coûts d'entraînement.
+- Sélection du modèle Random Forest selon le protocole d'évaluation.
+- Sauvegarde, rechargement et validation des modèles entraînés.
+- Préparation des modèles pour leur future intégration dans le pipeline de prédiction en streaming.
+##### Résultats obtenus :
+- Trois modèles entraînés et comparés.
+- Random Forest sélectionné pour son compromis entre F1-score et rappel de la classe positive.
+- Modèles sauvegardés et testés sur des données prétraitées.
+Résultat : une première chaîne prédictive fonctionnelle avec Spark MLlib, capable d'estimer le risque de retard de livraison à partir de données structurées.
+#### MEMBER 4 — Douae Oukaddi : Évaluation des modèles et préparation de l'intégration
+Composant principal : Spark MLlib et évaluation prédictive
+
+Travaux réalisés :
+- Analyse des performances des modèles de classification.
+- Étude des matrices de confusion.
+- Comparaison des prédictions et identification des erreurs de classification.
+- Analyse du compromis entre faux positifs et faux négatifs.
+- Vérification de la sauvegarde et du rechargement des modèles.
+- Réalisation de tests d'inférence sur les données prétraitées.
+- Préparation du contrat de sortie des prédictions pour la semaine 4.
+- Définition des champs nécessaires à la traçabilité des prédictions.
+- Identification des contraintes techniques liées à l'intégration en streaming.
+Contrat de sortie prévu :
+- order_id : identifiant de la commande.
+- event_id : identifiant de l'événement.
+- event_time : horodatage de l'événement.
+- prediction : classe prédite (0 ou 1).
+- probability_late : score estimé du risque de retard.
+### Résultat : une évaluation comparative des modèles et une préparation du contrat d'inférence nécessaire à leur future connexion avec Kafka et PostgreSQL.
+##### Bilan de la semaine 3
+Cette troisième semaine a permis de passer de la préparation des données au développement d'une première solution prédictive.
+
+Les principaux livrables comprennent un dataset nettoyé au format Parquet, un pipeline de Feature Engineering, trois modèles de classification entraînés, une comparaison de leurs performances et un contrat d'inférence.
+
+Le modèle Random Forest a été retenu pour la suite du projet. L'intégration complète entre Kafka, le prétraitement, les modèles prédictifs, PostgreSQL et le dashboard reste à réaliser durant les prochaines phases. Une difficulté concernant des artefacts manquants du pipeline de prétraitement devra également être résolue avant la validation complète de l'inférence en streaming.
 
 #### Contrat de données commun
 
