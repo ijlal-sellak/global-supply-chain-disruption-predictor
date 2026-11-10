@@ -1,0 +1,19 @@
+{
+  "read": 2,
+  "validated": 2,
+  "rejected": 0,
+  "enqueued": 2,
+  "confirmed": 0,
+  "delivery_errors": 2,
+  "enqueue_errors": 0,
+  "retries": 0,
+  "pending": 0,
+  "interrupted": false,
+  "dry_run": false,
+  "topic": "unavailable",
+  "duration_seconds": 4.1560000000026776,
+  "confirmed_per_second": 0.0,
+  "requested_rate": 0.0,
+  "fatal_error": null,
+  "status": "failed"
+}

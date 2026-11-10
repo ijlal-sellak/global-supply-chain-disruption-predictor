@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DataCo order event v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "order_id",
+    "event_id",
+    "event_time",
+    "ingestion_time",
+    "order_time",
+    "shipping_time",
+    "actual_shipping_days",
+    "scheduled_shipping_days",
+    "delay_days",
+    "delay_hours",
+    "late_delivery_risk",
+    "delivery_status",
+    "shipping_mode",
+    "destination_country",
+    "destination_region",
+    "market"
+  ],
+  "properties": {
+    "order_id": {
+      "type": "string",
+      "pattern": "^[0-9]+$"
+    },
+    "event_id": {
+      "type": "string",
+      "pattern": "^dataco-order-[0-9]+$"
+    },
+    "event_time": {
+      "type": "string",
+      "minLength": 19,
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
+    },
+    "order_time": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
+    },
+    "shipping_time": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
+    },
+    "ingestion_time": {
+      "type": "string",
+      "minLength": 20,
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|\\+00:00)$"
+    },
+    "actual_shipping_days": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "scheduled_shipping_days": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "delay_days": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "delay_hours": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "late_delivery_risk": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "enum": [
+        0,
+        1,
+        null
+      ]
+    },
+    "delivery_status": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "shipping_mode": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "destination_country": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "destination_region": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "market": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "source"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "source": {
+          "const": "dataco-historical-replay"
+        }
+      }
+    }
+  }
+}
