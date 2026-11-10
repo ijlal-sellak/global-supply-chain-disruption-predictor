@@ -1,0 +1,12 @@
+{
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "packages": {
+    "pandas": "2.0.3",
+    "confluent-kafka": "2.16.1",
+    "jsonschema": "4.23.0",
+    "pytest": "8.3.4"
+  },
+  "kafka_image": "apache/kafka:4.4.0",
+  "spark": "4.3.0"
+}

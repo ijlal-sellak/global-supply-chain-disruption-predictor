@@ -287,3 +287,14 @@ Projet académique réalisé dans le cadre du module **Big Data Plateformes & Bi
 ---
 
 *Projet académique — Année universitaire 2026–2027.*
+
+## Semaine 4 — Membre 2 — Aya Sdour : ingestion Kafka fiable
+
+Le producteur DataCo existant conserve les champs consommés par Spark et ajoute validation JSON Schema, rejets sans données personnelles, confirmations de livraison, statistiques, retries bornés et arrêt contrôlé. Une infrastructure Kafka isolée permet les tests indépendants de l'orchestration partagée.
+
+- [Installation, commandes CMD et tests](ingestion/WEEK4.md)
+- [Contrat Kafka finalisé](docs/data_contract_member2.md)
+- [Rapport et résultats semaine 4](docs/week4_member2_aya_sdour.md)
+- [Preuves techniques](docs/evidence/week4_member2/)
+
+Démonstration sans broker : `python -m ingestion.producer --input ingestion/fixtures/synthetic_events.csv --dry-run --rate 0 --max-events 4`.

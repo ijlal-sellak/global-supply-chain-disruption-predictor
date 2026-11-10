@@ -1,0 +1,129 @@
+{
+  "status": "passed",
+  "spark": "4.3.0",
+  "rows": 2,
+  "schema_source": "streaming/schema.py::EVENT_SCHEMA (unchanged)",
+  "transformations": "streaming/transformations.py::clean_events (unchanged)",
+  "fixture": "synthetic; not a Kafka streaming deployment",
+  "nulls_preserved": true,
+  "additional_metadata_ignored": true,
+  "columns": [
+    "order_id",
+    "order_time",
+    "shipping_time",
+    "actual_shipping_days",
+    "scheduled_shipping_days",
+    "late_delivery_risk",
+    "delivery_status",
+    "shipping_mode",
+    "destination_country",
+    "destination_region",
+    "market",
+    "event_id",
+    "event_time",
+    "delay_days",
+    "delay_hours",
+    "ingestion_time"
+  ],
+  "schema": {
+    "type": "struct",
+    "fields": [
+      {
+        "name": "order_id",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "order_time",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "shipping_time",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "actual_shipping_days",
+        "type": "double",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "scheduled_shipping_days",
+        "type": "double",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "late_delivery_risk",
+        "type": "integer",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "delivery_status",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "shipping_mode",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "destination_country",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "destination_region",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "market",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "event_id",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "event_time",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "delay_days",
+        "type": "double",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "delay_hours",
+        "type": "double",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "ingestion_time",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      }
+    ]
+  }
+}
