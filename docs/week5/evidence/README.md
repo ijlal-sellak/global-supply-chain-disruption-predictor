@@ -20,6 +20,8 @@ préparé antérieur qui ne publie que des agrégats et empreintes.
 | Kafka test inaccessible | [10](10_kafka.png) | [JSON](kafka_result.json) |
 | Kafka équipe inaccessible | [11](11_kafka_team.png) | [JSON](kafka_team_result.json) |
 | Périmètre, secrets, fichiers préservés | [12](12_final_review.png) | [JSON](12_final_review.json) |
+| Commit d'implémentation | [13](13_commit.png) | [JSON](13_commit.json) |
+| Push de l'implémentation | [14](14_push.png) | [JSON](14_push.json) |
 
 Les codes 1 des étapes 05 et 06 sont attendus : le validateur signale la présence
 de rejets. Les codes 1 des étapes 10 et 11 indiquent un blocage réel de connexion,

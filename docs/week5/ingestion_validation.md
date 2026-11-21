@@ -106,11 +106,18 @@ CSV brut DataCo (absent localement).
 ## Captures pour le rapport
 
 L'[index des preuves](evidence/README.md) relie chaque étape à sa capture et sa
-sortie structurée. Les fichiers `evidence/01_*.json` à `evidence/12_*.json` enregistrent les étapes
+sortie structurée. Les fichiers `evidence/01_*.json` à `evidence/14_*.json` enregistrent les étapes
 observées. Les pages HTML correspondantes affichent ces sorties sans les inventer.
 Leurs captures PNG sont produites par Edge headless : captures des documents de
 preuve, pas photographies du terminal. `week5_evidence --render` prépare les pages
 et `week5_evidence --capture` capture celles qui n'ont pas déjà de PNG.
+
+## Livraison Git
+
+Commit d'implémentation : `e257452d44bbeda448888e2ad472ce979ea69971`, poussé avec
+succès vers `origin/feature/member2-week5`. Les preuves 13 et 14 enregistrent ce
+commit et ce push. Un commit documentaire suivant ajoute ces dernières captures.
+Branche `main` inchangée, aucune fusion ni Pull Request créée.
 
 ---
 
