@@ -1,4 +1,120 @@
-# Semaine 5 — audit et blocages du Membre 2
+# Semaine 5 — intégration et validation du Membre 2
+
+## Rectification de l'audit initial
+
+La recherche élargie a retrouvé `C:/Users/sdour/Documents/global-supply-chain-team`,
+au commit `ffab115544ab011ad086d3f7e403722943dc2099`. Le blocage initial relatif aux
+scripts absents est levé. Le texte initial est conservé en fin de document à titre
+historique ; les résultats ci-dessous décrivent le travail achevé dans la branche
+`feature/member2-week5`.
+
+## Préservation et provenance
+
+La copie de semaine 4 n'a pas été modifiée. Import sélectif dans cette branche des
+scripts du Membre 2, du schéma JSON, des requirements, des fixtures et des tests
+de semaine 4. Aucun merge ni import des fichiers de Spark, infra, HDFS, ML,
+PostgreSQL ou Dashboard. Le schéma JSON, la préparation et les tests antérieurs
+sont conservés à l'identique. Les empreintes de référence sont dans
+`evidence/source_audit.json`. Le CSV préparé de 10,6 Mo est lu à sa source ; il
+n'est pas copié ni ajouté à Git. Aucun `.env` ni secret ajouté.
+
+## Changements fonctionnels
+
+- `contract.py` : motifs précis pour les champs manquants, cohérence des dates et
+  des délais, sans changement de noms/types du payload historique.
+- `validate_events.py` : lecture CSV/JSONL, rejets par ligne, doublons exacts ou
+  conflictuels, fichiers acceptés/rejetés distincts. Refus d'écraser les sorties.
+- `producer.py` : CSV historique et JSONL strict, `--deduplicate` optionnel,
+  vérification du nombre d'accusés de réception. Conservation des retries,
+  backoff, idempotence, `acks=all`, arrêt signal/fichier et flush borné.
+- `week5_samples.py` : 100 événements synthétiques distincts, six invalides et
+  trois lignes pour les doublons, graine 42. Aucune donnée personnelle.
+- `week5_integration.py` : topic de test imposé, offsets de départ/fin, comparaison
+  des IDs attendus/reçus, doublons, pertes, intrus, clés et schéma. Aucun arrêt,
+  redémarrage, suppression de topic ou changement de configuration du cluster.
+- `week5_audit.py` : audit en lecture seule du CSV préparé et comparaison statique
+  des types Spark. `week5_evidence.py` : commandes, sorties, codes et captures.
+- `tests/test_ingestion_week5.py` complète les tests de semaine 4 inchangés.
+
+Les options `--input`, `--topic`, `--broker`/`--bootstrap-servers`,
+`--limit`/`--max-events`, `--rate`, `--dry-run`, `--retries`, `--backoff`,
+`--delivery-timeout`, `--rejects`, `--stats`, `--stop-file` sont conservées.
+`--seed` appartient au générateur de fixtures : le producteur ne fait aucune
+sélection aléatoire. `--limit 0` ne traite rien ; la limite compte les rejets.
+
+## Résultats réellement obtenus
+
+| Vérification | Résultat |
+| --- | --- |
+| Pytest semaine 4 + semaine 5 | PASS : 67 tests, 15,08 s |
+| CSV préparé historique | PASS : 65 752 lus et acceptés, 0 rejet |
+| Compatibilité statique Spark | PASS : 16 champs, aucun écart |
+| Fixtures valides | PASS : 100 acceptés, IDs distincts |
+| Fixtures invalides | PASS : 6/6 rejetés ; code 1 attendu |
+| Doublons | PASS : 1 accepté, 2 rejetés (exact et conflit) |
+| Dry-run JSONL | PASS : 100 validés, 0 publication, 0 rejet |
+| Docker | BLOQUÉ : `docker ps` sans réponse sous 20 s, même hors bac à sable |
+| Kafka 127.0.0.1:19092 et :9094 | BLOQUÉ : échec de transport à la lecture des métadonnées |
+| Revue Git et préservation | PASS : périmètre Membre 2, empreintes source inchangées, aucun secret détecté ni fichier > 1 Mo |
+
+La publication réelle n'a donc pas démarré. Aucun topic créé, aucun message
+publié/consommé et aucun offset réel validé en semaine 5. Les résultats des semaines
+précédentes ne sont pas présentés comme des résultats de cette exécution.
+Le test d'intégration est prêt à relancer lorsque Kafka sera disponible.
+
+## Commandes reproductibles
+
+Depuis la racine, avec Python et les dépendances d'ingestion installés :
+
+```powershell
+python -m pip install -r ingestion/requirements-dev.txt
+$env:PYTEST_DISABLE_PLUGIN_AUTOLOAD = '1'
+python -m pytest -q tests
+python -m ingestion.week5_samples --output tmp/week5/new-fixtures --seed 42
+python -m ingestion.validate_events --input ingestion/fixtures/week5/valid_100.jsonl --accepted tmp/week5/new-accepted.jsonl --rejected tmp/week5/new-rejected.jsonl
+python -m ingestion.producer --input ingestion/fixtures/week5/valid_100.jsonl --dry-run --rate 0 --deduplicate --max-events 100
+python -m ingestion.week5_integration --bootstrap-servers 127.0.0.1:19092 --input ingestion/fixtures/week5/valid_100.jsonl --output tmp/week5/new-kafka-result.json
+git diff --check
+```
+
+Ne pas lancer l'ancien test semaine 4 qui arrête/redémarre son broker : la suite
+semaine 5 ne touche pas au cycle de vie des services. Choisir des chemins de sortie
+nouveaux à chaque validation/intégration afin de conserver les preuves précédentes.
+
+L'exécution présente utilise Python 3.12 et `tmp/week5-venv`, créé avec
+`--system-site-packages`, sans modifier l'installation globale. Installation locale
+de pytest 8.4.2 et confluent-kafka 2.16.2 ; les dépendances pandas/jsonschema déjà
+présentes sont réutilisées. Un premier téléchargement a expiré, puis la reprise
+avec `pip --timeout 120` a réussi. Les commandes exactes exécutées et leurs sorties
+figurent dans les fichiers JSON numérotés d'`evidence/`.
+
+## Intégration Membre 3 et limites
+
+Schéma et transformations Spark inspectés à la source, sans modification. Le topic
+de production reste `supply_chain_events`, le broker Docker interne `kafka:9092`,
+et le port hôte de la configuration d'équipe `9094`. Le broker de test semaine 4
+est configuré sur `19092`. Les conversions de timestamps et le filtrage des IDs
+attendus par Spark sont conservés. Aucun test Spark/HDFS/PostgreSQL/Dashboard réel
+n'a été lancé. La comparaison AST n'est pas une preuve d'intégration runtime.
+
+Déduplication en mémoire uniquement, pas de checkpoint producteur. Le rejeu après
+redémarrage peut republier les mêmes IDs. Un producteur concurrent sur le topic
+de test fait échouer la comparaison des offsets/IDs, sans suppression de ses
+messages. Les fixtures synthétiques ne remplacent pas un nouveau contrôle du
+CSV brut DataCo (absent localement).
+
+## Captures pour le rapport
+
+L'[index des preuves](evidence/README.md) relie chaque étape à sa capture et sa
+sortie structurée. Les fichiers `evidence/01_*.json` à `evidence/12_*.json` enregistrent les étapes
+observées. Les pages HTML correspondantes affichent ces sorties sans les inventer.
+Leurs captures PNG sont produites par Edge headless : captures des documents de
+preuve, pas photographies du terminal. `week5_evidence --render` prépare les pages
+et `week5_evidence --capture` capture celles qui n'ont pas déjà de PNG.
+
+---
+
+## Historique : premier audit limité au squelette (constat dépassé)
 
 Date : 21 novembre 2026.
 

@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><style>body{font:17px Consolas,monospace;background:#f4f6fa;color:#172334;padding:30px;}h1{font:28px Segoe UI}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:22px;}</style><h1>Semaine 5 — 04_validation_valid.json</h1><p>Sortie réelle de commande — document de preuve, sans reconstitution du terminal.</p><pre>{
+  &quot;exit_code&quot;: 0,
+  &quot;command&quot;: [
+    &quot;tmp/week5-venv/Scripts/python.exe&quot;,
+    &quot;-m&quot;,
+    &quot;ingestion.validate_events&quot;,
+    &quot;--input&quot;,
+    &quot;ingestion/fixtures/week5/valid_100.jsonl&quot;,
+    &quot;--accepted&quot;,
+    &quot;tmp/week5/accepted.jsonl&quot;,
+    &quot;--rejected&quot;,
+    &quot;tmp/week5/rejected.jsonl&quot;
+  ],
+  &quot;captured_utc&quot;: &quot;2026-11-21T13:38:46.069347+00:00&quot;
+}
+
+STDOUT
+{
+  &quot;read&quot;: 100,
+  &quot;accepted&quot;: 100,
+  &quot;rejected&quot;: 0
+}
+STDERR</pre>

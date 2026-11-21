@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "stdout": "...................................................................      [100%]\n67 passed in 15.08s\n",
+  "stderr": "",
+  "command": [
+    "tmp/week5-venv/Scripts/python.exe",
+    "-m",
+    "pytest",
+    "-q",
+    "tests"
+  ],
+  "captured_utc": "2026-11-21T13:40:05.761685+00:00"
+}
