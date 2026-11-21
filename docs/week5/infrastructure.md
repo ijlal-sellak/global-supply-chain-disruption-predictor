@@ -652,27 +652,103 @@ Ces améliorations permettraient de renforcer la fiabilité et l'automatisation 
 
 
 
-\## 10. Conclusion
+
+
+\## Validation complémentaire — Healthchecks et JDBC
 
 
 
-Au cours de cette cinquième semaine, mon travail du Membre 1 a porté sur la validation, la stabilisation et l'amélioration de l'orchestration de l'infrastructure Big Data.
+\### Healthchecks Docker
 
 
 
-Les tests ont confirmé le fonctionnement de Docker Compose, Hadoop HDFS, Apache Kafka, Apache Spark et PostgreSQL.
+Des healthchecks ont été ajoutés pour Kafka, Spark Master et les deux Spark Workers.
 
 
 
-Le redémarrage contrôlé des huit conteneurs a permis de vérifier la persistance des données Kafka, HDFS et PostgreSQL.
+\- Kafka : vérification des API du broker sur le port 9092.
+
+\- Spark Master : vérification de la connexion TCP sur le port 7077.
+
+\- Spark Workers : vérification de la présence du processus Worker.
+
+\- PostgreSQL : contrôle existant avec `pg\_isready`.
+
+\- HDFS : contrôles de santé fournis par les images Hadoop.
 
 
 
-Les dépendances des Spark Workers ont été améliorées et la configuration Docker Compose a été validée.
+\*\*Résultat :\*\* les huit conteneurs Docker affichent le statut `healthy`.
 
 
 
-L'infrastructure est opérationnelle pour poursuivre les travaux d'intégration et de traitement des données du projet Global Supply Chain Disruption Predictor.
+Les dépendances des Spark Workers utilisent désormais `condition: service\_healthy` pour attendre que le Spark Master soit prêt.
+
+
+
+\### Validation JDBC Spark vers PostgreSQL
+
+
+
+Un script de test `streaming/test\_week5\_jdbc.py` a été exécuté avec Spark 3.5.6 et le pilote PostgreSQL JDBC 42.7.4.
+
+
+
+\*\*Commande de validation :\*\*
+
+
+
+```cmd
+
+docker compose --env-file ..\\.env exec -u 0 -e HADOOP\_USER\_NAME=root spark-master spark-submit --master local\[1] --conf spark.jars.ivy=/tmp/.ivy2 --packages org.postgresql:postgresql:42.7.4 /opt/supply-chain/streaming/test\_week5\_jdbc.py
+
+```
+
+
+
+\*\*Résultats :\*\*
+
+
+
+\- Connexion JDBC à PostgreSQL : PASS
+
+\- Lecture de la table `public.infra\_week5\_test` : PASS
+
+\- Nombre de lignes retournées : 1
+
+\- Arrêt normal du SparkContext : PASS
+
+
+
+\### Incident résolu — Identité Linux du conteneur Spark
+
+
+
+L'exécution initiale du test JDBC a échoué avec une erreur `KerberosAuthException`.
+
+
+
+Le diagnostic a révélé que l'UID 1001 du conteneur Spark Master n'était pas associé à un nom d'utilisateur Linux.
+
+
+
+Pour le test, l'exécution de `spark-submit` avec l'utilisateur `root` (UID 0) et `HADOOP\_USER\_NAME=root` a permis de contourner le problème.
+
+
+
+Cette solution concerne uniquement la commande de validation. Une correction permanente de l'identité du conteneur reste une amélioration possible.
+
+
+
+\### 10. Conclusion
+
+
+
+Les tests d'infrastructure, de connectivité, de persistance et de lecture JDBC sont validés.
+
+
+
+Le périmètre technique de la semaine 5 pour le Membre 1 est terminé.
 
 
 
