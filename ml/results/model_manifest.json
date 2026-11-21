@@ -1,0 +1,162 @@
+[
+  {
+    "path": "ml\\models\\gbt\\data\\._SUCCESS.crc",
+    "bytes": 8,
+    "sha256": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d"
+  },
+  {
+    "path": "ml\\models\\gbt\\data\\.part-00000-e7e00389-d58f-41e9-8739-cb22b74973e4-c000.snappy.parquet.crc",
+    "bytes": 360,
+    "sha256": "0339ba42b7ebd60f3618651779d75727148aa07f87f11c1acb6a9ef7d5f53f0a"
+  },
+  {
+    "path": "ml\\models\\gbt\\data\\_SUCCESS",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "ml\\models\\gbt\\data\\part-00000-e7e00389-d58f-41e9-8739-cb22b74973e4-c000.snappy.parquet",
+    "bytes": 45027,
+    "sha256": "6cdd2fd2ee82f9211d5cbb833ef09185dc69c93ad0b05d8590c49aa2dbf6ae06"
+  },
+  {
+    "path": "ml\\models\\gbt\\metadata\\._SUCCESS.crc",
+    "bytes": 8,
+    "sha256": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d"
+  },
+  {
+    "path": "ml\\models\\gbt\\metadata\\.part-00000-1ef64687-bcf5-4354-af0e-107dc592572b-c000.txt.crc",
+    "bytes": 16,
+    "sha256": "4cb575a6bdad93fdf22163789eeca0a8f9a0d4f263142db07646b1effd555b27"
+  },
+  {
+    "path": "ml\\models\\gbt\\metadata\\_SUCCESS",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "ml\\models\\gbt\\metadata\\part-00000-1ef64687-bcf5-4354-af0e-107dc592572b-c000.txt",
+    "bytes": 828,
+    "sha256": "8c2e41f574c2f0dc53c2c5284694148c8656b229f0e1050b50d7627805714125"
+  },
+  {
+    "path": "ml\\models\\gbt\\treesMetadata\\._SUCCESS.crc",
+    "bytes": 8,
+    "sha256": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d"
+  },
+  {
+    "path": "ml\\models\\gbt\\treesMetadata\\.part-00000-6a7ed760-04a1-43f5-a5cf-df7f30421424-c000.snappy.parquet.crc",
+    "bytes": 44,
+    "sha256": "1c5025192eea3a1daacfdf157ef0322e21a51be38c60511d3d0bbfc388107eba"
+  },
+  {
+    "path": "ml\\models\\gbt\\treesMetadata\\_SUCCESS",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "ml\\models\\gbt\\treesMetadata\\part-00000-6a7ed760-04a1-43f5-a5cf-df7f30421424-c000.snappy.parquet",
+    "bytes": 4483,
+    "sha256": "938eef3d5b5134643815abd64ce1b26274e3e48de71cb358ad23ebed26626cc6"
+  },
+  {
+    "path": "ml\\models\\logistic_regression\\data\\._SUCCESS.crc",
+    "bytes": 8,
+    "sha256": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d"
+  },
+  {
+    "path": "ml\\models\\logistic_regression\\data\\.part-00000-4ff905ca-5ca0-45cb-82be-9b532f99ed21-c000.snappy.parquet.crc",
+    "bytes": 60,
+    "sha256": "6b8a1e5a0ea1262de262e8fdf02dc8adc35821fd8d413d93ae1774fce4af8f76"
+  },
+  {
+    "path": "ml\\models\\logistic_regression\\data\\_SUCCESS",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "ml\\models\\logistic_regression\\data\\part-00000-4ff905ca-5ca0-45cb-82be-9b532f99ed21-c000.snappy.parquet",
+    "bytes": 6254,
+    "sha256": "7246320d3d9276635b9c10e2cd0157f218e579405e256a95abb78ca0176dad18"
+  },
+  {
+    "path": "ml\\models\\logistic_regression\\metadata\\._SUCCESS.crc",
+    "bytes": 8,
+    "sha256": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d"
+  },
+  {
+    "path": "ml\\models\\logistic_regression\\metadata\\.part-00000-45ba505a-36e4-4ae0-997e-1c73a21165b4-c000.txt.crc",
+    "bytes": 16,
+    "sha256": "d11140cf79983e7bed3106937e50cde01ac998b1503e562e86eb028dd899d7d3"
+  },
+  {
+    "path": "ml\\models\\logistic_regression\\metadata\\_SUCCESS",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "ml\\models\\logistic_regression\\metadata\\part-00000-45ba505a-36e4-4ae0-997e-1c73a21165b4-c000.txt",
+    "bytes": 637,
+    "sha256": "d7491518bd1ba4ad46f050a90c5cf4a65f47aef9fca7610b6934d8b7e91f8475"
+  },
+  {
+    "path": "ml\\models\\random_forest\\data\\._SUCCESS.crc",
+    "bytes": 8,
+    "sha256": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d"
+  },
+  {
+    "path": "ml\\models\\random_forest\\data\\.part-00000-d80aaef4-7e3f-47e2-8089-150acfedab7f-c000.snappy.parquet.crc",
+    "bytes": 352,
+    "sha256": "50c32d986ed734e634d96529713913d1a7dd1172160fd285ffacfecea2573aab"
+  },
+  {
+    "path": "ml\\models\\random_forest\\data\\_SUCCESS",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "ml\\models\\random_forest\\data\\part-00000-d80aaef4-7e3f-47e2-8089-150acfedab7f-c000.snappy.parquet",
+    "bytes": 43822,
+    "sha256": "03460e95798adb53472f34a6b2d4ff9802690d30ba6193a76c0723206c42c975"
+  },
+  {
+    "path": "ml\\models\\random_forest\\metadata\\._SUCCESS.crc",
+    "bytes": 8,
+    "sha256": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d"
+  },
+  {
+    "path": "ml\\models\\random_forest\\metadata\\.part-00000-50a2a787-ae62-4410-83d3-9e152f6d5767-c000.txt.crc",
+    "bytes": 16,
+    "sha256": "15436303b780a687cb3f7144ddd87dac6133433a6e08045936c46ea691ffc1eb"
+  },
+  {
+    "path": "ml\\models\\random_forest\\metadata\\_SUCCESS",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "ml\\models\\random_forest\\metadata\\part-00000-50a2a787-ae62-4410-83d3-9e152f6d5767-c000.txt",
+    "bytes": 820,
+    "sha256": "cebad3f5741fa6940a4faf8e304c901d41661e2c45ab8c392520f1787d19bf33"
+  },
+  {
+    "path": "ml\\models\\random_forest\\treesMetadata\\._SUCCESS.crc",
+    "bytes": 8,
+    "sha256": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d"
+  },
+  {
+    "path": "ml\\models\\random_forest\\treesMetadata\\.part-00000-e4e33b2c-d32c-4b64-9cb4-e4cc2472277d-c000.snappy.parquet.crc",
+    "bytes": 64,
+    "sha256": "a6d33e265b0773f88fa8d8e24477385c3868697afdf8afd8d9072952ab58a4c2"
+  },
+  {
+    "path": "ml\\models\\random_forest\\treesMetadata\\_SUCCESS",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "ml\\models\\random_forest\\treesMetadata\\part-00000-e4e33b2c-d32c-4b64-9cb4-e4cc2472277d-c000.snappy.parquet",
+    "bytes": 6839,
+    "sha256": "d55de4c2b5cbad76b063485ce4f13e20028e9531af8af7a1b987d07196eaa94e"
+  }
+]

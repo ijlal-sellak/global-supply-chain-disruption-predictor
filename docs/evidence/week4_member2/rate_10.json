@@ -1,0 +1,19 @@
+{
+  "read": 100,
+  "validated": 100,
+  "rejected": 0,
+  "enqueued": 100,
+  "confirmed": 100,
+  "delivery_errors": 0,
+  "enqueue_errors": 0,
+  "retries": 0,
+  "pending": 0,
+  "interrupted": false,
+  "dry_run": false,
+  "topic": "aya_w4_b832e53c08_rate10",
+  "duration_seconds": 10.985000000000582,
+  "confirmed_per_second": 9.103322712789685,
+  "requested_rate": 10.0,
+  "fatal_error": null,
+  "status": "completed"
+}

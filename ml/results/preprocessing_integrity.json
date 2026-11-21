@@ -1,0 +1,83 @@
+{
+  "metadata_checksums": [
+    {
+      "path": "artifacts\\processed\\pipeline_features_model\\metadata\\part-00000-503557a5-9571-4521-9922-ea347b4693aa-c000.txt",
+      "crlf_count": 1,
+      "checksum_matches": false,
+      "lf_normalized_checksum_matches": true
+    },
+    {
+      "path": "artifacts\\processed\\pipeline_features_model\\stages\\00_Imputer_3f804b02e2ab\\metadata\\part-00000-139fe825-5ab6-4d46-a83e-221bc7d96f64-c000.txt",
+      "crlf_count": 1,
+      "checksum_matches": false,
+      "lf_normalized_checksum_matches": true
+    },
+    {
+      "path": "artifacts\\processed\\pipeline_features_model\\stages\\01_StringIndexer_c0cbc57a86cf\\metadata\\part-00000-986556df-732d-4c50-b63d-7d101ca44ead-c000.txt",
+      "crlf_count": 1,
+      "checksum_matches": false,
+      "lf_normalized_checksum_matches": true
+    },
+    {
+      "path": "artifacts\\processed\\pipeline_features_model\\stages\\02_StringIndexer_6cbf79976b2f\\metadata\\part-00000-3db76f61-e808-4936-a36b-033ff41a3082-c000.txt",
+      "crlf_count": 1,
+      "checksum_matches": false,
+      "lf_normalized_checksum_matches": true
+    },
+    {
+      "path": "artifacts\\processed\\pipeline_features_model\\stages\\03_StringIndexer_d1bc5ff31c7f\\metadata\\part-00000-9e14956f-fdd4-47f7-8f34-67956522a502-c000.txt",
+      "crlf_count": 1,
+      "checksum_matches": false,
+      "lf_normalized_checksum_matches": true
+    },
+    {
+      "path": "artifacts\\processed\\pipeline_features_model\\stages\\04_StringIndexer_3decac7c6938\\metadata\\part-00000-cc643239-ac13-43dc-882a-2b4ee89a0754-c000.txt",
+      "crlf_count": 1,
+      "checksum_matches": false,
+      "lf_normalized_checksum_matches": true
+    },
+    {
+      "path": "artifacts\\processed\\pipeline_features_model\\stages\\05_OneHotEncoder_ffc02ef487f3\\metadata\\part-00000-92f67989-8b4c-4242-80ec-bcd5ab11a3ba-c000.txt",
+      "crlf_count": 1,
+      "checksum_matches": false,
+      "lf_normalized_checksum_matches": true
+    },
+    {
+      "path": "artifacts\\processed\\pipeline_features_model\\stages\\06_OneHotEncoder_db2fb643151b\\metadata\\part-00000-044de80c-63be-4115-836c-0bbcbe15349c-c000.txt",
+      "crlf_count": 1,
+      "checksum_matches": false,
+      "lf_normalized_checksum_matches": true
+    },
+    {
+      "path": "artifacts\\processed\\pipeline_features_model\\stages\\07_OneHotEncoder_5985b0a52e09\\metadata\\part-00000-81454d9e-a4b9-4540-8ce1-23c1a5ceac3f-c000.txt",
+      "crlf_count": 1,
+      "checksum_matches": false,
+      "lf_normalized_checksum_matches": true
+    },
+    {
+      "path": "artifacts\\processed\\pipeline_features_model\\stages\\08_OneHotEncoder_4fde5be67d58\\metadata\\part-00000-e3e69c45-d4cb-4350-981f-737ed932b3e7-c000.txt",
+      "crlf_count": 1,
+      "checksum_matches": false,
+      "lf_normalized_checksum_matches": true
+    },
+    {
+      "path": "artifacts\\processed\\pipeline_features_model\\stages\\09_VectorAssembler_e01080242755\\metadata\\part-00000-65946099-6da0-4257-836a-217da0212a08-c000.txt",
+      "crlf_count": 1,
+      "checksum_matches": false,
+      "lf_normalized_checksum_matches": true
+    }
+  ],
+  "missing_learned_data": [
+    "artifacts\\processed\\pipeline_features_model\\stages\\00_Imputer_3f804b02e2ab\\data",
+    "artifacts\\processed\\pipeline_features_model\\stages\\01_StringIndexer_c0cbc57a86cf\\data",
+    "artifacts\\processed\\pipeline_features_model\\stages\\02_StringIndexer_6cbf79976b2f\\data",
+    "artifacts\\processed\\pipeline_features_model\\stages\\03_StringIndexer_d1bc5ff31c7f\\data",
+    "artifacts\\processed\\pipeline_features_model\\stages\\04_StringIndexer_3decac7c6938\\data",
+    "artifacts\\processed\\pipeline_features_model\\stages\\05_OneHotEncoder_ffc02ef487f3\\data",
+    "artifacts\\processed\\pipeline_features_model\\stages\\06_OneHotEncoder_db2fb643151b\\data",
+    "artifacts\\processed\\pipeline_features_model\\stages\\07_OneHotEncoder_5985b0a52e09\\data",
+    "artifacts\\processed\\pipeline_features_model\\stages\\08_OneHotEncoder_4fde5be67d58\\data"
+  ],
+  "modified_files": 0,
+  "remedy": "Obtain a complete original binary archive of the fitted pipeline. Preserve metadata bytes and data folders; do not refit."
+}

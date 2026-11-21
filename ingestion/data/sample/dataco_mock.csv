@@ -1,0 +1,13 @@
+Order Id,order date (DateOrders),shipping date (DateOrders),Days for shipping (real),Days for shipment (scheduled),Late_delivery_risk,Delivery Status,Shipping Mode,Order Country,Order Region,Market
+1,01/01/2017 12:00,01/02/2017 12:00,2,3,0,Shipping on time,Standard Class,France,Western Europe,Europe
+2,01/02/2017 12:00,01/03/2017 12:00,3,3,0,Shipping on time,Standard Class,France,Western Europe,Europe
+3,01/03/2017 12:00,01/04/2017 12:00,4,3,1,Late delivery,Standard Class,France,Western Europe,Europe
+4,01/04/2017 12:00,01/05/2017 12:00,5,3,1,Late delivery,Standard Class,France,Western Europe,Europe
+5,01/05/2017 12:00,01/06/2017 12:00,1,3,0,Shipping on time,Standard Class,France,Western Europe,Europe
+6,01/06/2017 12:00,01/07/2017 12:00,2,3,0,Shipping on time,Standard Class,France,Western Europe,Europe
+7,01/07/2017 12:00,01/08/2017 12:00,3,3,0,Shipping on time,Standard Class,France,Western Europe,Europe
+8,01/08/2017 12:00,01/09/2017 12:00,4,3,1,Late delivery,Standard Class,France,Western Europe,Europe
+9,01/09/2017 12:00,01/10/2017 12:00,5,3,1,Late delivery,Standard Class,France,Western Europe,Europe
+10,01/10/2017 12:00,01/11/2017 12:00,1,3,0,Shipping on time,Standard Class,France,Western Europe,Europe
+11,01/11/2017 12:00,01/12/2017 12:00,2,3,0,Shipping on time,Standard Class,France,Western Europe,Europe
+12,01/12/2017 12:00,01/13/2017 12:00,3,3,0,Shipping on time,Standard Class,France,Western Europe,Europe

@@ -1,0 +1,21 @@
+ Container aya-week4-kafka-kafka-1  Stopping
+%6|1794299740.937|FAIL|rdkafka#producer-1| [thrd:127.0.0.1:19092/1]: 127.0.0.1:19092/1: Disconnected: connection closed by peer: POLLHUP (after 26350ms in state UP)
+%6|1794299741.656|FAIL|rdkafka#producer-1| [thrd:127.0.0.1:19092/bootstrap]: 127.0.0.1:19092/bootstrap: Disconnected: connection closed by peer: POLLHUP (after 56ms in state APIVERSION_QUERY)
+ Container aya-week4-kafka-kafka-1  Stopped
+%6|1794299742.772|FAIL|rdkafka#producer-1| [thrd:127.0.0.1:19092/bootstrap]: 127.0.0.1:19092/bootstrap: Disconnected: connection closed by peer: POLLHUP (after 173ms in state APIVERSION_QUERY)
+%3|1794299745.608|FAIL|rdkafka#producer-1| [thrd:127.0.0.1:19092/bootstrap]: 127.0.0.1:19092/bootstrap: Connect to ipv4#127.0.0.1:19092 failed: Unknown error (after 2006ms in state CONNECT)
+ Container aya-week4-kafka-kafka-1  Starting
+ Container aya-week4-kafka-kafka-1  Started
+%6|1794299747.113|FAIL|rdkafka#producer-1| [thrd:127.0.0.1:19092/bootstrap]: 127.0.0.1:19092/bootstrap: Disconnected: connection closed by peer: POLLHUP (after 4ms in state APIVERSION_QUERY)
+%6|1794299747.607|FAIL|rdkafka#producer-1| [thrd:127.0.0.1:19092/bootstrap]: 127.0.0.1:19092/bootstrap: Disconnected: connection closed by peer: POLLHUP (after 1ms in state APIVERSION_QUERY)
+%6|1794299748.616|FAIL|rdkafka#producer-1| [thrd:127.0.0.1:19092/bootstrap]: 127.0.0.1:19092/bootstrap: Disconnected: connection closed by peer: POLLHUP (after 10ms in state APIVERSION_QUERY)
+%6|1794299749.622|FAIL|rdkafka#producer-1| [thrd:127.0.0.1:19092/bootstrap]: 127.0.0.1:19092/bootstrap: Disconnected: connection closed by peer: POLLHUP (after 14ms in state APIVERSION_QUERY)
+%6|1794299749.671|FAIL|rdkafka#producer-1| [thrd:127.0.0.1:19092/bootstrap]: 127.0.0.1:19092/bootstrap: Disconnected: connection closed by peer: POLLHUP (after 9ms in state APIVERSION_QUERY)
+%6|1794299750.610|FAIL|rdkafka#producer-1| [thrd:127.0.0.1:19092/bootstrap]: 127.0.0.1:19092/bootstrap: Disconnected: connection closed by peer: POLLHUP (after 1ms in state APIVERSION_QUERY)
+%6|1794299751.611|FAIL|rdkafka#producer-1| [thrd:127.0.0.1:19092/bootstrap]: 127.0.0.1:19092/bootstrap: Disconnected: connection closed by peer: POLLHUP (after 1ms in state APIVERSION_QUERY)
+%6|1794299752.625|FAIL|rdkafka#producer-1| [thrd:127.0.0.1:19092/bootstrap]: 127.0.0.1:19092/bootstrap: Disconnected: connection closed by peer: POLLHUP (after 14ms in state APIVERSION_QUERY)
+%6|1794299752.665|FAIL|rdkafka#producer-1| [thrd:127.0.0.1:19092/bootstrap]: 127.0.0.1:19092/bootstrap: Disconnected: connection closed by peer: POLLHUP (after 2ms in state APIVERSION_QUERY)
+%6|1794299753.627|FAIL|rdkafka#producer-1| [thrd:127.0.0.1:19092/bootstrap]: 127.0.0.1:19092/bootstrap: Disconnected: connection closed by peer: POLLHUP (after 14ms in state APIVERSION_QUERY)
+%6|1794299754.616|FAIL|rdkafka#producer-1| [thrd:127.0.0.1:19092/bootstrap]: 127.0.0.1:19092/bootstrap: Disconnected: connection closed by peer: POLLHUP (after 2ms in state APIVERSION_QUERY)
+%6|1794299755.617|FAIL|rdkafka#producer-1| [thrd:127.0.0.1:19092/bootstrap]: 127.0.0.1:19092/bootstrap: Disconnected: connection closed by peer: POLLHUP (after 3ms in state APIVERSION_QUERY)
+%6|1794299756.619|FAIL|rdkafka#producer-1| [thrd:127.0.0.1:19092/bootstrap]: 127.0.0.1:19092/bootstrap: Disconnected: connection closed by peer: POLLHUP (after 3ms in state APIVERSION_QUERY)

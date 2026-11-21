@@ -1,0 +1,1 @@
+{"class":"org.apache.spark.ml.feature.ImputerModel","timestamp":1794741233351,"sparkVersion":"4.3.0","uid":"Imputer_dc713188191b","paramMap":{"inputCols":["scheduled_shipping_days"],"outputCols":["scheduled_shipping_days_imputed"],"strategy":"mean"},"defaultParamMap":{"missingValue":"NaN","outputCol":"Imputer_dc713188191b__output","relativeError":0.001,"strategy":"mean"}}

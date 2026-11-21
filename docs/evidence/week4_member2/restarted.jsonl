@@ -1,0 +1,11 @@
+{"event": "delivered", "partition": 0, "offset": 6}
+{"event": "delivered", "partition": 0, "offset": 7}
+{"event": "delivered", "partition": 0, "offset": 8}
+{"event": "delivered", "partition": 0, "offset": 9}
+{"event": "delivered", "partition": 0, "offset": 10}
+{"event": "delivered", "partition": 0, "offset": 11}
+{"event": "delivered", "partition": 0, "offset": 12}
+{"event": "delivered", "partition": 0, "offset": 13}
+{"event": "delivered", "partition": 0, "offset": 14}
+{"event": "delivered", "partition": 0, "offset": 15}
+{"event": "summary", "read": 10, "validated": 10, "rejected": 0, "enqueued": 10, "confirmed": 10, "delivery_errors": 0, "enqueue_errors": 0, "retries": 0, "pending": 0, "interrupted": false, "dry_run": false, "topic": "aya_w4_b832e53c08_interrupt", "duration_seconds": 0.7180000000007567, "confirmed_per_second": 13.92757660165663, "requested_rate": 0.0, "fatal_error": null, "status": "completed"}
