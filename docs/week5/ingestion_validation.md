@@ -1,5 +1,42 @@
 # Semaine 5 — intégration et validation du Membre 2
 
+## Validation Kafka réelle — blocage levé le 21 novembre 2026
+
+**PASS** à 14:06 UTC : 100 événements publiés avec accusés de réception et
+100 messages relus sur `supply_chain_week5_test`, broker `127.0.0.1:19092`.
+Les IDs attendus correspondent exactement aux IDs reçus : 100 distincts,
+0 manquant, 0 intrus, 0 doublon. Partition 0 : offset initial 0, offset final
+exclusif 100, messages reçus aux offsets 0 à 99. Aucune erreur de schéma,
+d'offset, d'enqueue ou de livraison ; aucun message en attente au flush.
+
+Preuve complète : [kafka_real_result.json](evidence/kafka_real_result.json).
+Commande et sorties réelles : [23_kafka_real_integration.json](evidence/23_kafka_real_integration.json).
+
+Le moteur Docker a fini par répondre via le contexte explicite `desktop-linux`.
+Le conteneur isolé existant `aya-week4-kafka-kafka-1` était arrêté (code 255) ;
+seul ce conteneur a été démarré avec `docker --context desktop-linux start`.
+Sa sonde a retourné `running healthy`. Aucun redémarrage global de Docker/WSL,
+aucune suppression de conteneur ou de topic, aucun changement des services de
+l'équipe. Le broker est laissé en marche pour consultation des résultats.
+
+Un avertissement transitoire `Coordinator load in progress` a été émis pendant
+l'acquisition du PID d'idempotence ; le client a réessayé automatiquement et
+toutes les publications ont été confirmées. Le compteur local `retries=0`
+concerne seulement la file d'enqueue, pas ces retries réseau internes.
+
+```powershell
+docker --context desktop-linux start aya-week4-kafka-kafka-1
+docker --context desktop-linux inspect --format '{{.State.Status}} {{.State.Health.Status}}' aya-week4-kafka-kafka-1
+python -m ingestion.week5_integration --bootstrap-servers 127.0.0.1:19092 --timeout 30 --output docs/week5/evidence/kafka_real_result.json
+```
+
+Cette commande a été exécutée avec `tmp/week5-venv/Scripts/python.exe`. Pour une
+nouvelle exécution, choisir un nouveau chemin `--output`. Le test prend les
+offsets courants avant publication et ne supprime pas les messages précédents.
+Les données de test sont synthétiques, le transport Kafka est réel. Cette preuve
+ne constitue pas un test Spark/HDFS/PostgreSQL/Dashboard, hors du périmètre demandé.
+Les blocages ci-dessous sont conservés comme historique des premières tentatives.
+
 ## Rectification de l'audit initial
 
 La recherche élargie a retrouvé `C:/Users/sdour/Documents/global-supply-chain-team`,
@@ -53,14 +90,15 @@ sélection aléatoire. `--limit 0` ne traite rien ; la limite compte les rejets.
 | Fixtures invalides | PASS : 6/6 rejetés ; code 1 attendu |
 | Doublons | PASS : 1 accepté, 2 rejetés (exact et conflit) |
 | Dry-run JSONL | PASS : 100 validés, 0 publication, 0 rejet |
-| Docker | BLOQUÉ : `docker ps` sans réponse sous 20 s, même hors bac à sable |
-| Kafka 127.0.0.1:19092 et :9094 | BLOQUÉ : échec de transport à la lecture des métadonnées |
+| Docker, première tentative | BLOQUÉ initialement, puis moteur accessible et broker de test healthy |
+| Kafka, première tentative | Échec initial sur :19092 et :9094 ; voir les preuves conservées |
+| Kafka réel, validation finale | PASS sur :19092 : 100 confirmés, 100 reçus, offsets 0–99, aucune anomalie |
 | Revue Git et préservation | PASS : périmètre Membre 2, empreintes source inchangées, aucun secret détecté ni fichier > 1 Mo |
 
-La publication réelle n'a donc pas démarré. Aucun topic créé, aucun message
-publié/consommé et aucun offset réel validé en semaine 5. Les résultats des semaines
-précédentes ne sont pas présentés comme des résultats de cette exécution.
-Le test d'intégration est prêt à relancer lorsque Kafka sera disponible.
+Lors des premières tentatives, la publication réelle n'avait pas démarré. La
+validation finale en tête de ce rapport lève ce blocage avec de nouvelles preuves,
+sans remplacer les anciens journaux. Les résultats des semaines précédentes ne
+sont pas présentés comme des résultats de cette exécution.
 
 ## Commandes reproductibles
 

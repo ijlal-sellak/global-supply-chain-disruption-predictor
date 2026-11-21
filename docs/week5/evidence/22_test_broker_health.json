@@ -1,0 +1,15 @@
+{
+  "exit_code": 0,
+  "stdout": "running healthy\n",
+  "stderr": "",
+  "command": [
+    "docker",
+    "--context",
+    "desktop-linux",
+    "inspect",
+    "--format",
+    "{{.State.Status}} {{.State.Health.Status}}",
+    "aya-week4-kafka-kafka-1"
+  ],
+  "captured_utc": "2026-11-21T14:04:05.779554+00:00"
+}
