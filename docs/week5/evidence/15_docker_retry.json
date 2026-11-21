@@ -1,0 +1,14 @@
+{
+  "exit_code": null,
+  "timeout_seconds": 25.0,
+  "stdout": "",
+  "stderr": "",
+  "command": [
+    "docker",
+    "ps",
+    "-a",
+    "--format",
+    "{{.Names}}|{{.Image}}|{{.Status}}|{{.Ports}}"
+  ],
+  "captured_utc": "2026-11-21T13:53:36.583491+00:00"
+}

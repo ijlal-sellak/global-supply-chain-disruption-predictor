@@ -1,0 +1,125 @@
+<!doctype html><meta charset="utf-8"><style>body{font:17px Consolas,monospace;background:#f4f6fa;color:#172334;padding:30px;}h1{font:28px Segoe UI}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:22px;}</style><h1>Semaine 5 — 09_dry_run.json</h1><p>Sortie réelle de commande — document de preuve, sans reconstitution du terminal.</p><pre>{
+  &quot;exit_code&quot;: 0,
+  &quot;command&quot;: [
+    &quot;tmp/week5-venv/Scripts/python.exe&quot;,
+    &quot;-m&quot;,
+    &quot;ingestion.producer&quot;,
+    &quot;--input&quot;,
+    &quot;ingestion/fixtures/week5/valid_100.jsonl&quot;,
+    &quot;--dry-run&quot;,
+    &quot;--rate&quot;,
+    &quot;0&quot;,
+    &quot;--deduplicate&quot;,
+    &quot;--stats&quot;,
+    &quot;docs/week5/evidence/dry_run_stats.json&quot;
+  ],
+  &quot;captured_utc&quot;: &quot;2026-11-21T13:39:48.668601+00:00&quot;
+}
+
+STDOUT
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 1, &quot;bytes&quot;: 546}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 2, &quot;bytes&quot;: 550}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 3, &quot;bytes&quot;: 547}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 4, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 5, &quot;bytes&quot;: 546}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 6, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 7, &quot;bytes&quot;: 547}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 8, &quot;bytes&quot;: 550}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 9, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 10, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 11, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 12, &quot;bytes&quot;: 550}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 13, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 14, &quot;bytes&quot;: 550}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 15, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 16, &quot;bytes&quot;: 547}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 17, &quot;bytes&quot;: 547}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 18, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 19, &quot;bytes&quot;: 550}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 20, &quot;bytes&quot;: 550}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 21, &quot;bytes&quot;: 547}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 22, &quot;bytes&quot;: 550}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 23, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 24, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 25, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 26, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 27, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 28, &quot;bytes&quot;: 546}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 29, &quot;bytes&quot;: 550}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 30, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 31, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 32, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 33, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 34, &quot;bytes&quot;: 550}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 35, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 36, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 37, &quot;bytes&quot;: 546}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 38, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 39, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 40, &quot;bytes&quot;: 550}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 41, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 42, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 43, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 44, &quot;bytes&quot;: 550}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 45, &quot;bytes&quot;: 550}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 46, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 47, &quot;bytes&quot;: 550}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 48, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 49, &quot;bytes&quot;: 550}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 50, &quot;bytes&quot;: 547}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 51, &quot;bytes&quot;: 550}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 52, &quot;bytes&quot;: 547}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 53, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 54, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 55, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 56, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 57, &quot;bytes&quot;: 550}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 58, &quot;bytes&quot;: 547}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 59, &quot;bytes&quot;: 550}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 60, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 61, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 62, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 63, &quot;bytes&quot;: 547}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 64, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 65, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 66, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 67, &quot;bytes&quot;: 546}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 68, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 69, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 70, &quot;bytes&quot;: 550}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 71, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 72, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 73, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 74, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 75, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 76, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 77, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 78, &quot;bytes&quot;: 550}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 79, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 80, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 81, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 82, &quot;bytes&quot;: 550}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 83, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 84, &quot;bytes&quot;: 550}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 85, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 86, &quot;bytes&quot;: 550}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 87, &quot;bytes&quot;: 550}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 88, &quot;bytes&quot;: 550}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 89, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 90, &quot;bytes&quot;: 550}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 91, &quot;bytes&quot;: 547}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 92, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 93, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 94, &quot;bytes&quot;: 547}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 95, &quot;bytes&quot;: 550}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 96, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 97, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 98, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 99, &quot;bytes&quot;: 545}
+{&quot;event&quot;: &quot;validated&quot;, &quot;row&quot;: 100, &quot;bytes&quot;: 547}
+{&quot;event&quot;: &quot;summary&quot;, &quot;read&quot;: 100, &quot;validated&quot;: 100, &quot;rejected&quot;: 0, &quot;enqueued&quot;: 0, &quot;confirmed&quot;: 0,
+&quot;delivery_errors&quot;: 0, &quot;enqueue_errors&quot;: 0, &quot;retries&quot;: 0, &quot;pending&quot;: 0, &quot;interrupted&quot;: false, &quot;dry_run&quot;: true,
+&quot;topic&quot;: &quot;supply_chain_events&quot;, &quot;duration_seconds&quot;: 0.9529999999940628, &quot;confirmed_per_second&quot;: 0.0,
+&quot;requested_rate&quot;: 0.0, &quot;fatal_error&quot;: null, &quot;status&quot;: &quot;completed&quot;}
+
+STDERR</pre>

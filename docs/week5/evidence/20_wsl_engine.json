@@ -1,0 +1,15 @@
+{
+  "exit_code": 0,
+  "stdout": "PID   COMMAND\n    1 init(docker-des\n    4 init\n   13 SessionLeader\n   14 Relay(15)\n   15 wsl-bootstrap\n   26 Relay(27)\n   27 vpnkit-bridge\n   45 unshare\n   46 init\n   64 init\n   84 sh\n   85 login\n   96 containerd-star\n  104 containerd\n  107 bash\n  133 rpcbind\n  147 rpc.statd\n  164 rpc.idmapd\n  166 dockerd\n  533 containerd-shim\n  535 containerd-shim\n  579 mysqld\n  580 tini\n  631 java\n  814 java\n  896 controller\n  903 cri-dockerd\n  978 kubelet\n 1187 containerd-shim\n 1188 containerd-shim\n 1233 pause\n 1235 pause\n 1285 containerd-shim\n 1315 pause\n 1391 containerd-shim\n 1442 pause\n 1543 containerd-shim\n 1578 etcd\n 1684 containerd-shim\n 1708 kube-apiserver\n 1736 containerd-shim\n 1771 kube-scheduler\n 2017 containerd-shim\n 2041 kube-controller\n 2357 containerd-shim\n 2374 containerd-shim\n 2428 pause\n 2452 containerd-shim\n 2482 containerd-shim\n 2488 containerd-shim\n 2492 containerd-shim\n 2510 pause\n 2520 containerd-shim\n 2592 pause\n 2635 pause\n 2637 pause\n 2643 pause\n 2658 pause\n 3003 containerd-shim\n 3026 kube-proxy\n 3057 containerd-shim\n 3085 kube-vpnkit-for\n 3218 containerd-shim\n 3256 containerd-shim\n 3272 coredns\n 3298 coredns\n 3547 containerd-shim\n 3587 node\n 3637 containerd-shim\n 3663 node\n 3814 containerd-shim\n 3839 storage-provisi\n 3965 SessionLeader\n 3967 Relay(3968)\n 3968 ps\n",
+  "stderr": "",
+  "command": [
+    "wsl",
+    "-d",
+    "docker-desktop",
+    "--",
+    "sh",
+    "-c",
+    "ps -eo pid,comm"
+  ],
+  "captured_utc": "2026-11-21T14:00:19.747271+00:00"
+}

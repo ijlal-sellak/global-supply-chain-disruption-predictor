@@ -1,0 +1,11 @@
+{
+  "exit_code": 0,
+  "stdout": "NAME              DESCRIPTION                               DOCKER ENDPOINT                             ERROR\ndefault           Current DOCKER_HOST based configuration   npipe:////./pipe/docker_engine              \ndesktop-linux *   Docker Desktop                            npipe:////./pipe/dockerDesktopLinuxEngine   \nnode2             Docker Desktop                            npipe:////./pipe/dockerDesktopLinuxEngine   \nnode3             Docker Desktop                            npipe:////./pipe/dockerDesktopLinuxEngine   \n",
+  "stderr": "",
+  "command": [
+    "docker",
+    "context",
+    "ls"
+  ],
+  "captured_utc": "2026-11-21T13:57:16.196726+00:00"
+}

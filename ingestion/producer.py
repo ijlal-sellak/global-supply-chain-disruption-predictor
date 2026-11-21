@@ -1,6 +1,5 @@
 """Replay prepared DataCo CSV with bounded retries and delivery evidence."""
 import argparse
-import csv
 import json
 import math
 import os
@@ -12,7 +11,8 @@ import time
 
 if __package__ in (None, ''):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from ingestion.contract import InvalidEvent, prepare_event, validate_event
+from ingestion.contract import InvalidEvent, validate_event
+from ingestion.validate_events import EventValidator, records
 
 
 def emit(kind, **fields):
@@ -27,6 +27,7 @@ def parser():
     p.add_argument('--rate', type=float, default=os.getenv('INGESTION_RATE', '5'), help='events/second; 0 = unlimited')
     p.add_argument('--limit', '--max-events', dest='limit', type=int, default=100, help='maximum input rows examined; 0 = none')
     p.add_argument('--dry-run', action='store_true')
+    p.add_argument('--deduplicate', action='store_true', help='reject repeated IDs within this run (legacy default preserves replay)')
     p.add_argument('--retries', type=int, default=5, help='local enqueue retries; network retries handled by librdkafka')
     p.add_argument('--backoff', type=float, default=0.2)
     p.add_argument('--delivery-timeout', type=float, default=30)
@@ -44,6 +45,7 @@ def run(args, factory=None, stop=None):
     started = time.monotonic()
     producer = None
     fatal = None
+    validator = EventValidator() if args.deduplicate else None
 
     def stopping():
         return stop.is_set() or bool(args.stop_file and Path(args.stop_file).exists())
@@ -78,52 +80,49 @@ def run(args, factory=None, stop=None):
                                 'retry.backoff.max.ms': max(1000, int(args.backoff * 1000)),
                                 'reconnect.backoff.ms': 100, 'reconnect.backoff.max.ms': 2000})
         next_due = time.monotonic()
-        with open(args.input, newline='', encoding='utf-8-sig') as handle:
-            reader = csv.DictReader(handle)
-            if not reader.fieldnames or 'order_id' not in reader.fieldnames:
-                raise ValueError('CSV header missing order_id')
-            for row_number, row in enumerate(reader, start=2):
-                if stats['read'] >= args.limit or stopping():
-                    break
-                stats['read'] += 1
-                try:
-                    event = prepare_event(row)
-                    payload = validate_event(event)
-                except InvalidEvent as error:
-                    stats['rejected'] += 1
-                    rejected = {'row': row_number, 'reason': str(error)}
-                    destination = Path(args.rejects)
-                    destination.parent.mkdir(parents=True, exist_ok=True)
-                    with destination.open('a', encoding='utf-8') as rejected_file:
-                        rejected_file.write(json.dumps(rejected) + '\n')
-                    emit('rejected', **rejected)
-                    continue
-                stats['validated'] += 1
-                if args.rate:
-                    wait(max(0, next_due - time.monotonic()))
-                if stopping():
-                    break
-                if producer is not None:
-                    for attempt in range(args.retries + 1):
-                        try:
-                            producer.produce(args.topic, key=event['event_id'].encode('utf-8'),
-                                             value=payload.encode('utf-8'), on_delivery=delivered)
-                            stats['enqueued'] += 1
-                            producer.poll(0)
+        for row_number, event, reason in records(args.input):
+            if stats['read'] >= args.limit or stopping():
+                break
+            stats['read'] += 1
+            try:
+                if reason:
+                    raise InvalidEvent(reason)
+                payload = validator.check(event) if validator else validate_event(event)
+            except InvalidEvent as error:
+                stats['rejected'] += 1
+                rejected = {'row': row_number, 'reason': str(error)}
+                destination = Path(args.rejects)
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                with destination.open('a', encoding='utf-8') as rejected_file:
+                    rejected_file.write(json.dumps(rejected) + '\n')
+                emit('rejected', **rejected)
+                continue
+            stats['validated'] += 1
+            if args.rate:
+                wait(max(0, next_due - time.monotonic()))
+            if stopping():
+                break
+            if producer is not None:
+                for attempt in range(args.retries + 1):
+                    try:
+                        producer.produce(args.topic, key=event['event_id'].encode('utf-8'),
+                                         value=payload.encode('utf-8'), on_delivery=delivered)
+                        stats['enqueued'] += 1
+                        producer.poll(0)
+                        break
+                    except BufferError:
+                        if attempt == args.retries:
+                            stats['enqueue_errors'] += 1
+                            emit('enqueue_failed', reason='queue_full')
                             break
-                        except BufferError:
-                            if attempt == args.retries:
-                                stats['enqueue_errors'] += 1
-                                emit('enqueue_failed', reason='queue_full')
-                                break
-                            stats['retries'] += 1
-                            wait(min(args.backoff * 2 ** attempt, 5))
-                            if stopping():
-                                break
-                else:
-                    emit('validated', row=row_number, bytes=len(payload.encode('utf-8')))
-                if args.rate:
-                    next_due = time.monotonic() + 1 / args.rate
+                        stats['retries'] += 1
+                        wait(min(args.backoff * 2 ** attempt, 5))
+                        if stopping():
+                            break
+            else:
+                emit('validated', row=row_number, bytes=len(payload.encode('utf-8')))
+            if args.rate:
+                next_due = time.monotonic() + 1 / args.rate
     except KeyboardInterrupt:
         stop.set()
     except Exception as error:
@@ -141,6 +140,7 @@ def run(args, factory=None, stop=None):
                      confirmed_per_second=stats['confirmed'] / elapsed if elapsed else 0,
                      requested_rate=args.rate, fatal_error=fatal)
         stats['status'] = ('failed' if fatal or stats['delivery_errors'] or stats['enqueue_errors'] or stats['pending']
+                           or (not args.dry_run and stats['confirmed'] != stats['enqueued'])
                            else 'interrupted' if stats['interrupted'] else 'completed_with_rejections' if stats['rejected'] else 'completed')
         if args.stats:
             path = Path(args.stats)

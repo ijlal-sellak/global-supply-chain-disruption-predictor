@@ -1,0 +1,12 @@
+{
+  "exit_code": 0,
+  "stdout": "e257452d44bbeda448888e2ad472ce979ea69971\nfeat(member2): validate week5 ingestion using preserved week4 contract\n",
+  "stderr": "",
+  "command": [
+    "git",
+    "log",
+    "-1",
+    "--format=%H%n%s"
+  ],
+  "captured_utc": "2026-11-21T13:48:35.312346+00:00"
+}

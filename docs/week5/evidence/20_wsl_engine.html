@@ -1,0 +1,93 @@
+<!doctype html><meta charset="utf-8"><style>body{font:17px Consolas,monospace;background:#f4f6fa;color:#172334;padding:30px;}h1{font:28px Segoe UI}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:22px;}</style><h1>Semaine 5 — 20_wsl_engine</h1><p>Sortie réelle de commande — document de preuve, sans reconstitution du terminal.</p><pre>{
+  &quot;exit_code&quot;: 0,
+  &quot;command&quot;: [
+    &quot;wsl&quot;,
+    &quot;-d&quot;,
+    &quot;docker-desktop&quot;,
+    &quot;--&quot;,
+    &quot;sh&quot;,
+    &quot;-c&quot;,
+    &quot;ps -eo pid,comm&quot;
+  ],
+  &quot;captured_utc&quot;: &quot;2026-11-21T14:00:19.747271+00:00&quot;
+}
+
+STDOUT
+PID   COMMAND
+    1 init(docker-des
+    4 init
+   13 SessionLeader
+   14 Relay(15)
+   15 wsl-bootstrap
+   26 Relay(27)
+   27 vpnkit-bridge
+   45 unshare
+   46 init
+   64 init
+   84 sh
+   85 login
+   96 containerd-star
+  104 containerd
+  107 bash
+  133 rpcbind
+  147 rpc.statd
+  164 rpc.idmapd
+  166 dockerd
+  533 containerd-shim
+  535 containerd-shim
+  579 mysqld
+  580 tini
+  631 java
+  814 java
+  896 controller
+  903 cri-dockerd
+  978 kubelet
+ 1187 containerd-shim
+ 1188 containerd-shim
+ 1233 pause
+ 1235 pause
+ 1285 containerd-shim
+ 1315 pause
+ 1391 containerd-shim
+ 1442 pause
+ 1543 containerd-shim
+ 1578 etcd
+ 1684 containerd-shim
+ 1708 kube-apiserver
+ 1736 containerd-shim
+ 1771 kube-scheduler
+ 2017 containerd-shim
+ 2041 kube-controller
+ 2357 containerd-shim
+ 2374 containerd-shim
+ 2428 pause
+ 2452 containerd-shim
+ 2482 containerd-shim
+ 2488 containerd-shim
+ 2492 containerd-shim
+ 2510 pause
+ 2520 containerd-shim
+ 2592 pause
+ 2635 pause
+ 2637 pause
+ 2643 pause
+ 2658 pause
+ 3003 containerd-shim
+ 3026 kube-proxy
+ 3057 containerd-shim
+ 3085 kube-vpnkit-for
+ 3218 containerd-shim
+ 3256 containerd-shim
+ 3272 coredns
+ 3298 coredns
+ 3547 containerd-shim
+ 3587 node
+ 3637 containerd-shim
+ 3663 node
+ 3814 containerd-shim
+ 3839 storage-provisi
+ 3965 SessionLeader
+ 3967 Relay(3968)
+ 3968 ps
+
+STDERR</pre>

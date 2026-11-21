@@ -1,0 +1,11 @@
+{
+  "exit_code": 0,
+  "stdout": "feature/member2-week5\n",
+  "stderr": "",
+  "command": [
+    "git",
+    "branch",
+    "--show-current"
+  ],
+  "captured_utc": "2026-11-21T13:36:59.985484+00:00"
+}

@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8"><style>body{font:17px Consolas,monospace;background:#f4f6fa;color:#172334;padding:30px;}h1{font:28px Segoe UI}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:22px;}</style><h1>Semaine 5 — 10_kafka.json</h1><p>Sortie réelle de commande — document de preuve, sans reconstitution du terminal.</p><pre>{
+  &quot;exit_code&quot;: 1,
+  &quot;command&quot;: [
+    &quot;tmp/week5-venv/Scripts/python.exe&quot;,
+    &quot;-m&quot;,
+    &quot;ingestion.week5_integration&quot;,
+    &quot;--bootstrap-servers&quot;,
+    &quot;127.0.0.1:19092&quot;,
+    &quot;--timeout&quot;,
+    &quot;8&quot;,
+    &quot;--output&quot;,
+    &quot;docs/week5/evidence/kafka_result.json&quot;
+  ],
+  &quot;captured_utc&quot;: &quot;2026-11-21T13:41:08.820717+00:00&quot;
+}
+
+STDOUT
+{
+  &quot;status&quot;: &quot;blocked_or_failed&quot;,
+  &quot;broker&quot;: &quot;127.0.0.1:19092&quot;,
+  &quot;topic&quot;: &quot;supply_chain_week5_test&quot;,
+  &quot;error_type&quot;: &quot;KafkaException&quot;,
+  &quot;detail&quot;: &quot;KafkaError{code=_TRANSPORT,val=-195,str=\&quot;Failed to get metadata: Local: Broker transport failure\&quot;}&quot;
+}
+STDERR
+%3|1795268462.753|FAIL|rdkafka#producer-1| [thrd:127.0.0.1:19092/bootstrap]: 127.0.0.1:19092/bootstrap: Connect to
+ipv4#127.0.0.1:19092 failed: Unknown error (after 2004ms in state CONNECT)
+%3|1795268464.807|FAIL|rdkafka#producer-1| [thrd:127.0.0.1:19092/bootstrap]: 127.0.0.1:19092/bootstrap: Connect to
+ipv4#127.0.0.1:19092 failed: Unknown error (after 2004ms in state CONNECT)
+%3|1795268466.871|FAIL|rdkafka#producer-1| [thrd:127.0.0.1:19092/bootstrap]: 127.0.0.1:19092/bootstrap: Connect to
+ipv4#127.0.0.1:19092 failed: Unknown error (after 2010ms in state CONNECT)</pre>

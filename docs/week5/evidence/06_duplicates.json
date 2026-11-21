@@ -1,0 +1,17 @@
+{
+  "exit_code": 1,
+  "stdout": "{\"read\": 3, \"accepted\": 1, \"rejected\": 2}\n",
+  "stderr": "",
+  "command": [
+    "tmp/week5-venv/Scripts/python.exe",
+    "-m",
+    "ingestion.validate_events",
+    "--input",
+    "ingestion/fixtures/week5/duplicates.jsonl",
+    "--accepted",
+    "tmp/week5/duplicates-accepted.jsonl",
+    "--rejected",
+    "docs/week5/evidence/duplicate_reasons.jsonl"
+  ],
+  "captured_utc": "2026-11-21T13:38:53.456382+00:00"
+}
