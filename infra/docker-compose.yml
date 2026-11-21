@@ -126,6 +126,10 @@ services:
       SPARK_LOCAL_STORAGE_ENCRYPTION_ENABLED: "no"
       SPARK_SSL_ENABLED: "no"
 
+    # WEEK 5 - Start Spark Master before Worker 1
+    depends_on:
+      - spark-master
+
     networks:
       - bigdata-network
 
@@ -143,8 +147,13 @@ services:
       SPARK_WORKER_MEMORY: 1G
       SPARK_WORKER_CORES: 1
       SPARK_RPC_AUTHENTICATION_ENABLED: "no"
+      SPARK_RPC_ENCRYPTION_ENABLED: "no"
       SPARK_LOCAL_STORAGE_ENCRYPTION_ENABLED: "no"
       SPARK_SSL_ENABLED: "no"
+
+    # WEEK 5 - Start Spark Master before Worker 2
+    depends_on:
+      - spark-master
 
     networks:
       - bigdata-network
