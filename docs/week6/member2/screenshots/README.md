@@ -30,3 +30,6 @@ Les captures ne démontrent pas un déploiement complet Kafka–Spark–HDFS.
 La date/heure et le nom des runs sont visibles dans les résultats associés.
 Le manifeste `../results/evidence_manifest.json` fournit les empreintes
 SHA-256 des preuves disponibles au moment de sa génération.
+Les PNG/PDF sont hachés octet pour octet; les textes sont hachés après
+normalisation CRLF vers LF (`hash_mode: utf8-lf`) pour rester vérifiables
+après un clone Windows ou Linux.
