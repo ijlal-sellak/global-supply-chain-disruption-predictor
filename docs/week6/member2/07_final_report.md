@@ -20,47 +20,47 @@ Préparation DataCo, contrat JSON 1.0, identifiant stable, validation de dates/d
 
 ## 5. Audit du repository
 
-# Audit — Membre 2, semaine 6
-
-Auteur : Aya Sdour. Audit du 27 novembre 2026.
-
-Le dépôt local existant était propre sur `feature/member2-week5`, commit
-`f0debbd`. `origin/main` reste le squelette `a2e432f`; la branche distante
-semaine 5 pointe sur `699a2e6` et contient également les composants des autres
-membres. La branche `feature/kafka-ingestion` n'existe pas sur origin.
-La récupération distante a utilisé une profondeur de 1 après un premier
-fetch interrompu; l'historique distant consultable est donc limité.
-
-`feature/member2-week6` part de `origin/main`. Reprise contrôlée des scripts,
-contrat, fixtures synthétiques et 67 tests Membre 2 de la semaine 5, ainsi
-que du README, compose isolé et test Spark historiques. Aucun composant
-Spark, ML, HDFS, PostgreSQL ou Dashboard n'est modifié. Le CSV de 65 752
-commandes présent sur la branche distante n'est pas importé dans Git;
-la copie locale préparée reste une entrée externe en lecture seule.
-
-Acquis : préparation DataCo, identifiants stables `dataco-order-{order_id}`,
-contrat JSON, validation des dates/domaines, déduplication par exécution,
-producteur confluent-kafka avec acquittements, retries bornés de file locale,
-arrêt propre, consommateur de contrôle et round-trip semaine 5.
-Les scripts producer/contract/validate_events et les tests semaine 5 n'ont
-aucune différence entre la branche locale et la branche distante.
-
-Référence exécutée avant modification fonctionnelle : **67 tests PASS**
-en 23,09 secondes, voir `results/baseline_tests.txt`.
-
-Environnement : Windows, Python 3.12.0, Git 2.47.1, Docker 28.3.2,
-Compose 2.38.2, confluent-kafka 2.16.2, pytest 8.4.2.
-Environnement Python réutilisé : `tmp/week5-venv` (dépendances système
-héritées, limite de reproductibilité). Environ 46 Go libres sur C:.
-Docker Desktop initialement arrêté a été démarré. Les conteneurs des
-autres projets sont conservés. GitHub CLI absent; Git Credential Manager
-référence le compte ay0788, sans exposition de credentials.
-
-Manques à combler : benchmarks comparables, latences techniques, profils
-producteur, DLQ durable, injection de pannes isolée, preuves actualisées,
-contrat Spark indépendant et rapport semaine 6. Les captures historiques
-de documents rendus ne seront pas présentées comme captures graphiques
-authentiques de la semaine 6.
+# Audit — Membre 2, semaine 6
+
+Auteur : Aya Sdour. Audit du 27 novembre 2026.
+
+Le dépôt local existant était propre sur `feature/member2-week5`, commit
+`f0debbd`. `origin/main` reste le squelette `a2e432f`; la branche distante
+semaine 5 pointe sur `699a2e6` et contient également les composants des autres
+membres. La branche `feature/kafka-ingestion` n'existe pas sur origin.
+La récupération distante a utilisé une profondeur de 1 après un premier
+fetch interrompu; l'historique distant consultable est donc limité.
+
+`feature/member2-week6` part de `origin/main`. Reprise contrôlée des scripts,
+contrat, fixtures synthétiques et 67 tests Membre 2 de la semaine 5, ainsi
+que du README, compose isolé et test Spark historiques. Aucun composant
+Spark, ML, HDFS, PostgreSQL ou Dashboard n'est modifié. Le CSV de 65 752
+commandes présent sur la branche distante n'est pas importé dans Git;
+la copie locale préparée reste une entrée externe en lecture seule.
+
+Acquis : préparation DataCo, identifiants stables `dataco-order-{order_id}`,
+contrat JSON, validation des dates/domaines, déduplication par exécution,
+producteur confluent-kafka avec acquittements, retries bornés de file locale,
+arrêt propre, consommateur de contrôle et round-trip semaine 5.
+Les scripts producer/contract/validate_events et les tests semaine 5 n'ont
+aucune différence entre la branche locale et la branche distante.
+
+Référence exécutée avant modification fonctionnelle : **67 tests PASS**
+en 23,09 secondes, voir `results/baseline_tests.txt`.
+
+Environnement : Windows, Python 3.12.0, Git 2.47.1, Docker 28.3.2,
+Compose 2.38.2, confluent-kafka 2.16.2, pytest 8.4.2.
+Environnement Python réutilisé : `tmp/week5-venv` (dépendances système
+héritées, limite de reproductibilité). Environ 46 Go libres sur C:.
+Docker Desktop initialement arrêté a été démarré. Les conteneurs des
+autres projets sont conservés. GitHub CLI absent; Git Credential Manager
+référence le compte ay0788, sans exposition de credentials.
+
+Manques à combler : benchmarks comparables, latences techniques, profils
+producteur, DLQ durable, injection de pannes isolée, preuves actualisées,
+contrat Spark indépendant et rapport semaine 6. Les captures historiques
+de documents rendus ne seront pas présentées comme captures graphiques
+authentiques de la semaine 6.
 
 
 ## 6. Environnement technique
@@ -140,6 +140,9 @@ La borne de récupération est mesurée entre la demande de redémarrage et le b
 Le délai configuré de pause ne décrit pas toute la durée de panne : commandes Docker, captures et disponibilité du broker ajoutent du temps. Les zéro retries affichés sont les compteurs de file locale et de réémission réseau échantillonnés, pas une absence de tentatives de connexion. Les erreurs et reconnexions restent visibles dans les journaux.
 
 
+Complément : fermeture réelle du client consommateur après 25 lectures et commit, publication avec ce client fermé, puis création d'une nouvelle instance dans le même groupe Kafka. 100 messages lus, 100 IDs uniques, offset enregistré 25 → 100, lag du groupe 75 → 0, rattrapage et fermeture en 0.234 s. Statut : passed. Preuves : results/consumer_restart.json et consumer_restart_test.txt.
+
+
 ## 13. Mécanismes de récupération
 
 ```mermaid
@@ -168,59 +171,59 @@ sequenceDiagram
 
 ## 14. Dead Letter Queue
 
-# DLQ et reprise durable
-
-Activation explicite sur le producteur existant : `--dlq-topic
-supply_chain_week6_dlq --dlq-journal tmp/member2/dlq.jsonl`. Le comportement
-historique sans DLQ reste disponible. Les topics partagés ne changent pas.
-
-Chaque rejet est enregistré et synchronisé sur disque **avant** sa
-publication Kafka : rejection_id UUID, event_id lorsqu'il est valide,
-timestamp UTC, motif sans valeur sensible, type, topic source, run_id,
-version 1.0 et numéro de ligne. Le payload complet n'est conservé que si
-le contrat le valide (par exemple un doublon); les objets invalides ou
-JSON malformés sont omis explicitement pour éviter de conserver des secrets.
-Le fichier CSV d'entrée reste nécessaire pour reconstruire les rejets
-de préparation dont le payload n'a pas été normalisé.
-
-```mermaid
-flowchart LR
-  Input[CSV ou JSONL] --> Validation
-  Validation -->|valide| Normal[Topic normal]
-  Validation -->|invalide| Journal[JSONL local + fsync]
-  Journal --> Kafka[Topic DLQ isolé]
-  Kafka -->|ACK| Sidecar[Journal des IDs acquittés]
-  Journal -->|absence ACK| Replay[Reprise explicite]
-  Replay --> Kafka
-```
-
-Reprise après panne :
-
-```powershell
-python -m ingestion.dlq --journal tmp/member2/dlq.jsonl --bootstrap-servers 127.0.0.1:29092 --topic supply_chain_week6_dlq
-```
-
-Le journal d'ACK est séparé par destination broker/topic. Une seconde
-reprise ignore les rejets déjà acquittés. Les fichiers sont append-only,
-jamais supprimés automatiquement. La commande doit fonctionner avec un
-seul écrivain par journal; le lancement simultané de deux reprises n'est
-pas supporté. Une ligne finale partiellement écrite exige une réparation
-manuelle contrôlée; le script échoue au lieu de l'ignorer silencieusement.
-
-Garantie : au moins une fois. Une panne entre ACK Kafka et écriture de
-l'ACK local peut provoquer un doublon DLQ; le consommateur doit utiliser
-rejection_id. Aucune transaction atomique disque/Kafka, aucun exactly-once
-de bout en bout, aucune protection contre la perte du disque local.
-Un disque plein provoque une erreur visible du producteur : il ne doit
-pas perdre silencieusement les rejets. Le statut `dlq_durable_fallback`
-indique les rejets encore non confirmés, même si les événements valides
-ont été livrés. `--dry-run` ne contacte pas Kafka mais conserve les rejets
-localement lorsque la DLQ est demandée.
-
-Tests : JSON malformé, champ obligatoire/ID absent, type incorrect,
-label hors domaine, date impossible, champ hors contrat, événement valide
-après rejets, panne réelle sur endpoint indisponible et reprise après
-retour vers le broker. Résultats dans `results/integration_tests.txt`.
+# DLQ et reprise durable
+
+Activation explicite sur le producteur existant : `--dlq-topic
+supply_chain_week6_dlq --dlq-journal tmp/member2/dlq.jsonl`. Le comportement
+historique sans DLQ reste disponible. Les topics partagés ne changent pas.
+
+Chaque rejet est enregistré et synchronisé sur disque **avant** sa
+publication Kafka : rejection_id UUID, event_id lorsqu'il est valide,
+timestamp UTC, motif sans valeur sensible, type, topic source, run_id,
+version 1.0 et numéro de ligne. Le payload complet n'est conservé que si
+le contrat le valide (par exemple un doublon); les objets invalides ou
+JSON malformés sont omis explicitement pour éviter de conserver des secrets.
+Le fichier CSV d'entrée reste nécessaire pour reconstruire les rejets
+de préparation dont le payload n'a pas été normalisé.
+
+```mermaid
+flowchart LR
+  Input[CSV ou JSONL] --> Validation
+  Validation -->|valide| Normal[Topic normal]
+  Validation -->|invalide| Journal[JSONL local + fsync]
+  Journal --> Kafka[Topic DLQ isolé]
+  Kafka -->|ACK| Sidecar[Journal des IDs acquittés]
+  Journal -->|absence ACK| Replay[Reprise explicite]
+  Replay --> Kafka
+```
+
+Reprise après panne :
+
+```powershell
+python -m ingestion.dlq --journal tmp/member2/dlq.jsonl --bootstrap-servers 127.0.0.1:29092 --topic supply_chain_week6_dlq
+```
+
+Le journal d'ACK est séparé par destination broker/topic. Une seconde
+reprise ignore les rejets déjà acquittés. Les fichiers sont append-only,
+jamais supprimés automatiquement. La commande doit fonctionner avec un
+seul écrivain par journal; le lancement simultané de deux reprises n'est
+pas supporté. Une ligne finale partiellement écrite exige une réparation
+manuelle contrôlée; le script échoue au lieu de l'ignorer silencieusement.
+
+Garantie : au moins une fois. Une panne entre ACK Kafka et écriture de
+l'ACK local peut provoquer un doublon DLQ; le consommateur doit utiliser
+rejection_id. Aucune transaction atomique disque/Kafka, aucun exactly-once
+de bout en bout, aucune protection contre la perte du disque local.
+Un disque plein provoque une erreur visible du producteur : il ne doit
+pas perdre silencieusement les rejets. Le statut `dlq_durable_fallback`
+indique les rejets encore non confirmés, même si les événements valides
+ont été livrés. `--dry-run` ne contacte pas Kafka mais conserve les rejets
+localement lorsque la DLQ est demandée.
+
+Tests : JSON malformé, champ obligatoire/ID absent, type incorrect,
+label hors domaine, date impossible, champ hors contrat, événement valide
+après rejets, panne réelle sur endpoint indisponible et reprise après
+retour vers le broker. Résultats dans `results/integration_tests.txt`.
 
 
 ## 15. Déduplication et rejeu
@@ -229,56 +232,56 @@ La clé event_id est stable mais Kafka ne supprime pas automatiquement deux publ
 
 ## 16. Compatibilité Kafka–Spark
 
-# Contrat Kafka–Spark
-
-Le schéma métier `ingestion/schemas/order_event.schema.json` est inchangé.
-Les 16 champs de premier niveau attendus par Spark sont présents :
-
-|Champs|JSON|Spark|Nullabilité producteur|
-|---|---|---|---|
-|order_id, event_id|string|StringType|non|
-|event_time, ingestion_time|string ISO 8601|StringType puis timestamp|non|
-|order_time, shipping_time|string ISO 8601|StringType puis timestamp|oui|
-|actual_shipping_days, scheduled_shipping_days|number|DoubleType|oui, sinon ≥ 0|
-|delay_days, delay_hours|number|DoubleType|oui, valeurs finies|
-|late_delivery_risk|integer|IntegerType|oui, sinon 0 ou 1|
-|delivery_status, shipping_mode, destination_country, destination_region, market|string|StringType|oui|
-
-Tous ces noms sont obligatoires même lorsque leur valeur peut être nulle.
-`_metadata` est facultatif, version `1.0`; Spark l'ignore. Les champs
-supplémentaires sont rejetés. Aucun nouvel attribut métier n'est introduit.
-`run_id` et `sent_ns` sont des **en-têtes Kafka** optionnels, hors JSON.
-
-L'identifiant reste `dataco-order-{order_id}` et constitue la clé Kafka.
-Les contrôles historiques imposent les dates calendaires valides,
-`ingestion_time` en UTC, `event_time == shipping_time`, l'ordre temporel
-commande/expédition et la cohérence des durées/délais quand renseignés.
-La préparation DataCo garde une commande par Order Id : elle représente
-des commandes, pas toutes les lignes articles. Le remplissage historique
-de labels absents par 0 reste une limite de la préparation initiale.
-
-Référence Membre 3 : `streaming/schema.py` et `streaming/transformations.py`
-du commit `699a2e6`, copiés uniquement comme fixtures de test. La branche
-main auditée n'avait pas encore les composants collectifs de streaming.
-`python -m ingestion.contract_week6 --output tmp/contract.json` vérifie
-automatiquement noms, types et possibilité de nulls, sans PySpark.
-Le résultat exécuté est `results/spark_static_contract.json` : PASS.
-
-La nullabilité Spark est plus permissive : les identifiants sont nullable
-dans son schéma; le producteur reste volontairement plus strict. Les
-catégories historiques libres ne sont pas remplacées par des listes
-inventées. Les timestamps DataCo sans fuseau sont interprétés en UTC
-dans le test local; cette convention doit être confirmée collectivement.
-
-Le contrôle runtime optionnel utilise les mêmes `from_json` et
-`clean_events`, en local, sans modifier le service du Membre 3. Son résultat
-est PASS sur 100 événements synthétiques sous PySpark 4.3.0 et Java 21;
-voir `results/spark_runtime_synthetic_contract.json`. Le contrôle complémentaire
-sur DataCo est consigné dans `results/spark_runtime_contract.json`. Il ne démontre pas
-à lui seul une ingestion Kafka–Spark–HDFS de bout en bout.
-
-Un événement réel préparé, ne contenant pas de noms, emails ou adresses
-de clients, est conservé dans `results/real_event_example.json`.
+# Contrat Kafka–Spark
+
+Le schéma métier `ingestion/schemas/order_event.schema.json` est inchangé.
+Les 16 champs de premier niveau attendus par Spark sont présents :
+
+|Champs|JSON|Spark|Nullabilité producteur|
+|---|---|---|---|
+|order_id, event_id|string|StringType|non|
+|event_time, ingestion_time|string ISO 8601|StringType puis timestamp|non|
+|order_time, shipping_time|string ISO 8601|StringType puis timestamp|oui|
+|actual_shipping_days, scheduled_shipping_days|number|DoubleType|oui, sinon ≥ 0|
+|delay_days, delay_hours|number|DoubleType|oui, valeurs finies|
+|late_delivery_risk|integer|IntegerType|oui, sinon 0 ou 1|
+|delivery_status, shipping_mode, destination_country, destination_region, market|string|StringType|oui|
+
+Tous ces noms sont obligatoires même lorsque leur valeur peut être nulle.
+`_metadata` est facultatif, version `1.0`; Spark l'ignore. Les champs
+supplémentaires sont rejetés. Aucun nouvel attribut métier n'est introduit.
+`run_id` et `sent_ns` sont des **en-têtes Kafka** optionnels, hors JSON.
+
+L'identifiant reste `dataco-order-{order_id}` et constitue la clé Kafka.
+Les contrôles historiques imposent les dates calendaires valides,
+`ingestion_time` en UTC, `event_time == shipping_time`, l'ordre temporel
+commande/expédition et la cohérence des durées/délais quand renseignés.
+La préparation DataCo garde une commande par Order Id : elle représente
+des commandes, pas toutes les lignes articles. Le remplissage historique
+de labels absents par 0 reste une limite de la préparation initiale.
+
+Référence Membre 3 : `streaming/schema.py` et `streaming/transformations.py`
+du commit `699a2e6`, copiés uniquement comme fixtures de test. La branche
+main auditée n'avait pas encore les composants collectifs de streaming.
+`python -m ingestion.contract_week6 --output tmp/contract.json` vérifie
+automatiquement noms, types et possibilité de nulls, sans PySpark.
+Le résultat exécuté est `results/spark_static_contract.json` : PASS.
+
+La nullabilité Spark est plus permissive : les identifiants sont nullable
+dans son schéma; le producteur reste volontairement plus strict. Les
+catégories historiques libres ne sont pas remplacées par des listes
+inventées. Les timestamps DataCo sans fuseau sont interprétés en UTC
+dans le test local; cette convention doit être confirmée collectivement.
+
+Le contrôle runtime optionnel utilise les mêmes `from_json` et
+`clean_events`, en local, sans modifier le service du Membre 3. Son résultat
+est PASS sur 100 événements synthétiques sous PySpark 4.3.0 et Java 21;
+voir `results/spark_runtime_synthetic_contract.json`. Le contrôle complémentaire
+sur DataCo est consigné dans `results/spark_runtime_contract.json`. Il ne démontre pas
+à lui seul une ingestion Kafka–Spark–HDFS de bout en bout.
+
+Un événement réel préparé, ne contenant pas de noms, emails ou adresses
+de clients, est conservé dans `results/real_event_example.json`.
 
 
 ## 17. Observabilité
@@ -298,8 +301,9 @@ flowchart LR
 |Preuve|Résultat|
 |---|---|
 |baseline_tests.txt|67 passed in 23.09s|
-|unit_tests.txt|90 passed, 6 skipped in 4.76s|
+|unit_tests.txt|90 passed, 7 skipped in 6.29s|
 |integration_tests.txt|4 passed in 8.18s|
+|consumer_restart_test.txt|1 passed in 6.53s|
 |load_tests.txt|1 passed in 198.57s (0:03:18)|
 
 Résilience : 3/3 scénarios PASS
@@ -320,7 +324,7 @@ Les PNG screenshots/ proviennent de Graphics.CopyFromScreen. Les captures result
 
 ![Résultats réels à 50 000 événements](screenshots/results_50000.png)
 
-![Tests unitaires](screenshots/99_final_tests.png)
+![Tests unitaires finaux](screenshots/102_final_tests.png)
 
 ## 22. Commandes exécutées
 
@@ -332,7 +336,7 @@ Producteur/validation : instrumentation et routage DLQ rétrocompatibles. Nouvea
 
 ## 24. Contributions GitHub
 
-Branche feature/member2-week6, commits progressifs. Les identifiants et résultats de la publication/PR/fusion sont consignés dans results/git_delivery.json après vérification. La fusion exige les tests et checks applicables, sans contournement de protection. Le dossier physique reste nommé global-supply-chain-week5.
+Branche `feature/member2-week6`. [Pull Request fonctionnelle #1](https://github.com/ay0788/global-supply-chain-disruption-predictor/pull/1) fusionnée : **True**, le 2026-11-27T20:56:31Z. Commit de fusion `52c51efd2f639a6b67e9cac528a6a77343d643db`, vérifié sur main locale (`52c51efd2f639a6b67e9cac528a6a77343d643db`). La CI GitHub a validé le SHA `54df3d3359fa7790f1bb667a08fa0f750659d6b7`. Les preuves de ce contrôle sont dans results/git_delivery.json et screenshots/103_github_primary_merge.png. Le contrôle complémentaire de fermeture/réouverture du consommateur et ce reçu sont publiés dans une PR de validation distincte, sans modification de la logique de production. La branche distante est conservée.
 
 ## 25. Limites du système
 

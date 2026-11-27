@@ -113,3 +113,67 @@ def test_real_unreachable_delivery_is_reported():
     result = run(args)
     assert result['status'] == 'failed' and result['confirmed'] == 0
     assert result['delivery_errors'] == 1 and result['pending'] == 0
+
+
+def test_consumer_close_reopen_committed_offset_recovery(tmp_path):
+    from confluent_kafka import TopicPartition
+    from ingestion.consumer_check import verify_message
+    topic = 'supply_chain_week6_consumer_restart_' + uuid.uuid4().hex[:8]
+    group = uuid.uuid4().hex
+    ensure_topic(BROKER, topic)
+    lines = Path('ingestion/fixtures/week5/valid_100.jsonl').read_text().splitlines()
+    remaining = tmp_path / 'remaining.jsonl'
+    remaining.write_text('\n'.join(lines[50:]) + '\n', encoding='utf-8')
+    arguments = ['--topic', topic, '--broker', BROKER, '--rate', '0', '--quiet', '--max-events', '50']
+    first = parser().parse_args(['--input', 'ingestion/fixtures/week5/valid_100.jsonl', *arguments])
+    assert run(first)['confirmed'] == 50
+    ids = []
+
+    def collect(c, count):
+        deadline = time.monotonic() + 30
+        consumed = 0
+        while consumed < count and time.monotonic() < deadline:
+            message = c.poll(.2)
+            if message is None:
+                continue
+            assert not message.error(), message.error()
+            ids.append(verify_message(message)['event_id'])
+            consumed += 1
+        assert consumed == count
+        c.commit(message=message, asynchronous=False)
+
+    c = consumer(BROKER, group)
+    try:
+        c.subscribe([topic])
+        collect(c, 25)
+    finally:
+        c.close()  # actual client shutdown; the next client is a new instance
+    second = parser().parse_args(['--input', str(remaining), *arguments])
+    assert run(second)['confirmed'] == 50  # publication continues with no active test consumer
+    checker = consumer(BROKER, group)
+    partition = TopicPartition(topic, 0)
+    try:
+        checker.list_topics(topic, timeout=10)
+        _, high = checker.get_watermark_offsets(partition, timeout=10)
+        committed_before = checker.committed([partition], timeout=10)[0].offset
+    finally:
+        checker.close()
+    assert high == 100 and committed_before == 25
+    restarted_at = time.monotonic()
+    c = consumer(BROKER, group)
+    try:
+        c.subscribe([topic])  # same group resumes its persisted offset, not earliest
+        collect(c, 75)
+        committed_after = c.committed([partition], timeout=10)[0].offset
+    finally:
+        c.close()
+    assert committed_after == 100
+    assert len(ids) == len(set(ids)) == 100
+    assert set(ids) == {json.loads(line)['event_id'] for line in lines}
+    proof = dict(status='passed', acknowledged=100, consumed=100, unique=100, duplicates=0,
+                 committed_before=committed_before, committed_after=committed_after,
+                 lag_while_closed=high - committed_before, lag_after_recovery=high - committed_after,
+                 recovery_seconds=time.monotonic() - restarted_at, scope='new consumer instance, persisted Kafka group offset')
+    print('CONSUMER_RESTART_PROOF ' + json.dumps(proof))
+    if os.getenv('WEEK6_SAVE_RESTART_PROOF'):
+        Path(os.environ['WEEK6_SAVE_RESTART_PROOF']).write_text(json.dumps(proof, indent=2), encoding='utf-8')

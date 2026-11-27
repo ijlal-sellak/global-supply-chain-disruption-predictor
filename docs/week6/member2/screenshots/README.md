@@ -20,6 +20,9 @@ Les graphiques calculés sont rangés séparément dans `../figures/`.
 |consumer_paused-*-completed.png|Rattrapage du lot après pause de lecture|
 |85_resilience_summary.png|Fin des scénarios de résilience|
 |99_final_tests.png|90 tests PASS, 6 tests lourds désactivés par défaut|
+|101_consumer_restart.png|Fermeture/réouverture réelle du client consommateur et reprise depuis l'offset enregistré|
+|102_final_tests.png|Validation unitaire après ajout du test de redémarrage du consommateur|
+|103_github_primary_merge.png|Réponse réelle de l'API GitHub confirmant la fusion fonctionnelle et ses checks|
 |desktop_probe.png|Vérification initiale de l'accès au bureau; contexte VS Code historique, pas une preuve de benchmark|
 
 Les captures `results_*` montrent **la lecture de résultats déjà mesurés**,

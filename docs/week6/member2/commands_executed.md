@@ -130,3 +130,32 @@ Les sorties PowerShell sont archivées en UTF-8 avec fins de lignes LF et
 espaces terminaux supprimés, sans modifier les résultats. Les PNG et PDF
 sont marqués binaires dans les attributs Git de ce seul dossier documentaire,
 afin de préserver leurs octets et d'éviter leur traitement comme texte.
+
+## Livraison GitHub et contrôle complémentaire
+
+La branche a été poussée sur origin; la PR fonctionnelle n°1 a été créée
+via l'API GitHub puis fusionnée après deux checks `unit-contracts` réussis.
+Commit de fusion : `52c51efd2f639a6b67e9cac528a6a77343d643db`.
+La branche main locale a été avancée en fast-forward et vérifiée, puis
+le travail documentaire a repris sur `feature/member2-week6`.
+
+```powershell
+git push -u origin feature/member2-week6
+git fetch origin main --depth=20
+git switch main
+git merge --ff-only origin/main
+git status --short
+git switch feature/member2-week6
+git merge --ff-only origin/main
+$env:WEEK6_KAFKA='1'
+$env:WEEK6_SAVE_RESTART_PROOF='docs/week6/member2/results/consumer_restart.json'
+tmp/week5-venv/Scripts/python.exe -m pytest tests/test_week6_integration.py::test_consumer_close_reopen_committed_offset_recovery -v -s
+```
+
+Ce complément passe : 100 messages uniques reçus, offset de groupe enregistré
+25 → 100, backlog 75 → 0, reprise et fermeture en 0,234 s. Il prouve une
+fermeture/réouverture du client, en plus du test de pause de lecture.
+Après retrait des variables opt-in, pytest donne 90 PASS / 7 SKIP en 6,29 s.
+Le premier résultat unitaire est conservé dans `unit_tests_primary_validation.txt`.
+Le reçu GitHub est dans `git_delivery.json`. Les trois captures supplémentaires
+101/102/103 et ce test sont livrés par la PR complémentaire de validation.

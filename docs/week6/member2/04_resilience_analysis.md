@@ -17,3 +17,6 @@ La borne de récupération est mesurée entre la demande de redémarrage et le b
 |consumer_paused|n/a|0|1|
 
 Le délai configuré de pause ne décrit pas toute la durée de panne : commandes Docker, captures et disponibilité du broker ajoutent du temps. Les zéro retries affichés sont les compteurs de file locale et de réémission réseau échantillonnés, pas une absence de tentatives de connexion. Les erreurs et reconnexions restent visibles dans les journaux.
+
+
+Complément : fermeture réelle du client consommateur après 25 lectures et commit, publication avec ce client fermé, puis création d'une nouvelle instance dans le même groupe Kafka. 100 messages lus, 100 IDs uniques, offset enregistré 25 → 100, lag du groupe 75 → 0, rattrapage et fermeture en 0.234 s. Statut : passed. Preuves : results/consumer_restart.json et consumer_restart_test.txt.

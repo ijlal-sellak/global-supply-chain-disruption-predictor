@@ -140,14 +140,35 @@ def main():
                    'captures et disponibilité du broker ajoutent du temps. Les zéro retries affichés sont les '
                    'compteurs de file locale et de réémission réseau échantillonnés, pas une absence de tentatives '
                    'de connexion. Les erreurs et reconnexions restent visibles dans les journaux.\n')
+    restart_file = RESULTS / 'consumer_restart.json'
+    if restart_file.exists():
+        restart = json.loads(restart_file.read_text(encoding='utf-8'))
+        fault_text += (f"\n\nComplément : fermeture réelle du client consommateur après 25 lectures et commit, publication "
+                       f"avec ce client fermé, puis création d'une nouvelle instance dans le même groupe Kafka. "
+                       f"{restart['consumed']} messages lus, {restart['unique']} IDs uniques, "
+                       f"offset enregistré {restart['committed_before']} → {restart['committed_after']}, "
+                       f"lag du groupe {restart['lag_while_closed']} → {restart['lag_after_recovery']}, "
+                       f"rattrapage et fermeture en {restart['recovery_seconds']:.3f} s. "
+                       f"Statut : {restart['status']}. Preuves : results/consumer_restart.json et consumer_restart_test.txt.\n")
     (ROOT / '04_resilience_analysis.md').write_text(fault_text, encoding='utf-8')
-    tests = table([[name, test_summary(name)] for name in ('baseline_tests.txt', 'unit_tests.txt', 'integration_tests.txt', 'load_tests.txt')], ['Preuve', 'Résultat'])
+    tests = table([[name, test_summary(name)] for name in ('baseline_tests.txt', 'unit_tests.txt', 'integration_tests.txt', 'consumer_restart_test.txt', 'load_tests.txt')], ['Preuve', 'Résultat'])
     tests += '\n\nRésilience : ' + (f"{sum(r['status']=='passed' for r in resilience)}/{len(resilience)} scénarios PASS" if resilience else 'preuve absente')
     runtime_file = RESULTS / 'spark_runtime_contract.json'
     if runtime_file.exists():
         runtime = json.loads(runtime_file.read_text(encoding='utf-8')).get('runtime', {})
         tests += f"\n\nPySpark runtime : {runtime.get('status')}, {runtime.get('rows')} lignes, version {runtime.get('spark_version')}."
     (RESULTS / 'final_test_summary.md').write_text('# Résumé des validations\n\n' + tests, encoding='utf-8')
+    git_text = 'Branche feature/member2-week6, commits progressifs. Voir results/git_delivery.json pour le reçu de livraison vérifié.'
+    receipt_file = RESULTS / 'git_delivery.json'
+    if receipt_file.exists():
+        receipt = json.loads(receipt_file.read_text(encoding='utf-8'))
+        git_text = (f"Branche `feature/member2-week6`. [Pull Request fonctionnelle #{receipt['number']}]({receipt['pull_request']}) "
+                    f"fusionnée : **{receipt['merged']}**, le {receipt['merged_at']}. Commit de fusion "
+                    f"`{receipt['merge_commit']}`, vérifié sur main locale (`{receipt['local_main_verified']}`). "
+                    f"La CI GitHub a validé le SHA `{receipt['implementation_head']}`. "
+                    "Les preuves de ce contrôle sont dans results/git_delivery.json et screenshots/103_github_primary_merge.png. "
+                    "Le contrôle complémentaire de fermeture/réouverture du consommateur et ce reçu sont publiés dans "
+                    "une PR de validation distincte, sans modification de la logique de production. La branche distante est conservée.")
     sections = [
       ('Résumé exécutif', f'{passed}/{len(runs)} benchmarks réussis, {total:,} publications acquittées cumulées. Le producteur existant est instrumenté, une DLQ durable est ajoutée, les contrôles de contrat et de reprise sont automatisés. Les résultats sont mesurés localement; les limites collectives restent explicites.'),
       ('Contexte du projet', 'Global Supply Chain Disruption Predictor : ingestion DataCo vers Kafka puis Spark, stockage et exploitation analytique. Cette livraison couvre seulement la responsabilité de Aya Sdour, Membre 2.'),
@@ -169,10 +190,10 @@ def main():
       ('Tests automatisés', tests),
       ('Difficultés rencontrées', 'Sandbox Windows nécessitant des commandes autorisées; Docker initialement arrêté; fetch initial sans progression; main encore limité au squelette; GitHub CLI absent; commit d’offset auxiliaire du premier smoke en erreur malgré 100 messages livrés; course de propagation des métadonnées à la création de la DLQ, corrigée par attente bornée; ressources partagées et latences variables. ReportLab/Pillow ont été contraints à des versions compatibles après un premier conflit. pip check signale aussi des dépendances ML héritées hors périmètre (torch/huggingface), non modifiées; la CI utilise une installation propre des seules dépendances ingestion. Ces difficultés ne sont pas masquées par des chiffres inventés.'),
       ('Solutions apportées', 'Réutilisation du dépôt propre, branche créée depuis origin/main, import sélectif Membre 2, broker dédié, capture native Windows, comparaison par watermarks et IDs, mesures archivées et API GitHub authentifiée en mémoire sans journaliser les credentials.'),
-      ('Captures d’écran commentées', 'Les PNG screenshots/ proviennent de Graphics.CopyFromScreen. Les captures results_1000, results_10000, results_50000 montrent la lecture des résultats réels dans PowerShell; les autres photographient l’exécution. Certaines premières captures montrent un écran partiellement défilé : elles ne remplacent pas les fichiers JSON complets. Les graphiques figures/ sont des tracés de données, jamais qualifiés de captures.\n\n![Résultats réels à 50 000 événements](screenshots/results_50000.png)\n\n![Tests unitaires](screenshots/99_final_tests.png)'),
+      ('Captures d’écran commentées', 'Les PNG screenshots/ proviennent de Graphics.CopyFromScreen. Les captures results_1000, results_10000, results_50000 montrent la lecture des résultats réels dans PowerShell; les autres photographient l’exécution. Certaines premières captures montrent un écran partiellement défilé : elles ne remplacent pas les fichiers JSON complets. Les graphiques figures/ sont des tracés de données, jamais qualifiés de captures.\n\n![Résultats réels à 50 000 événements](screenshots/results_50000.png)\n\n![Tests unitaires finaux](screenshots/102_final_tests.png)'),
       ('Commandes exécutées', 'Voir commands_executed.md et ingestion/README.MD. Les sorties baseline, unitaires, intégration, charge, résilience et Spark sont conservées dans results/. Les gros datasets, journaux temporaires et environnements ne sont pas versionnés.'),
       ('Fichiers créés et modifiés', 'Producteur/validation : instrumentation et routage DLQ rétrocompatibles. Nouveaux modules metrics, benchmark, benchmark_suite, dlq, resilience, monitor_lag et contract_week6. Tests Membre 2 distincts, fixtures de référence Spark, compose dédié, helpers de capture et génération de rapport. Documentation et preuves sous docs/week6/member2. .gitignore renforcé; nouveau workflow CI Membre 2. Aucun code applicatif des autres membres modifié.'),
-      ('Contributions GitHub', 'Branche feature/member2-week6, commits progressifs. Les identifiants et résultats de la publication/PR/fusion sont consignés dans results/git_delivery.json après vérification. La fusion exige les tests et checks applicables, sans contournement de protection. Le dossier physique reste nommé global-supply-chain-week5.'),
+      ('Contributions GitHub', git_text),
       ('Limites du système', 'Un broker, réplication 1, absence de test de perte définitive du volume Kafka. Pas de TLS/SASL sur ce service de test limité à loopback. DLQ mono-écrivain, reprise au moins une fois, déduplication applicative non persistante. Les champs libres historiques restent ceux du contrat adopté. Le test Spark local ne valide pas tout le déploiement collectif. Les données de performance dépendent de la machine et de sa charge.'),
       ('Travail restant pour la semaine 7', 'Valider le pipeline collectif avec le schéma réellement déployé du Membre 3; confirmer le fuseau des dates DataCo; dimensionner un cluster répliqué, les partitions et la rétention; décider d’un état de déduplication durable et d’une politique de réparation DLQ; refaire les charges sur un environnement dédié; préparer la soutenance avec les commandes fournies.'),
       ('Conclusion', 'Cette livraison réutilise les acquis et fournit des contrôles reproductibles de livraison, qualité, performance et reprise. Les critères effectivement validés sont reliés aux preuves; les limites de déploiement collectif et de garanties de livraison restent clairement distinguées des résultats locaux.')]

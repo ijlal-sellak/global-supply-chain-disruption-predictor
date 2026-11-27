@@ -1,7 +1,8 @@
 {
   "status": "passed",
   "branch": "feature/member2-week6",
-  "changed_files": 154,
+  "changed_files": 17,
+  "base_commit": "52c51efd2f639a6b67e9cac528a6a77343d643db",
   "secret_scan": "known token and private-key patterns; no secret values emitted",
   "excluded_raw_dataset": true,
   "problems": []

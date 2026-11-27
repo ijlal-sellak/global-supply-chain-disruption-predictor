@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "acknowledged": 100,
+  "consumed": 100,
+  "unique": 100,
+  "duplicates": 0,
+  "committed_before": 25,
+  "committed_after": 100,
+  "lag_while_closed": 75,
+  "lag_after_recovery": 0,
+  "recovery_seconds": 0.23399999999674037,
+  "scope": "new consumer instance, persisted Kafka group offset"
+}

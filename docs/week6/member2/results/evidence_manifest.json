@@ -25,9 +25,9 @@
   },
   {
     "path": "docs/week6/member2/04_resilience_analysis.md",
-    "bytes": 1833,
+    "bytes": 2235,
     "hash_mode": "utf8-lf",
-    "sha256": "4236cd4348220876006381fd616e86a4abedde3dc2b38e3b15df7597d209632e"
+    "sha256": "f6d8916af78118558bfe06e1c0f47742779bf0f3a249198e04d0a2fe6e02a0c6"
   },
   {
     "path": "docs/week6/member2/05_dlq_documentation.md",
@@ -43,21 +43,21 @@
   },
   {
     "path": "docs/week6/member2/07_final_report.md",
-    "bytes": 21439,
+    "bytes": 22437,
     "hash_mode": "utf8-lf",
-    "sha256": "ccf86c2a8345f3d2bdbc49e6cb1c32d517aab3332a8af2f961716e94b2b4734f"
+    "sha256": "8c3dc9416691eb5e1ab016313a8a9be8af72e5194a3155f5fb1cb3b6b523e243"
   },
   {
     "path": "docs/week6/member2/07_final_report.pdf",
-    "bytes": 488089,
+    "bytes": 488714,
     "hash_mode": "raw-binary",
-    "sha256": "5bec448160da41e92d59dd2adfa04cca33d2bcf31679f8a93e93ea3f136c9b3a"
+    "sha256": "87e2200110b99cd8d06a6d58043ce264e4ed3ede9bf35578079e3686aa9b86af"
   },
   {
     "path": "docs/week6/member2/commands_executed.md",
-    "bytes": 6605,
+    "bytes": 8033,
     "hash_mode": "utf8-lf",
-    "sha256": "721d201c2c45df502a4d36b0e2dfb66e3d80e08bcc8af677e67e0133658e9b94"
+    "sha256": "581b91f51eeff87c252731cbc6ace0ea08a10523908be0cba64f8472e0f19b85"
   },
   {
     "path": "docs/week6/member2/figures/duration_comparison.png",
@@ -126,6 +126,18 @@
     "sha256": "49bd8041bfec1ebe64acb75016f9def5a187ab88edb9ef7b5399ea47fb543fd4"
   },
   {
+    "path": "docs/week6/member2/results/consumer_restart.json",
+    "bytes": 316,
+    "hash_mode": "utf8-lf",
+    "sha256": "f1b3634d0316d0f8ff7bca91c21d49fdfa9af6787fe555eafe1cca921e730c9e"
+  },
+  {
+    "path": "docs/week6/member2/results/consumer_restart_test.txt",
+    "bytes": 2609,
+    "hash_mode": "utf8-lf",
+    "sha256": "ed04170a6a9fa966995c62cb6c5a016f72132a612ed9434a8d9abbaab5446ec1"
+  },
+  {
     "path": "docs/week6/member2/results/environment.json",
     "bytes": 628,
     "hash_mode": "utf8-lf",
@@ -139,9 +151,15 @@
   },
   {
     "path": "docs/week6/member2/results/final_test_summary.md",
-    "bytes": 322,
+    "bytes": 368,
     "hash_mode": "utf8-lf",
-    "sha256": "a1ca2ea1b9c4fe128e7998dd993b69942cacdb666c5d69c6d5a548a03d447e19"
+    "sha256": "8f6809690dcf24738baad255e4cd7f53a350ddb44a5d11dd92ca863224107964"
+  },
+  {
+    "path": "docs/week6/member2/results/git_delivery.json",
+    "bytes": 1080,
+    "hash_mode": "utf8-lf",
+    "sha256": "d66ff7f8cfd4cdef52442787d14569eb372458df17f374179e96e362bd483e57"
   },
   {
     "path": "docs/week6/member2/results/integration_first_attempt.txt",
@@ -169,6 +187,12 @@
   },
   {
     "path": "docs/week6/member2/results/repository_review.json",
+    "bytes": 278,
+    "hash_mode": "utf8-lf",
+    "sha256": "966b5fb05e1da62d4d5bb7fa5c371549bbf1c01ead67e498766fa3d67fca7fd7"
+  },
+  {
+    "path": "docs/week6/member2/results/repository_review_primary.json",
     "bytes": 218,
     "hash_mode": "utf8-lf",
     "sha256": "1f92cf3702b768a8eda13dd072714333fe0c0cad8dffab523913cd0ad653eb63"
@@ -391,6 +415,12 @@
   },
   {
     "path": "docs/week6/member2/results/unit_tests.txt",
+    "bytes": 190,
+    "hash_mode": "utf8-lf",
+    "sha256": "c50270a731db8d666da5330b55099cfacea20fc8184bd2284295e7cbcd3516e8"
+  },
+  {
+    "path": "docs/week6/member2/results/unit_tests_primary_validation.txt",
     "bytes": 192,
     "hash_mode": "utf8-lf",
     "sha256": "694a2fbe69d0c2271fa7a68fe81412e3aabec140f161943f1b4ec48f93d6f303"
@@ -400,6 +430,24 @@
     "bytes": 71062,
     "hash_mode": "raw-binary",
     "sha256": "a8d44cc825bf0fd64b8600bc540eb1a6e84c05e7df377ec54d16b03982970d30"
+  },
+  {
+    "path": "docs/week6/member2/screenshots/101_consumer_restart.png",
+    "bytes": 98664,
+    "hash_mode": "raw-binary",
+    "sha256": "c98efd3dabc44efa213166527b7048fce0691acf774c351efce5251bc0f4a1e7"
+  },
+  {
+    "path": "docs/week6/member2/screenshots/102_final_tests.png",
+    "bytes": 18789,
+    "hash_mode": "raw-binary",
+    "sha256": "7e8028ccde2a1cacbc9cb8299c51a48860b9678e44c2898a63bfcf2a9732693f"
+  },
+  {
+    "path": "docs/week6/member2/screenshots/103_github_primary_merge.png",
+    "bytes": 73212,
+    "hash_mode": "raw-binary",
+    "sha256": "95a1de2aaf1a7cdbdbd20e2fb05092c1e53be0808ae876dc94e86255cdbd880f"
   },
   {
     "path": "docs/week6/member2/screenshots/80_integration_dlq_replay.png",
@@ -505,9 +553,9 @@
   },
   {
     "path": "docs/week6/member2/screenshots/README.md",
-    "bytes": 2302,
+    "bytes": 2630,
     "hash_mode": "utf8-lf",
-    "sha256": "a560efe42a7c08680a47b5297da6569611d6bad7dca06cc24fda991f029ba4d5"
+    "sha256": "10e87002e2d1e8ae356611e617dab8d53156c830dc97ba51ce646f61bc5393e4"
   },
   {
     "path": "docs/week6/member2/screenshots/reliability-100-r1-ecfdd3.png",
