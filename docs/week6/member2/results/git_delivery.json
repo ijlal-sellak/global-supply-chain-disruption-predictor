@@ -1,0 +1,27 @@
+{
+  "captured_at": "2026-11-27T21:02:24.447975+00:00",
+  "scope": "Primary functional delivery; subsequent documentation/validation PR is tracked separately on GitHub",
+  "branch": "feature/member2-week6",
+  "pull_request": "https://github.com/ay0788/global-supply-chain-disruption-predictor/pull/1",
+  "number": 1,
+  "state": "closed",
+  "merged": true,
+  "merged_at": "2026-11-27T20:56:31Z",
+  "implementation_head": "54df3d3359fa7790f1bb667a08fa0f750659d6b7",
+  "merge_commit": "52c51efd2f639a6b67e9cac528a6a77343d643db",
+  "local_main_verified": "52c51efd2f639a6b67e9cac528a6a77343d643db",
+  "checks": [
+    {
+      "name": "unit-contracts",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/ay0788/global-supply-chain-disruption-predictor/actions/runs/46066648410/job/140733462954"
+    },
+    {
+      "name": "unit-contracts",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/ay0788/global-supply-chain-disruption-predictor/actions/runs/46066554950/job/140733153111"
+    }
+  ]
+}
