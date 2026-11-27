@@ -1,0 +1,22 @@
+{
+  "python": "3.12.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "confluent-kafka": "2.16.2",
+    "pytest": "8.4.2",
+    "pandas": "2.2.3",
+    "jsonschema": "4.23.0",
+    "matplotlib": "3.11.2",
+    "psutil": "7.2.2",
+    "reportlab": "4.5.1",
+    "pillow": "11.1.0"
+  },
+  "dataset": {
+    "prepared_rows": 65752,
+    "bytes": 10638518,
+    "sha256": "9795746a4b88482876cbb923090a445681c4ae6552fb317a0cd1946867b7f2f3",
+    "tracked": false,
+    "source": "External read-only prepared DataCo CSV"
+  },
+  "docker": "member2-week6-kafka|apache/kafka:4.4.0|Up 12 hours (healthy)|127.0.0.1:29092->29092/tcp"
+}

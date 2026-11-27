@@ -1,0 +1,168 @@
+{
+  "run_id": "consumer_paused-d984d3",
+  "timestamp": "2026-11-27T08:19:01.357620+00:00",
+  "profile": "reliability",
+  "volume": 100,
+  "topic": "supply_chain_week6_resilience",
+  "broker": "127.0.0.1:29092",
+  "status": "passed",
+  "submitted": 100,
+  "acknowledged": 100,
+  "consumed": 100,
+  "rejected": 0,
+  "duplicates": 0,
+  "missing": 0,
+  "unexpected": 0,
+  "schema_errors": 0,
+  "offset_errors": 0,
+  "offsets_start": 200,
+  "offsets_end": 300,
+  "duration_seconds": 5.202999999979511,
+  "throughput_per_second": 19.21968095337186,
+  "producer_throughput": 92.76437848042733,
+  "ack_latency": {
+    "count": 100,
+    "mean_ms": 988.17,
+    "p50_ms": 984.0,
+    "p95_ms": 1046.0,
+    "p99_ms": 1062.0
+  },
+  "end_to_end_latency": {
+    "count": 100,
+    "mean_ms": 4951.535539,
+    "p50_ms": 4948.763849999999,
+    "p95_ms": 4991.9288799999995,
+    "p99_ms": 4999.713939
+  },
+  "error_rate": 0.0,
+  "delivery_rate": 1.0,
+  "enqueue_retries": 0,
+  "network_retries_sampled": 0,
+  "lag_peak": 100,
+  "lag_final": 0,
+  "lag_samples": [
+    {
+      "seconds": 0.0779999999795109,
+      "lag": 0
+    },
+    {
+      "seconds": 0.34399999998277053,
+      "lag": 0
+    },
+    {
+      "seconds": 0.6099999999860302,
+      "lag": 0
+    },
+    {
+      "seconds": 0.875,
+      "lag": 0
+    },
+    {
+      "seconds": 1.1410000000032596,
+      "lag": 100
+    },
+    {
+      "seconds": 1.3910000000032596,
+      "lag": 100
+    },
+    {
+      "seconds": 1.6570000000065193,
+      "lag": 100
+    },
+    {
+      "seconds": 1.9070000000065193,
+      "lag": 100
+    },
+    {
+      "seconds": 2.172000000020489,
+      "lag": 100
+    },
+    {
+      "seconds": 2.422000000020489,
+      "lag": 100
+    },
+    {
+      "seconds": 2.6880000000237487,
+      "lag": 100
+    },
+    {
+      "seconds": 2.9380000000237487,
+      "lag": 100
+    },
+    {
+      "seconds": 3.202999999979511,
+      "lag": 100
+    },
+    {
+      "seconds": 3.452999999979511,
+      "lag": 100
+    },
+    {
+      "seconds": 3.7189999999827705,
+      "lag": 100
+    },
+    {
+      "seconds": 3.98499999998603,
+      "lag": 100
+    },
+    {
+      "seconds": 4.23499999998603,
+      "lag": 100
+    },
+    {
+      "seconds": 4.5,
+      "lag": 100
+    },
+    {
+      "seconds": 4.75,
+      "lag": 100
+    },
+    {
+      "seconds": 5.0,
+      "lag": 100
+    }
+  ],
+  "cpu_process_mean_percent": 3.2649999999999997,
+  "rss_process_peak_mb": 40.375,
+  "consumer_errors": [],
+  "validation_errors": [],
+  "producer": {
+    "read": 100,
+    "validated": 100,
+    "rejected": 0,
+    "enqueued": 100,
+    "confirmed": 100,
+    "delivery_errors": 0,
+    "enqueue_errors": 0,
+    "retries": 0,
+    "pending": 0,
+    "interrupted": false,
+    "dry_run": false,
+    "topic": "supply_chain_week6_resilience",
+    "run_id": "consumer_paused-d984d3",
+    "profile": "reliability",
+    "kafka_errors": 0,
+    "network_retries": 0,
+    "broker_connects": 1,
+    "broker_disconnects": 0,
+    "duration_seconds": 1.077999999979511,
+    "confirmed_per_second": 92.76437848042733,
+    "requested_rate": 0.0,
+    "fatal_error": null,
+    "ack_latency": {
+      "count": 100,
+      "mean_ms": 988.17,
+      "p50_ms": 984.0,
+      "p95_ms": 1046.0,
+      "p99_ms": 1062.0
+    },
+    "dlq_confirmed": 0,
+    "dlq_errors": 0,
+    "dlq_durable_fallback": false,
+    "status": "completed"
+  },
+  "scenario": "consumer_paused",
+  "fault_timeline": [],
+  "fault_errors": [],
+  "recovery_upper_bound_seconds": null
+}

@@ -1,0 +1,149 @@
+============================= test session starts =============================
+
+platform win32 -- Python 3.12.0, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\sdour\Documents\global-supply-chain-disruption-predictor\global-supply-chain-week5\tmp\week5-venv\Scripts\python.exe
+
+cachedir: .pytest_cache
+
+rootdir: C:\Users\sdour\Documents\global-supply-chain-disruption-predictor\global-supply-chain-week5
+
+collecting ... collected 67 items
+
+
+
+tests/test_ingestion_week4.py::test_prepare_raw_deduplicates_and_drops_pii PASSED [  1%]
+
+tests/test_ingestion_week4.py::test_stable_identifier_and_json PASSED    [  2%]
+
+tests/test_ingestion_week4.py::test_required_missing[order_id] PASSED    [  4%]
+
+tests/test_ingestion_week4.py::test_required_missing[event_time] PASSED  [  5%]
+
+tests/test_ingestion_week4.py::test_invalid_fields[event_time-2017-02-30T12:00:00] PASSED [  7%]
+
+tests/test_ingestion_week4.py::test_invalid_fields[event_time-2017-01-03] PASSED [  8%]
+
+tests/test_ingestion_week4.py::test_invalid_fields[event_id-dataco-order-999] PASSED [ 10%]
+
+tests/test_ingestion_week4.py::test_invalid_fields[late_delivery_risk-2] PASSED [ 11%]
+
+tests/test_ingestion_week4.py::test_invalid_fields[late_delivery_risk-0.5] PASSED [ 13%]
+
+tests/test_ingestion_week4.py::test_invalid_fields[actual_shipping_days-NaN] PASSED [ 14%]
+
+tests/test_ingestion_week4.py::test_invalid_fields[delay_days-Infinity] PASSED [ 16%]
+
+tests/test_ingestion_week4.py::test_invalid_fields[scheduled_shipping_days--1] PASSED [ 17%]
+
+tests/test_ingestion_week4.py::test_invalid_fields[order_id-person@example.invalid] PASSED [ 19%]
+
+tests/test_ingestion_week4.py::test_invalid_fields[delay_hours-abc] PASSED [ 20%]
+
+tests/test_ingestion_week4.py::test_nullable_fields_and_pii_allowlist PASSED [ 22%]
+
+tests/test_ingestion_week4.py::test_wire_contract_strict[<lambda>0] PASSED [ 23%]
+
+tests/test_ingestion_week4.py::test_wire_contract_strict[<lambda>1] PASSED [ 25%]
+
+tests/test_ingestion_week4.py::test_wire_contract_strict[<lambda>2] PASSED [ 26%]
+
+tests/test_ingestion_week4.py::test_wire_contract_strict[<lambda>3] PASSED [ 28%]
+
+tests/test_ingestion_week4.py::test_wire_contract_strict[<lambda>4] PASSED [ 29%]
+
+tests/test_ingestion_week4.py::test_legacy_without_metadata PASSED       [ 31%]
+
+tests/test_ingestion_week4.py::test_dry_run_skips_invalid_continues_and_redacts PASSED [ 32%]
+
+tests/test_ingestion_week4.py::test_cli_aliases_and_environment PASSED   [ 34%]
+
+tests/test_ingestion_week4.py::test_cli_invalid[args0] PASSED            [ 35%]
+
+tests/test_ingestion_week4.py::test_cli_invalid[args1] PASSED            [ 37%]
+
+tests/test_ingestion_week4.py::test_cli_invalid[args2] PASSED            [ 38%]
+
+tests/test_ingestion_week4.py::test_cli_invalid[args3] PASSED            [ 40%]
+
+tests/test_ingestion_week4.py::test_cli_invalid[args4] PASSED            [ 41%]
+
+tests/test_ingestion_week4.py::test_publish_mock_retries_and_confirmation PASSED [ 43%]
+
+tests/test_ingestion_week4.py::test_failures_not_success[fake0] PASSED   [ 44%]
+
+tests/test_ingestion_week4.py::test_failures_not_success[fake1] PASSED   [ 46%]
+
+tests/test_ingestion_week4.py::test_failures_not_success[fake2] PASSED   [ 47%]
+
+tests/test_ingestion_week4.py::test_missing_file_reports_failure PASSED  [ 49%]
+
+tests/test_ingestion_week4.py::test_stop_before_publish_and_zero_limit PASSED [ 50%]
+
+tests/test_ingestion_week4.py::test_verify_consumed_message PASSED       [ 52%]
+
+tests/test_ingestion_week4.py::test_constructor_connection_error PASSED  [ 53%]
+
+tests/test_ingestion_week4.py::test_native_numeric_target_not_coerced[True] PASSED [ 55%]
+
+tests/test_ingestion_week4.py::test_native_numeric_target_not_coerced[0.5] PASSED [ 56%]
+
+tests/test_ingestion_week4.py::test_consumed_non_json_rejected PASSED    [ 58%]
+
+tests/test_ingestion_week4.py::test_unknown_schema_version PASSED        [ 59%]
+
+tests/test_ingestion_week4.py::test_float_label_wire_rejected_for_spark_integer PASSED [ 61%]
+
+tests/test_ingestion_week5.py::test_samples_reproducible_and_distinct PASSED [ 62%]
+
+tests/test_ingestion_week5.py::test_missing_names_in_rejections[order_id] PASSED [ 64%]
+
+tests/test_ingestion_week5.py::test_missing_names_in_rejections[market] PASSED [ 65%]
+
+tests/test_ingestion_week5.py::test_missing_names_in_rejections[event_time] PASSED [ 67%]
+
+tests/test_ingestion_week5.py::test_missing_names_in_rejections[delay_hours] PASSED [ 68%]
+
+tests/test_ingestion_week5.py::test_bad_values_rejected[late_delivery_risk-1.0] PASSED [ 70%]
+
+tests/test_ingestion_week5.py::test_bad_values_rejected[late_delivery_risk-True] PASSED [ 71%]
+
+tests/test_ingestion_week5.py::test_bad_values_rejected[order_id-12] PASSED [ 73%]
+
+tests/test_ingestion_week5.py::test_bad_values_rejected[actual_shipping_days-2] PASSED [ 74%]
+
+tests/test_ingestion_week5.py::test_bad_values_rejected[actual_shipping_days-nan] PASSED [ 76%]
+
+tests/test_ingestion_week5.py::test_bad_values_rejected[delay_hours-inf] PASSED [ 77%]
+
+tests/test_ingestion_week5.py::test_bad_values_rejected[actual_shipping_days--1] PASSED [ 79%]
+
+tests/test_ingestion_week5.py::test_bad_values_rejected[ingestion_time-2026-11-21T00:00:00] PASSED [ 80%]
+
+tests/test_ingestion_week5.py::test_bad_values_rejected[event_time-2017-02-30T12:00:00] PASSED [ 82%]
+
+tests/test_ingestion_week5.py::test_bad_values_rejected[order_time-2018-01-01T12:00:00] PASSED [ 83%]
+
+tests/test_ingestion_week5.py::test_bad_values_rejected[delay_hours-999] PASSED [ 85%]
+
+tests/test_ingestion_week5.py::test_bad_values_rejected[delay_days-999] PASSED [ 86%]
+
+tests/test_ingestion_week5.py::test_invalid_fixtures PASSED              [ 88%]
+
+tests/test_ingestion_week5.py::test_ids_stable_across_time_and_field_order PASSED [ 89%]
+
+tests/test_ingestion_week5.py::test_duplicate_vs_conflict PASSED         [ 91%]
+
+tests/test_ingestion_week5.py::test_invalid_does_not_reserve_id PASSED   [ 92%]
+
+tests/test_ingestion_week5.py::test_validate_outputs_and_bad_json PASSED [ 94%]
+
+tests/test_ingestion_week5.py::test_jsonl_dry_run_100_without_kafka PASSED [ 95%]
+
+tests/test_ingestion_week5.py::test_dedup_opt_in_preserves_legacy_replay PASSED [ 97%]
+
+tests/test_ingestion_week5.py::test_missing_ack_is_failure PASSED        [ 98%]
+
+tests/test_ingestion_week5.py::test_integration_comparison_checks_ids_not_just_counts PASSED [100%]
+
+
+
+============================= 67 passed in 23.09s =============================

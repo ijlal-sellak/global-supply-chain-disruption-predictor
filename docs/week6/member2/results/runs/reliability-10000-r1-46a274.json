@@ -1,0 +1,376 @@
+{
+  "run_id": "reliability-10000-r1-46a274",
+  "timestamp": "2026-11-27T07:48:58.939309+00:00",
+  "profile": "reliability",
+  "volume": 10000,
+  "topic": "supply_chain_week6_benchmark",
+  "broker": "127.0.0.1:29092",
+  "status": "passed",
+  "submitted": 10000,
+  "acknowledged": 10000,
+  "consumed": 10000,
+  "rejected": 0,
+  "duplicates": 0,
+  "missing": 0,
+  "unexpected": 0,
+  "schema_errors": 0,
+  "offset_errors": 0,
+  "offsets_start": 13500,
+  "offsets_end": 23500,
+  "duration_seconds": 20.65700000000652,
+  "throughput_per_second": 484.0974003968071,
+  "producer_throughput": 490.0519455058099,
+  "ack_latency": {
+    "count": 10000,
+    "mean_ms": 82.4092,
+    "p50_ms": 23.5,
+    "p95_ms": 422.0,
+    "p99_ms": 532.0
+  },
+  "end_to_end_latency": {
+    "count": 10000,
+    "mean_ms": 104.99655190000001,
+    "p50_ms": 29.138599999999997,
+    "p95_ms": 493.02094499999976,
+    "p99_ms": 640.6939510000001
+  },
+  "error_rate": 0.0,
+  "delivery_rate": 1.0,
+  "enqueue_retries": 0,
+  "network_retries_sampled": 0,
+  "lag_peak": 665,
+  "lag_final": 0,
+  "lag_samples": [
+    {
+      "seconds": 0.06300000002374873,
+      "lag": 0
+    },
+    {
+      "seconds": 0.34399999998277053,
+      "lag": 0
+    },
+    {
+      "seconds": 0.625,
+      "lag": 351
+    },
+    {
+      "seconds": 0.875,
+      "lag": 0
+    },
+    {
+      "seconds": 1.1570000000065193,
+      "lag": 0
+    },
+    {
+      "seconds": 1.4070000000065193,
+      "lag": 0
+    },
+    {
+      "seconds": 1.672000000020489,
+      "lag": 0
+    },
+    {
+      "seconds": 1.9380000000237487,
+      "lag": 0
+    },
+    {
+      "seconds": 2.202999999979511,
+      "lag": 11
+    },
+    {
+      "seconds": 2.4689999999827705,
+      "lag": 4
+    },
+    {
+      "seconds": 2.7820000000065193,
+      "lag": 0
+    },
+    {
+      "seconds": 3.047000000020489,
+      "lag": 16
+    },
+    {
+      "seconds": 3.327999999979511,
+      "lag": 8
+    },
+    {
+      "seconds": 3.5939999999827705,
+      "lag": 24
+    },
+    {
+      "seconds": 3.85999999998603,
+      "lag": 4
+    },
+    {
+      "seconds": 4.14100000000326,
+      "lag": 6
+    },
+    {
+      "seconds": 4.422000000020489,
+      "lag": 0
+    },
+    {
+      "seconds": 4.702999999979511,
+      "lag": 21
+    },
+    {
+      "seconds": 4.98499999998603,
+      "lag": 4
+    },
+    {
+      "seconds": 5.282000000006519,
+      "lag": 0
+    },
+    {
+      "seconds": 5.563000000023749,
+      "lag": 4
+    },
+    {
+      "seconds": 5.85999999998603,
+      "lag": 0
+    },
+    {
+      "seconds": 6.157000000006519,
+      "lag": 0
+    },
+    {
+      "seconds": 6.422000000020489,
+      "lag": 0
+    },
+    {
+      "seconds": 6.702999999979511,
+      "lag": 0
+    },
+    {
+      "seconds": 7.0,
+      "lag": 0
+    },
+    {
+      "seconds": 7.282000000006519,
+      "lag": 13
+    },
+    {
+      "seconds": 7.547000000020489,
+      "lag": 0
+    },
+    {
+      "seconds": 7.827999999979511,
+      "lag": 0
+    },
+    {
+      "seconds": 8.09399999998277,
+      "lag": 9
+    },
+    {
+      "seconds": 8.40700000000652,
+      "lag": 0
+    },
+    {
+      "seconds": 8.688000000023749,
+      "lag": 0
+    },
+    {
+      "seconds": 9.0,
+      "lag": 0
+    },
+    {
+      "seconds": 9.26600000000326,
+      "lag": 0
+    },
+    {
+      "seconds": 9.53200000000652,
+      "lag": 6
+    },
+    {
+      "seconds": 9.797000000020489,
+      "lag": 7
+    },
+    {
+      "seconds": 10.077999999979511,
+      "lag": 7
+    },
+    {
+      "seconds": 10.39100000000326,
+      "lag": 0
+    },
+    {
+      "seconds": 10.672000000020489,
+      "lag": 0
+    },
+    {
+      "seconds": 10.938000000023749,
+      "lag": 0
+    },
+    {
+      "seconds": 11.188000000023749,
+      "lag": 8
+    },
+    {
+      "seconds": 11.46899999998277,
+      "lag": 0
+    },
+    {
+      "seconds": 11.75,
+      "lag": 0
+    },
+    {
+      "seconds": 12.0,
+      "lag": 4
+    },
+    {
+      "seconds": 12.26600000000326,
+      "lag": 0
+    },
+    {
+      "seconds": 12.53200000000652,
+      "lag": 0
+    },
+    {
+      "seconds": 12.797000000020489,
+      "lag": 0
+    },
+    {
+      "seconds": 13.077999999979511,
+      "lag": 2
+    },
+    {
+      "seconds": 13.35999999998603,
+      "lag": 0
+    },
+    {
+      "seconds": 13.64100000000326,
+      "lag": 8
+    },
+    {
+      "seconds": 13.90700000000652,
+      "lag": 0
+    },
+    {
+      "seconds": 14.172000000020489,
+      "lag": 0
+    },
+    {
+      "seconds": 14.48499999998603,
+      "lag": 0
+    },
+    {
+      "seconds": 14.76600000000326,
+      "lag": 0
+    },
+    {
+      "seconds": 15.063000000023749,
+      "lag": 665
+    },
+    {
+      "seconds": 15.327999999979511,
+      "lag": 173
+    },
+    {
+      "seconds": 15.64100000000326,
+      "lag": 2
+    },
+    {
+      "seconds": 15.952999999979511,
+      "lag": 386
+    },
+    {
+      "seconds": 16.25,
+      "lag": 0
+    },
+    {
+      "seconds": 16.51600000000326,
+      "lag": 0
+    },
+    {
+      "seconds": 16.76600000000326,
+      "lag": 8
+    },
+    {
+      "seconds": 17.04700000002049,
+      "lag": 0
+    },
+    {
+      "seconds": 17.31300000002375,
+      "lag": 4
+    },
+    {
+      "seconds": 17.59399999998277,
+      "lag": 8
+    },
+    {
+      "seconds": 17.85999999998603,
+      "lag": 0
+    },
+    {
+      "seconds": 18.14100000000326,
+      "lag": 4
+    },
+    {
+      "seconds": 18.42200000002049,
+      "lag": 0
+    },
+    {
+      "seconds": 18.70299999997951,
+      "lag": 0
+    },
+    {
+      "seconds": 19.0,
+      "lag": 0
+    },
+    {
+      "seconds": 19.42200000002049,
+      "lag": 5
+    },
+    {
+      "seconds": 19.68800000002375,
+      "lag": 0
+    },
+    {
+      "seconds": 19.96899999998277,
+      "lag": 0
+    },
+    {
+      "seconds": 20.29700000002049,
+      "lag": 57
+    }
+  ],
+  "cpu_process_mean_percent": 109.26027397260275,
+  "rss_process_peak_mb": 50.83984375,
+  "consumer_errors": [],
+  "validation_errors": [],
+  "producer": {
+    "read": 10000,
+    "validated": 10000,
+    "rejected": 0,
+    "enqueued": 10000,
+    "confirmed": 10000,
+    "delivery_errors": 0,
+    "enqueue_errors": 0,
+    "retries": 0,
+    "pending": 0,
+    "interrupted": false,
+    "dry_run": false,
+    "topic": "supply_chain_week6_benchmark",
+    "run_id": "reliability-10000-r1-46a274",
+    "profile": "reliability",
+    "kafka_errors": 0,
+    "network_retries": 0,
+    "broker_connects": 1,
+    "broker_disconnects": 0,
+    "duration_seconds": 20.40600000001723,
+    "confirmed_per_second": 490.0519455058099,
+    "requested_rate": 0.0,
+    "fatal_error": null,
+    "ack_latency": {
+      "count": 10000,
+      "mean_ms": 82.4092,
+      "p50_ms": 23.5,
+      "p95_ms": 422.0,
+      "p99_ms": 532.0
+    },
+    "dlq_confirmed": 0,
+    "dlq_errors": 0,
+    "dlq_durable_fallback": false,
+    "status": "completed"
+  }
+}

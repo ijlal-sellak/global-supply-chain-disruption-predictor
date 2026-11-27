@@ -1,0 +1,6 @@
+huggingface-hub 1.28.0 requires fsspec, which is not installed.
+huggingface-hub 1.28.0 requires hf-xet, which is not installed.
+torch 2.13.0 requires fsspec, which is not installed.
+torch 2.13.0 requires networkx, which is not installed.
+torch 2.13.0 requires setuptools, which is not installed.
+huggingface-hub 1.28.0 has requirement click<9.0.0,>=8.4.2, but you have click 8.1.8.
