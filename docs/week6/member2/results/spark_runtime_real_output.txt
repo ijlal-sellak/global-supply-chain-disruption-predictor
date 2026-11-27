@@ -1,0 +1,34 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+
+26/11/27 21:41:10 WARN Shell: Did not find winutils.exe: java.io.FileNotFoundException: Hadoop bin directory does not exist: C:\Users\sdour\Downloads\hadoop\hadoop-3.4.3\bin -see https://cwiki.apache.org/confluence/display/HADOOP2/WindowsProblems
+
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+
+26/11/27 21:41:14 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+
+
+[Stage 0:>                                                          (0 + 0) / 2]
+
+[Stage 0:>                                                          (0 + 2) / 2]
+
+[Stage 0:=============================>                             (1 + 1) / 2]
+
+
+{"status": "passed", "mode": "static_contract", "fields": {"order_id": {"type": "StringType", "nullable": true}, "order_time": {"type": "StringType", "nullable": true}, "shipping_time": {"type": "StringType", "nullable": true}, "actual_shipping_days": {"type": "DoubleType", "nullable": true}, "scheduled_shipping_days": {"type": "DoubleType", "nullable": true}, "late_delivery_risk": {"type": "IntegerType", "nullable": true}, "delivery_status": {"type": "StringType", "nullable": true}, "shipping_mode": {"type": "StringType", "nullable": true}, "destination_country": {"type": "StringType", "nullable": true}, "destination_region": {"type": "StringType", "nullable": true}, "market": {"type": "StringType", "nullable": true}, "event_id": {"type": "StringType", "nullable": true}, "event_time": {"type": "StringType", "nullable": true}, "delay_days": {"type": "DoubleType", "nullable": true}, "delay_hours": {"type": "DoubleType", "nullable": true}, "ingestion_time": {"type": "StringType", "nullable": true}}, "source_commit": "699a2e693a98cc65bd81cafdecc4bdebe6a228b4", "source_path": "streaming/schema.py", "reference_sha256": "d45886eb07446b6ed234ffccaa4c4447110cdc9a44f8ff7c67c4664a1902b4f8", "limitation": "Spark schema permits nulls even for producer-required identifiers; producer validation remains stricter", "runtime": {"status": "passed", "mode": "pyspark_local_runtime", "spark_version": "4.3.0", "rows": 100, "columns": ["order_id", "order_time", "shipping_time", "actual_shipping_days", "scheduled_shipping_days", "late_delivery_risk", "delivery_status", "shipping_mode", "destination_country", "destination_region", "market", "event_id", "event_time", "delay_days", "delay_hours", "ingestion_time"], "limitation": "Local from_json + Member3 clean_events; not the complete Kafka/HDFS streaming deployment"}}
+
+Erreur : le processus de PID 15740 (processus enfant de PID 48944) n’a pas été arrêté.
+
+Raison : L’opération tentée n’est pas prise en charge.
+
+
+Erreur : le processus de PID 48944 (processus enfant de PID 49552) n’a pas été arrêté.
+
+Raison : L’opération tentée n’est pas prise en charge.
+
+
+Erreur : le processus de PID 49552 (processus enfant de PID 38028) n’a pas été arrêté.
+
+Raison : L’opération tentée n’est pas prise en charge.

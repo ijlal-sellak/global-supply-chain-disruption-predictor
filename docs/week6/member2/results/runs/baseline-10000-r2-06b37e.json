@@ -1,0 +1,460 @@
+{
+  "run_id": "baseline-10000-r2-06b37e",
+  "timestamp": "2026-11-27T08:02:39.619827+00:00",
+  "profile": "baseline",
+  "volume": 10000,
+  "topic": "supply_chain_week6_benchmark",
+  "broker": "127.0.0.1:29092",
+  "status": "passed",
+  "submitted": 10000,
+  "acknowledged": 10000,
+  "consumed": 10000,
+  "rejected": 0,
+  "duplicates": 0,
+  "missing": 0,
+  "unexpected": 0,
+  "schema_errors": 0,
+  "offset_errors": 0,
+  "offsets_start": 206800,
+  "offsets_end": 216800,
+  "duration_seconds": 26.07799999997951,
+  "throughput_per_second": 383.4649896467466,
+  "producer_throughput": 387.176707449587,
+  "ack_latency": {
+    "count": 10000,
+    "mean_ms": 28.888,
+    "p50_ms": 16.0,
+    "p95_ms": 78.0,
+    "p99_ms": 437.0
+  },
+  "end_to_end_latency": {
+    "count": 10000,
+    "mean_ms": 41.78517082,
+    "p50_ms": 14.47295,
+    "p95_ms": 196.04505999999932,
+    "p99_ms": 496.8564280000001
+  },
+  "error_rate": 0.0,
+  "delivery_rate": 1.0,
+  "enqueue_retries": 0,
+  "network_retries_sampled": 0,
+  "lag_peak": 434,
+  "lag_final": 0,
+  "lag_samples": [
+    {
+      "seconds": 0.0470000000204891,
+      "lag": 0
+    },
+    {
+      "seconds": 0.3130000000237487,
+      "lag": 0
+    },
+    {
+      "seconds": 0.5779999999795109,
+      "lag": 434
+    },
+    {
+      "seconds": 0.8599999999860302,
+      "lag": 172
+    },
+    {
+      "seconds": 1.125,
+      "lag": 0
+    },
+    {
+      "seconds": 1.3910000000032596,
+      "lag": 0
+    },
+    {
+      "seconds": 1.6410000000032596,
+      "lag": 10
+    },
+    {
+      "seconds": 1.922000000020489,
+      "lag": 0
+    },
+    {
+      "seconds": 2.172000000020489,
+      "lag": 4
+    },
+    {
+      "seconds": 2.4380000000237487,
+      "lag": 0
+    },
+    {
+      "seconds": 2.7189999999827705,
+      "lag": 0
+    },
+    {
+      "seconds": 2.98499999998603,
+      "lag": 0
+    },
+    {
+      "seconds": 3.2820000000065193,
+      "lag": 0
+    },
+    {
+      "seconds": 3.5630000000237487,
+      "lag": 0
+    },
+    {
+      "seconds": 3.85999999998603,
+      "lag": 0
+    },
+    {
+      "seconds": 4.125,
+      "lag": 11
+    },
+    {
+      "seconds": 4.422000000020489,
+      "lag": 0
+    },
+    {
+      "seconds": 4.827999999979511,
+      "lag": 5
+    },
+    {
+      "seconds": 5.125,
+      "lag": 2
+    },
+    {
+      "seconds": 5.438000000023749,
+      "lag": 0
+    },
+    {
+      "seconds": 5.76600000000326,
+      "lag": 0
+    },
+    {
+      "seconds": 6.047000000020489,
+      "lag": 0
+    },
+    {
+      "seconds": 6.327999999979511,
+      "lag": 0
+    },
+    {
+      "seconds": 6.64100000000326,
+      "lag": 1
+    },
+    {
+      "seconds": 6.952999999979511,
+      "lag": 0
+    },
+    {
+      "seconds": 7.26600000000326,
+      "lag": 0
+    },
+    {
+      "seconds": 7.532000000006519,
+      "lag": 5
+    },
+    {
+      "seconds": 7.813000000023749,
+      "lag": 0
+    },
+    {
+      "seconds": 8.09399999998277,
+      "lag": 0
+    },
+    {
+      "seconds": 8.39100000000326,
+      "lag": 0
+    },
+    {
+      "seconds": 8.65700000000652,
+      "lag": 7
+    },
+    {
+      "seconds": 8.952999999979511,
+      "lag": 0
+    },
+    {
+      "seconds": 9.21899999998277,
+      "lag": 0
+    },
+    {
+      "seconds": 9.51600000000326,
+      "lag": 1
+    },
+    {
+      "seconds": 9.85999999998603,
+      "lag": 9
+    },
+    {
+      "seconds": 10.14100000000326,
+      "lag": 0
+    },
+    {
+      "seconds": 10.40700000000652,
+      "lag": 0
+    },
+    {
+      "seconds": 10.688000000023749,
+      "lag": 14
+    },
+    {
+      "seconds": 10.96899999998277,
+      "lag": 14
+    },
+    {
+      "seconds": 11.23499999998603,
+      "lag": 0
+    },
+    {
+      "seconds": 11.5,
+      "lag": 0
+    },
+    {
+      "seconds": 11.75,
+      "lag": 0
+    },
+    {
+      "seconds": 12.01600000000326,
+      "lag": 3
+    },
+    {
+      "seconds": 12.28200000000652,
+      "lag": 0
+    },
+    {
+      "seconds": 12.547000000020489,
+      "lag": 3
+    },
+    {
+      "seconds": 12.813000000023749,
+      "lag": 0
+    },
+    {
+      "seconds": 13.077999999979511,
+      "lag": 0
+    },
+    {
+      "seconds": 13.327999999979511,
+      "lag": 4
+    },
+    {
+      "seconds": 13.59399999998277,
+      "lag": 6
+    },
+    {
+      "seconds": 13.875,
+      "lag": 18
+    },
+    {
+      "seconds": 14.15700000000652,
+      "lag": 0
+    },
+    {
+      "seconds": 14.422000000020489,
+      "lag": 5
+    },
+    {
+      "seconds": 14.702999999979511,
+      "lag": 7
+    },
+    {
+      "seconds": 14.96899999998277,
+      "lag": 3
+    },
+    {
+      "seconds": 15.21899999998277,
+      "lag": 2
+    },
+    {
+      "seconds": 15.51600000000326,
+      "lag": 6
+    },
+    {
+      "seconds": 15.78200000000652,
+      "lag": 0
+    },
+    {
+      "seconds": 16.04700000002049,
+      "lag": 4
+    },
+    {
+      "seconds": 16.31300000002375,
+      "lag": 0
+    },
+    {
+      "seconds": 16.57799999997951,
+      "lag": 0
+    },
+    {
+      "seconds": 16.84399999998277,
+      "lag": 0
+    },
+    {
+      "seconds": 17.09399999998277,
+      "lag": 2
+    },
+    {
+      "seconds": 17.35999999998603,
+      "lag": 1
+    },
+    {
+      "seconds": 17.64100000000326,
+      "lag": 1
+    },
+    {
+      "seconds": 17.92200000002049,
+      "lag": 1
+    },
+    {
+      "seconds": 18.17200000002049,
+      "lag": 5
+    },
+    {
+      "seconds": 18.45299999997951,
+      "lag": 0
+    },
+    {
+      "seconds": 18.73499999998603,
+      "lag": 1
+    },
+    {
+      "seconds": 19.0,
+      "lag": 0
+    },
+    {
+      "seconds": 19.26600000000326,
+      "lag": 0
+    },
+    {
+      "seconds": 19.57799999997951,
+      "lag": 0
+    },
+    {
+      "seconds": 19.82799999997951,
+      "lag": 0
+    },
+    {
+      "seconds": 20.125,
+      "lag": 8
+    },
+    {
+      "seconds": 20.39100000000326,
+      "lag": 6
+    },
+    {
+      "seconds": 20.65700000000652,
+      "lag": 0
+    },
+    {
+      "seconds": 20.92200000002049,
+      "lag": 0
+    },
+    {
+      "seconds": 21.17200000002049,
+      "lag": 0
+    },
+    {
+      "seconds": 21.43800000002375,
+      "lag": 0
+    },
+    {
+      "seconds": 21.71899999998277,
+      "lag": 0
+    },
+    {
+      "seconds": 21.96899999998277,
+      "lag": 0
+    },
+    {
+      "seconds": 22.25,
+      "lag": 0
+    },
+    {
+      "seconds": 22.51600000000326,
+      "lag": 0
+    },
+    {
+      "seconds": 22.78200000000652,
+      "lag": 0
+    },
+    {
+      "seconds": 23.04700000002049,
+      "lag": 0
+    },
+    {
+      "seconds": 23.31300000002375,
+      "lag": 0
+    },
+    {
+      "seconds": 23.57799999997951,
+      "lag": 2
+    },
+    {
+      "seconds": 23.84399999998277,
+      "lag": 0
+    },
+    {
+      "seconds": 24.125,
+      "lag": 3
+    },
+    {
+      "seconds": 24.42200000002049,
+      "lag": 0
+    },
+    {
+      "seconds": 24.73499999998603,
+      "lag": 6
+    },
+    {
+      "seconds": 25.03200000000652,
+      "lag": 8
+    },
+    {
+      "seconds": 25.28200000000652,
+      "lag": 0
+    },
+    {
+      "seconds": 25.54700000002049,
+      "lag": 2
+    },
+    {
+      "seconds": 25.81300000002375,
+      "lag": 3
+    }
+  ],
+  "cpu_process_mean_percent": 85.96382978723405,
+  "rss_process_peak_mb": 50.9921875,
+  "consumer_errors": [],
+  "validation_errors": [],
+  "producer": {
+    "read": 10000,
+    "validated": 10000,
+    "rejected": 0,
+    "enqueued": 10000,
+    "confirmed": 10000,
+    "delivery_errors": 0,
+    "enqueue_errors": 0,
+    "retries": 0,
+    "pending": 0,
+    "interrupted": false,
+    "dry_run": false,
+    "topic": "supply_chain_week6_benchmark",
+    "run_id": "baseline-10000-r2-06b37e",
+    "profile": "baseline",
+    "kafka_errors": 0,
+    "network_retries": 0,
+    "broker_connects": 1,
+    "broker_disconnects": 0,
+    "duration_seconds": 25.82799999997951,
+    "confirmed_per_second": 387.176707449587,
+    "requested_rate": 0.0,
+    "fatal_error": null,
+    "ack_latency": {
+      "count": 10000,
+      "mean_ms": 28.888,
+      "p50_ms": 16.0,
+      "p95_ms": 78.0,
+      "p99_ms": 437.0
+    },
+    "dlq_confirmed": 0,
+    "dlq_errors": 0,
+    "dlq_durable_fallback": false,
+    "status": "completed"
+  }
+}

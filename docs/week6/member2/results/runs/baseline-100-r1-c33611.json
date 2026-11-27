@@ -1,0 +1,92 @@
+{
+  "run_id": "baseline-100-r1-c33611",
+  "timestamp": "2026-11-27T07:47:38.088373+00:00",
+  "profile": "baseline",
+  "volume": 100,
+  "topic": "supply_chain_week6_benchmark",
+  "broker": "127.0.0.1:29092",
+  "status": "passed",
+  "submitted": 100,
+  "acknowledged": 100,
+  "consumed": 100,
+  "rejected": 0,
+  "duplicates": 0,
+  "missing": 0,
+  "unexpected": 0,
+  "schema_errors": 0,
+  "offset_errors": 0,
+  "offsets_start": 200,
+  "offsets_end": 300,
+  "duration_seconds": 0.8600000000442378,
+  "throughput_per_second": 116.27906976146055,
+  "producer_throughput": 177.6198934205715,
+  "ack_latency": {
+    "count": 100,
+    "mean_ms": 473.6,
+    "p50_ms": 469.0,
+    "p95_ms": 547.0,
+    "p99_ms": 547.1600000000001
+  },
+  "end_to_end_latency": {
+    "count": 100,
+    "mean_ms": 524.51585,
+    "p50_ms": 525.95685,
+    "p95_ms": 558.077405,
+    "p99_ms": 560.0798540000001
+  },
+  "error_rate": 0.0,
+  "delivery_rate": 1.0,
+  "enqueue_retries": 0,
+  "network_retries_sampled": 0,
+  "lag_peak": 0,
+  "lag_final": 0,
+  "lag_samples": [
+    {
+      "seconds": 0.28200000000651926,
+      "lag": 0
+    },
+    {
+      "seconds": 0.5470000000204891,
+      "lag": 0
+    }
+  ],
+  "cpu_process_mean_percent": 2.65,
+  "rss_process_peak_mb": 39.56640625,
+  "consumer_errors": [],
+  "validation_errors": [],
+  "producer": {
+    "read": 100,
+    "validated": 100,
+    "rejected": 0,
+    "enqueued": 100,
+    "confirmed": 100,
+    "delivery_errors": 0,
+    "enqueue_errors": 0,
+    "retries": 0,
+    "pending": 0,
+    "interrupted": false,
+    "dry_run": false,
+    "topic": "supply_chain_week6_benchmark",
+    "run_id": "baseline-100-r1-c33611",
+    "profile": "baseline",
+    "kafka_errors": 0,
+    "network_retries": 0,
+    "broker_connects": 1,
+    "broker_disconnects": 0,
+    "duration_seconds": 0.5630000000237487,
+    "confirmed_per_second": 177.6198934205715,
+    "requested_rate": 0.0,
+    "fatal_error": null,
+    "ack_latency": {
+      "count": 100,
+      "mean_ms": 473.6,
+      "p50_ms": 469.0,
+      "p95_ms": 547.0,
+      "p99_ms": 547.1600000000001
+    },
+    "dlq_confirmed": 0,
+    "dlq_errors": 0,
+    "dlq_durable_fallback": false,
+    "status": "completed"
+  }
+}

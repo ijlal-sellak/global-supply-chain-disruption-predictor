@@ -54,7 +54,7 @@ def figures(directory):
         volumes = sorted({r['volume'] for r in results if r['profile'] == profile})
         for percentile, style in [('p95_ms', '-'), ('p99_ms', '--')]:
             ax.plot(volumes, [mean(r['end_to_end_latency'][percentile] for r in results if r['profile'] == profile and r['volume'] == n) for n in volumes], marker='o', linestyle=style, label=profile + ' ' + percentile)
-    ax.set(xlabel='Volume', ylabel='Latence émission → consommation (ms)', xscale='log')
+    ax.set(xlabel='Volume', ylabel='Latence émission → consommation (ms, logarithmique)', xscale='log', yscale='log')
     ax.legend(); ax.grid(alpha=.3); fig.tight_layout(); fig.savefig(destination / 'latency_comparison.png', dpi=160); plt.close(fig)
 
 

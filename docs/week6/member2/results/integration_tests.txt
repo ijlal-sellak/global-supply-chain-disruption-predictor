@@ -1,0 +1,87 @@
+============================= test session starts =============================
+
+platform win32 -- Python 3.12.0, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\sdour\Documents\global-supply-chain-disruption-predictor\global-supply-chain-week5\tmp\week5-venv\Scripts\python.exe
+
+cachedir: .pytest_cache
+
+rootdir: C:\Users\sdour\Documents\global-supply-chain-disruption-predictor\global-supply-chain-week5
+
+collecting ... collected 4 items
+
+
+
+tests/test_week6_integration.py::test_real_roundtrip {"event": "started", "run_id": "test-535528ffdbb64baa8eb05ec1c9efed6e", "topic": "supply_chain_week6_benchmark", "profile": "baseline", "dry_run": false}
+
+{"event": "broker_connection_statistics", "run_id": "test-535528ffdbb64baa8eb05ec1c9efed6e", "broker": "127.0.0.1:29092/1", "state": "UP", "txretries": 0, "connects": 1, "disconnects": 0}
+
+{"event": "summary", "read": 100, "validated": 100, "rejected": 0, "enqueued": 100, "confirmed": 100, "delivery_errors": 0, "enqueue_errors": 0, "retries": 0, "pending": 0, "interrupted": false, "dry_run": false, "topic": "supply_chain_week6_benchmark", "run_id": "test-535528ffdbb64baa8eb05ec1c9efed6e", "profile": "baseline", "kafka_errors": 0, "network_retries": 0, "broker_connects": 1, "broker_disconnects": 0, "duration_seconds": 0.5780000000377186, "confirmed_per_second": 173.01038061154722, "requested_rate": 0.0, "fatal_error": null, "ack_latency": {"count": 100, "mean_ms": 515.9, "p50_ms": 516.0, "p95_ms": 531.0, "p99_ms": 531.0}, "dlq_confirmed": 0, "dlq_errors": 0, "dlq_durable_fallback": false, "status": "completed"}
+
+{"run_id": "test-535528ffdbb64baa8eb05ec1c9efed6e", "status": "passed", "volume": 100, "acknowledged": 100, "consumed": 100, "throughput_per_second": 130.54830287150713, "lag_final": 0}
+
+PASSED
+
+tests/test_week6_integration.py::test_real_dlq_and_local_outage_recovery {"event": "started", "run_id": "c698380b", "topic": "supply_chain_week6_valid_c698380b", "profile": "baseline", "dry_run": false}
+
+{"event": "rejected", "run_id": "c698380b", "row": 1, "reason": "event: invalid JSON"}
+
+{"event": "rejected", "run_id": "c698380b", "row": 2, "reason": "actual_shipping_days: schema/type"}
+
+{"event": "rejected", "run_id": "c698380b", "row": 3, "reason": "late_delivery_risk: schema/enum"}
+
+{"event": "rejected", "run_id": "c698380b", "row": 4, "reason": "event_time: invalid timestamp"}
+
+{"event": "rejected", "run_id": "c698380b", "row": 5, "reason": "event: schema/additionalProperties"}
+
+{"event": "rejected", "run_id": "c698380b", "row": 6, "reason": "event: missing required fields: event_id"}
+
+{"event": "rejected", "run_id": "c698380b", "row": 7, "reason": "event: missing required fields: order_id"}
+
+{"event": "broker_connection_statistics", "run_id": "c698380b", "broker": "127.0.0.1:29092/1", "state": "UP", "txretries": 0, "connects": 1, "disconnects": 0}
+
+{"event": "summary", "read": 8, "validated": 1, "rejected": 7, "enqueued": 1, "confirmed": 1, "delivery_errors": 0, "enqueue_errors": 0, "retries": 0, "pending": 0, "interrupted": false, "dry_run": false, "topic": "supply_chain_week6_valid_c698380b", "run_id": "c698380b", "profile": "baseline", "kafka_errors": 0, "network_retries": 0, "broker_connects": 1, "broker_disconnects": 0, "duration_seconds": 0.4380000000237487, "confirmed_per_second": 2.2831050227072582, "requested_rate": 0.0, "fatal_error": null, "ack_latency": {"count": 1, "mean_ms": 344.0, "p50_ms": 344.0, "p95_ms": 344.0, "p99_ms": 344.0}, "dlq_confirmed": 7, "dlq_errors": 0, "dlq_durable_fallback": false, "status": "completed_with_rejections"}
+
+python.exe : %3|1795767400.440|FAIL|rdkafka#producer-13| [thrd:127.0.0.1:29999/bootstrap]: 127.0.0.1:29999/bootstrap:
+
+Connect to ipv4#127.0.0.1:29999 failed: Unknown error (after 2008ms in state CONNECT)
+
+Au caractère C:\Users\sdour\Documents\global-supply-chain-disruption-predictor\global-supply-chain-week5\ingestion\week
+
+6_live_demo.ps1:20 : 5
+
++     & $Python -m pytest tests/test_week6_integration.py -v -s 2>&1 |  ...
+
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    + CategoryInfo          : NotSpecified: (%3|1795767400.4... state CONNECT):String) [], RemoteException
+
+    + FullyQualifiedErrorId : NativeCommandError
+
+
+
+DLQ_PROOF {"status": "passed", "run_id": "c698380b", "normal_confirmed": 1, "invalid_cases": 7, "dlq_confirmed": 7, "fallback_durable": 1, "fallback_replayed": 1, "repeat_replay": 0}
+
+PASSED
+
+tests/test_week6_integration.py::test_real_replay_duplicates_and_consumer_dedup {"event": "started", "run_id": null, "topic": "supply_chain_week6_replay_2d5e215b", "profile": "baseline", "dry_run": false}
+
+{"event": "summary", "read": 100, "validated": 100, "rejected": 0, "enqueued": 100, "confirmed": 100, "delivery_errors": 0, "enqueue_errors": 0, "retries": 0, "pending": 0, "interrupted": false, "dry_run": false, "topic": "supply_chain_week6_replay_2d5e215b", "run_id": null, "profile": "baseline", "kafka_errors": 0, "network_retries": 0, "broker_connects": 0, "broker_disconnects": 0, "duration_seconds": 0.5470000000204891, "confirmed_per_second": 182.8153564830974, "requested_rate": 0.0, "fatal_error": null, "ack_latency": {"count": 100, "mean_ms": 492.65, "p50_ms": 484.0, "p95_ms": 547.0, "p99_ms": 547.0}, "dlq_confirmed": 0, "dlq_errors": 0, "dlq_durable_fallback": false, "status": "completed"}
+
+{"event": "started", "run_id": null, "topic": "supply_chain_week6_replay_2d5e215b", "profile": "baseline", "dry_run": false}
+
+{"event": "summary", "read": 100, "validated": 100, "rejected": 0, "enqueued": 100, "confirmed": 100, "delivery_errors": 0, "enqueue_errors": 0, "retries": 0, "pending": 0, "interrupted": false, "dry_run": false, "topic": "supply_chain_week6_replay_2d5e215b", "run_id": null, "profile": "baseline", "kafka_errors": 0, "network_retries": 0, "broker_connects": 0, "broker_disconnects": 0, "duration_seconds": 0.5309999999590218, "confirmed_per_second": 188.32391715200976, "requested_rate": 0.0, "fatal_error": null, "ack_latency": {"count": 100, "mean_ms": 486.5, "p50_ms": 484.0, "p95_ms": 515.0, "p99_ms": 531.0}, "dlq_confirmed": 0, "dlq_errors": 0, "dlq_durable_fallback": false, "status": "completed"}
+
+REPLAY_PROOF {"status": "passed", "messages": 200, "unique": 100, "kafka_duplicates": 100, "consumer_rejected_duplicates": 100, "exactly_once": false}
+
+PASSED
+
+tests/test_week6_integration.py::test_real_unreachable_delivery_is_reported {"event": "started", "run_id": null, "topic": "supply_chain_week6_unavailable", "profile": "baseline", "dry_run": false}
+
+{"event": "delivery_failed", "run_id": null, "code": -192}
+
+{"event": "summary", "read": 1, "validated": 1, "rejected": 0, "enqueued": 1, "confirmed": 0, "delivery_errors": 1, "enqueue_errors": 0, "retries": 0, "pending": 0, "interrupted": false, "dry_run": false, "topic": "supply_chain_week6_unavailable", "run_id": null, "profile": "baseline", "kafka_errors": 0, "network_retries": 0, "broker_connects": 0, "broker_disconnects": 0, "duration_seconds": 2.0160000000032596, "confirmed_per_second": 0.0, "requested_rate": 0.0, "fatal_error": null, "ack_latency": {"count": 0, "mean_ms": null, "p50_ms": null, "p95_ms": null, "p99_ms": null}, "dlq_confirmed": 0, "dlq_errors": 0, "dlq_durable_fallback": false, "status": "failed"}
+
+PASSED
+
+
+
+============================== 4 passed in 8.18s ==============================
