@@ -1,0 +1,5 @@
+order_id,event_id,event_time,order_time,shipping_time,actual_shipping_days,scheduled_shipping_days,delay_days,delay_hours,late_delivery_risk,delivery_status,shipping_mode,destination_country,destination_region,market
+900001,dataco-order-900001,2017-01-03T12:00:00,2017-01-01T12:00:00,2017-01-03T12:00:00,2,3,-1,-24,0,Advance shipping,Standard Class,France,Western Europe,Europe
+900002,dataco-order-900002,2017-01-03T12:00:00,2017-01-01T12:00:00,2017-01-03T12:00:00,,3,-1,-24,,Advance shipping,Standard Class,,Western Europe,Europe
+900003,dataco-order-900003,2017-02-30T12:00:00,2017-01-01T12:00:00,2017-01-03T12:00:00,2,3,-1,-24,0,Advance shipping,Standard Class,France,Western Europe,Europe
+900001,dataco-order-900001,2017-01-03T12:00:00,2017-01-01T12:00:00,2017-01-03T12:00:00,2,3,-1,-24,0,Advance shipping,Standard Class,France,Western Europe,Europe
