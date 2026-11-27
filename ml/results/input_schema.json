@@ -1,0 +1,2193 @@
+{
+  "type": "struct",
+  "fields": [
+    {
+      "name": "order_id",
+      "type": "long",
+      "nullable": true,
+      "metadata": {}
+    },
+    {
+      "name": "order_time",
+      "type": "timestamp",
+      "nullable": true,
+      "metadata": {}
+    },
+    {
+      "name": "shipping_time",
+      "type": "timestamp",
+      "nullable": true,
+      "metadata": {}
+    },
+    {
+      "name": "actual_shipping_days",
+      "type": "integer",
+      "nullable": true,
+      "metadata": {}
+    },
+    {
+      "name": "scheduled_shipping_days",
+      "type": "integer",
+      "nullable": true,
+      "metadata": {}
+    },
+    {
+      "name": "late_delivery_risk",
+      "type": "integer",
+      "nullable": true,
+      "metadata": {}
+    },
+    {
+      "name": "delivery_status",
+      "type": "string",
+      "nullable": true,
+      "metadata": {}
+    },
+    {
+      "name": "shipping_mode",
+      "type": "string",
+      "nullable": true,
+      "metadata": {}
+    },
+    {
+      "name": "destination_country",
+      "type": "string",
+      "nullable": true,
+      "metadata": {}
+    },
+    {
+      "name": "destination_region",
+      "type": "string",
+      "nullable": true,
+      "metadata": {}
+    },
+    {
+      "name": "market",
+      "type": "string",
+      "nullable": true,
+      "metadata": {}
+    },
+    {
+      "name": "event_id",
+      "type": "string",
+      "nullable": true,
+      "metadata": {}
+    },
+    {
+      "name": "event_time",
+      "type": "timestamp",
+      "nullable": true,
+      "metadata": {}
+    },
+    {
+      "name": "delay_days",
+      "type": "double",
+      "nullable": true,
+      "metadata": {}
+    },
+    {
+      "name": "delay_hours",
+      "type": "double",
+      "nullable": true,
+      "metadata": {}
+    },
+    {
+      "name": "scheduled_shipping_days_imputed",
+      "type": "integer",
+      "nullable": true,
+      "metadata": {}
+    },
+    {
+      "name": "shipping_mode_idx",
+      "type": "double",
+      "nullable": true,
+      "metadata": {
+        "ml_attr": {
+          "vals": [
+            "Standard Class",
+            "Second Class",
+            "First Class",
+            "Same Day",
+            "__unknown"
+          ],
+          "name": "shipping_mode_idx",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "name": "destination_country_idx",
+      "type": "double",
+      "nullable": true,
+      "metadata": {
+        "ml_attr": {
+          "vals": [
+            "Estados Unidos",
+            "Francia",
+            "México",
+            "Australia",
+            "Alemania",
+            "Reino Unido",
+            "Brasil",
+            "China",
+            "India",
+            "Italia",
+            "Indonesia",
+            "España",
+            "El Salvador",
+            "República Dominicana",
+            "Cuba",
+            "Honduras",
+            "Turquía",
+            "Nicaragua",
+            "Filipinas",
+            "Guatemala",
+            "Nigeria",
+            "Países Bajos",
+            "Argentina",
+            "Panamá",
+            "Colombia",
+            "Nueva Zelanda",
+            "Austria",
+            "Irán",
+            "Egipto",
+            "Tailandia",
+            "SudAfrica",
+            "Marruecos",
+            "Vietnam",
+            "Japón",
+            "Pakistán",
+            "República Democrática del Congo",
+            "Suecia",
+            "Irak",
+            "Rusia",
+            "Venezuela",
+            "Ucrania",
+            "Canada",
+            "Arabia Saudí",
+            "Malasia",
+            "Corea del Sur",
+            "Chile",
+            "Bélgica",
+            "Perú",
+            "Singapur",
+            "Polonia",
+            "Bangladés",
+            "Myanmar (Birmania)",
+            "Haití",
+            "Irlanda",
+            "Argelia",
+            "Rumania",
+            "Suiza",
+            "Tanzania",
+            "Portugal",
+            "Dinamarca",
+            "Finlandia",
+            "Noruega",
+            "Angola",
+            "Camerún",
+            "Costa de Marfil",
+            "Zambia",
+            "Kazajistán",
+            "Ecuador",
+            "Senegal",
+            "Israel",
+            "Ghana",
+            "Sudán",
+            "Kenia",
+            "Bolivia",
+            "Mozambique",
+            "Zimbabue",
+            "República Checa",
+            "Afganistán",
+            "Bielorrusia",
+            "Camboya",
+            "Bulgaria",
+            "Hungría",
+            "Jamaica",
+            "Madagascar",
+            "Somalia",
+            "Martinica",
+            "Trinidad y Tobago",
+            "Lituania",
+            "Barbados",
+            "Togo",
+            "Uruguay",
+            "Uzbekistán",
+            "Jordania",
+            "Hong Kong",
+            "Mali",
+            "Kirguistán",
+            "Libia",
+            "Georgia",
+            "Moldavia",
+            "Níger",
+            "Ruanda",
+            "Nepal",
+            "Mongolia",
+            "Benín",
+            "Yemen",
+            "Croacia",
+            "Papúa Nueva Guinea",
+            "Uganda",
+            "Paraguay",
+            "Siria",
+            "Turkmenistán",
+            "Bosnia y Herzegovina",
+            "Azerbaiyán",
+            "Guinea",
+            "Qatar",
+            "Albania",
+            "Gabón",
+            "Liberia",
+            "Emiratos Árabes Unidos",
+            "Guadalupe",
+            "Taiwán",
+            "Estonia",
+            "Líbano",
+            "Sri Lanka",
+            "Costa Rica",
+            "Guinea-Bissau",
+            "Túnez",
+            "Yibuti",
+            "Etiopía",
+            "Grecia",
+            "Sierra Leona",
+            "Eslovaquia",
+            "Guyana",
+            "Lesoto",
+            "Mauritania",
+            "Luxemburgo",
+            "República Centroafricana",
+            "Belice",
+            "Botsuana",
+            "Burkina Faso",
+            "Eslovenia",
+            "Guayana Francesa",
+            "Montenegro",
+            "Namibia",
+            "República del Congo",
+            "Tayikistán",
+            "Bután",
+            "Chipre",
+            "Guinea Ecuatorial",
+            "Laos",
+            "Macedonia",
+            "Omán",
+            "Surinam",
+            "Armenia",
+            "Burundi",
+            "Chad",
+            "Eritrea",
+            "Kuwait",
+            "República de Gambia",
+            "Serbia",
+            "Suazilandia",
+            "Sudán del Sur",
+            "Sáhara Occidental",
+            "__unknown"
+          ],
+          "name": "destination_country_idx",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "name": "destination_region_idx",
+      "type": "double",
+      "nullable": true,
+      "metadata": {
+        "ml_attr": {
+          "vals": [
+            "Western Europe",
+            "Central America",
+            "South America",
+            "Southeast Asia",
+            "Oceania",
+            "Northern Europe",
+            "Southern Europe",
+            "South Asia",
+            "Eastern Asia",
+            "Caribbean",
+            "West of USA ",
+            "East of USA",
+            "West Asia",
+            "US Center ",
+            "South of  USA ",
+            "Eastern Europe",
+            "West Africa",
+            "North Africa",
+            "East Africa",
+            "Central Africa",
+            "Southern Africa",
+            "Canada",
+            "Central Asia",
+            "__unknown"
+          ],
+          "name": "destination_region_idx",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "name": "market_idx",
+      "type": "double",
+      "nullable": true,
+      "metadata": {
+        "ml_attr": {
+          "vals": [
+            "Europe",
+            "Pacific Asia",
+            "LATAM",
+            "USCA",
+            "Africa",
+            "__unknown"
+          ],
+          "name": "market_idx",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "name": "shipping_mode_vec",
+      "type": {
+        "type": "udt",
+        "class": "org.apache.spark.ml.linalg.VectorUDT",
+        "pyClass": "pyspark.ml.linalg.VectorUDT",
+        "sqlType": {
+          "type": "struct",
+          "fields": [
+            {
+              "name": "type",
+              "type": "byte",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "size",
+              "type": "integer",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "indices",
+              "type": {
+                "type": "array",
+                "elementType": "integer",
+                "containsNull": false
+              },
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "values",
+              "type": {
+                "type": "array",
+                "elementType": "double",
+                "containsNull": false
+              },
+              "nullable": true,
+              "metadata": {}
+            }
+          ]
+        }
+      },
+      "nullable": true,
+      "metadata": {
+        "ml_attr": {
+          "num_attrs": 4,
+          "attrs": {
+            "binary": [
+              {
+                "name": "Standard Class",
+                "idx": 0
+              },
+              {
+                "name": "Second Class",
+                "idx": 1
+              },
+              {
+                "name": "First Class",
+                "idx": 2
+              },
+              {
+                "name": "Same Day",
+                "idx": 3
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "destination_country_vec",
+      "type": {
+        "type": "udt",
+        "class": "org.apache.spark.ml.linalg.VectorUDT",
+        "pyClass": "pyspark.ml.linalg.VectorUDT",
+        "sqlType": {
+          "type": "struct",
+          "fields": [
+            {
+              "name": "type",
+              "type": "byte",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "size",
+              "type": "integer",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "indices",
+              "type": {
+                "type": "array",
+                "elementType": "integer",
+                "containsNull": false
+              },
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "values",
+              "type": {
+                "type": "array",
+                "elementType": "double",
+                "containsNull": false
+              },
+              "nullable": true,
+              "metadata": {}
+            }
+          ]
+        }
+      },
+      "nullable": true,
+      "metadata": {
+        "ml_attr": {
+          "num_attrs": 163,
+          "attrs": {
+            "binary": [
+              {
+                "name": "Estados Unidos",
+                "idx": 0
+              },
+              {
+                "name": "Francia",
+                "idx": 1
+              },
+              {
+                "name": "México",
+                "idx": 2
+              },
+              {
+                "name": "Australia",
+                "idx": 3
+              },
+              {
+                "name": "Alemania",
+                "idx": 4
+              },
+              {
+                "name": "Reino Unido",
+                "idx": 5
+              },
+              {
+                "name": "Brasil",
+                "idx": 6
+              },
+              {
+                "name": "China",
+                "idx": 7
+              },
+              {
+                "name": "India",
+                "idx": 8
+              },
+              {
+                "name": "Italia",
+                "idx": 9
+              },
+              {
+                "name": "Indonesia",
+                "idx": 10
+              },
+              {
+                "name": "España",
+                "idx": 11
+              },
+              {
+                "name": "El Salvador",
+                "idx": 12
+              },
+              {
+                "name": "República Dominicana",
+                "idx": 13
+              },
+              {
+                "name": "Cuba",
+                "idx": 14
+              },
+              {
+                "name": "Honduras",
+                "idx": 15
+              },
+              {
+                "name": "Turquía",
+                "idx": 16
+              },
+              {
+                "name": "Nicaragua",
+                "idx": 17
+              },
+              {
+                "name": "Filipinas",
+                "idx": 18
+              },
+              {
+                "name": "Guatemala",
+                "idx": 19
+              },
+              {
+                "name": "Nigeria",
+                "idx": 20
+              },
+              {
+                "name": "Países Bajos",
+                "idx": 21
+              },
+              {
+                "name": "Argentina",
+                "idx": 22
+              },
+              {
+                "name": "Panamá",
+                "idx": 23
+              },
+              {
+                "name": "Colombia",
+                "idx": 24
+              },
+              {
+                "name": "Nueva Zelanda",
+                "idx": 25
+              },
+              {
+                "name": "Austria",
+                "idx": 26
+              },
+              {
+                "name": "Irán",
+                "idx": 27
+              },
+              {
+                "name": "Egipto",
+                "idx": 28
+              },
+              {
+                "name": "Tailandia",
+                "idx": 29
+              },
+              {
+                "name": "SudAfrica",
+                "idx": 30
+              },
+              {
+                "name": "Marruecos",
+                "idx": 31
+              },
+              {
+                "name": "Vietnam",
+                "idx": 32
+              },
+              {
+                "name": "Japón",
+                "idx": 33
+              },
+              {
+                "name": "Pakistán",
+                "idx": 34
+              },
+              {
+                "name": "República Democrática del Congo",
+                "idx": 35
+              },
+              {
+                "name": "Suecia",
+                "idx": 36
+              },
+              {
+                "name": "Irak",
+                "idx": 37
+              },
+              {
+                "name": "Rusia",
+                "idx": 38
+              },
+              {
+                "name": "Venezuela",
+                "idx": 39
+              },
+              {
+                "name": "Ucrania",
+                "idx": 40
+              },
+              {
+                "name": "Canada",
+                "idx": 41
+              },
+              {
+                "name": "Arabia Saudí",
+                "idx": 42
+              },
+              {
+                "name": "Malasia",
+                "idx": 43
+              },
+              {
+                "name": "Corea del Sur",
+                "idx": 44
+              },
+              {
+                "name": "Chile",
+                "idx": 45
+              },
+              {
+                "name": "Bélgica",
+                "idx": 46
+              },
+              {
+                "name": "Perú",
+                "idx": 47
+              },
+              {
+                "name": "Singapur",
+                "idx": 48
+              },
+              {
+                "name": "Polonia",
+                "idx": 49
+              },
+              {
+                "name": "Bangladés",
+                "idx": 50
+              },
+              {
+                "name": "Myanmar (Birmania)",
+                "idx": 51
+              },
+              {
+                "name": "Haití",
+                "idx": 52
+              },
+              {
+                "name": "Irlanda",
+                "idx": 53
+              },
+              {
+                "name": "Argelia",
+                "idx": 54
+              },
+              {
+                "name": "Rumania",
+                "idx": 55
+              },
+              {
+                "name": "Suiza",
+                "idx": 56
+              },
+              {
+                "name": "Tanzania",
+                "idx": 57
+              },
+              {
+                "name": "Portugal",
+                "idx": 58
+              },
+              {
+                "name": "Dinamarca",
+                "idx": 59
+              },
+              {
+                "name": "Finlandia",
+                "idx": 60
+              },
+              {
+                "name": "Noruega",
+                "idx": 61
+              },
+              {
+                "name": "Angola",
+                "idx": 62
+              },
+              {
+                "name": "Camerún",
+                "idx": 63
+              },
+              {
+                "name": "Costa de Marfil",
+                "idx": 64
+              },
+              {
+                "name": "Zambia",
+                "idx": 65
+              },
+              {
+                "name": "Kazajistán",
+                "idx": 66
+              },
+              {
+                "name": "Ecuador",
+                "idx": 67
+              },
+              {
+                "name": "Senegal",
+                "idx": 68
+              },
+              {
+                "name": "Israel",
+                "idx": 69
+              },
+              {
+                "name": "Ghana",
+                "idx": 70
+              },
+              {
+                "name": "Sudán",
+                "idx": 71
+              },
+              {
+                "name": "Kenia",
+                "idx": 72
+              },
+              {
+                "name": "Bolivia",
+                "idx": 73
+              },
+              {
+                "name": "Mozambique",
+                "idx": 74
+              },
+              {
+                "name": "Zimbabue",
+                "idx": 75
+              },
+              {
+                "name": "República Checa",
+                "idx": 76
+              },
+              {
+                "name": "Afganistán",
+                "idx": 77
+              },
+              {
+                "name": "Bielorrusia",
+                "idx": 78
+              },
+              {
+                "name": "Camboya",
+                "idx": 79
+              },
+              {
+                "name": "Bulgaria",
+                "idx": 80
+              },
+              {
+                "name": "Hungría",
+                "idx": 81
+              },
+              {
+                "name": "Jamaica",
+                "idx": 82
+              },
+              {
+                "name": "Madagascar",
+                "idx": 83
+              },
+              {
+                "name": "Somalia",
+                "idx": 84
+              },
+              {
+                "name": "Martinica",
+                "idx": 85
+              },
+              {
+                "name": "Trinidad y Tobago",
+                "idx": 86
+              },
+              {
+                "name": "Lituania",
+                "idx": 87
+              },
+              {
+                "name": "Barbados",
+                "idx": 88
+              },
+              {
+                "name": "Togo",
+                "idx": 89
+              },
+              {
+                "name": "Uruguay",
+                "idx": 90
+              },
+              {
+                "name": "Uzbekistán",
+                "idx": 91
+              },
+              {
+                "name": "Jordania",
+                "idx": 92
+              },
+              {
+                "name": "Hong Kong",
+                "idx": 93
+              },
+              {
+                "name": "Mali",
+                "idx": 94
+              },
+              {
+                "name": "Kirguistán",
+                "idx": 95
+              },
+              {
+                "name": "Libia",
+                "idx": 96
+              },
+              {
+                "name": "Georgia",
+                "idx": 97
+              },
+              {
+                "name": "Moldavia",
+                "idx": 98
+              },
+              {
+                "name": "Níger",
+                "idx": 99
+              },
+              {
+                "name": "Ruanda",
+                "idx": 100
+              },
+              {
+                "name": "Nepal",
+                "idx": 101
+              },
+              {
+                "name": "Mongolia",
+                "idx": 102
+              },
+              {
+                "name": "Benín",
+                "idx": 103
+              },
+              {
+                "name": "Yemen",
+                "idx": 104
+              },
+              {
+                "name": "Croacia",
+                "idx": 105
+              },
+              {
+                "name": "Papúa Nueva Guinea",
+                "idx": 106
+              },
+              {
+                "name": "Uganda",
+                "idx": 107
+              },
+              {
+                "name": "Paraguay",
+                "idx": 108
+              },
+              {
+                "name": "Siria",
+                "idx": 109
+              },
+              {
+                "name": "Turkmenistán",
+                "idx": 110
+              },
+              {
+                "name": "Bosnia y Herzegovina",
+                "idx": 111
+              },
+              {
+                "name": "Azerbaiyán",
+                "idx": 112
+              },
+              {
+                "name": "Guinea",
+                "idx": 113
+              },
+              {
+                "name": "Qatar",
+                "idx": 114
+              },
+              {
+                "name": "Albania",
+                "idx": 115
+              },
+              {
+                "name": "Gabón",
+                "idx": 116
+              },
+              {
+                "name": "Liberia",
+                "idx": 117
+              },
+              {
+                "name": "Emiratos Árabes Unidos",
+                "idx": 118
+              },
+              {
+                "name": "Guadalupe",
+                "idx": 119
+              },
+              {
+                "name": "Taiwán",
+                "idx": 120
+              },
+              {
+                "name": "Estonia",
+                "idx": 121
+              },
+              {
+                "name": "Líbano",
+                "idx": 122
+              },
+              {
+                "name": "Sri Lanka",
+                "idx": 123
+              },
+              {
+                "name": "Costa Rica",
+                "idx": 124
+              },
+              {
+                "name": "Guinea-Bissau",
+                "idx": 125
+              },
+              {
+                "name": "Túnez",
+                "idx": 126
+              },
+              {
+                "name": "Yibuti",
+                "idx": 127
+              },
+              {
+                "name": "Etiopía",
+                "idx": 128
+              },
+              {
+                "name": "Grecia",
+                "idx": 129
+              },
+              {
+                "name": "Sierra Leona",
+                "idx": 130
+              },
+              {
+                "name": "Eslovaquia",
+                "idx": 131
+              },
+              {
+                "name": "Guyana",
+                "idx": 132
+              },
+              {
+                "name": "Lesoto",
+                "idx": 133
+              },
+              {
+                "name": "Mauritania",
+                "idx": 134
+              },
+              {
+                "name": "Luxemburgo",
+                "idx": 135
+              },
+              {
+                "name": "República Centroafricana",
+                "idx": 136
+              },
+              {
+                "name": "Belice",
+                "idx": 137
+              },
+              {
+                "name": "Botsuana",
+                "idx": 138
+              },
+              {
+                "name": "Burkina Faso",
+                "idx": 139
+              },
+              {
+                "name": "Eslovenia",
+                "idx": 140
+              },
+              {
+                "name": "Guayana Francesa",
+                "idx": 141
+              },
+              {
+                "name": "Montenegro",
+                "idx": 142
+              },
+              {
+                "name": "Namibia",
+                "idx": 143
+              },
+              {
+                "name": "República del Congo",
+                "idx": 144
+              },
+              {
+                "name": "Tayikistán",
+                "idx": 145
+              },
+              {
+                "name": "Bután",
+                "idx": 146
+              },
+              {
+                "name": "Chipre",
+                "idx": 147
+              },
+              {
+                "name": "Guinea Ecuatorial",
+                "idx": 148
+              },
+              {
+                "name": "Laos",
+                "idx": 149
+              },
+              {
+                "name": "Macedonia",
+                "idx": 150
+              },
+              {
+                "name": "Omán",
+                "idx": 151
+              },
+              {
+                "name": "Surinam",
+                "idx": 152
+              },
+              {
+                "name": "Armenia",
+                "idx": 153
+              },
+              {
+                "name": "Burundi",
+                "idx": 154
+              },
+              {
+                "name": "Chad",
+                "idx": 155
+              },
+              {
+                "name": "Eritrea",
+                "idx": 156
+              },
+              {
+                "name": "Kuwait",
+                "idx": 157
+              },
+              {
+                "name": "República de Gambia",
+                "idx": 158
+              },
+              {
+                "name": "Serbia",
+                "idx": 159
+              },
+              {
+                "name": "Suazilandia",
+                "idx": 160
+              },
+              {
+                "name": "Sudán del Sur",
+                "idx": 161
+              },
+              {
+                "name": "Sáhara Occidental",
+                "idx": 162
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "destination_region_vec",
+      "type": {
+        "type": "udt",
+        "class": "org.apache.spark.ml.linalg.VectorUDT",
+        "pyClass": "pyspark.ml.linalg.VectorUDT",
+        "sqlType": {
+          "type": "struct",
+          "fields": [
+            {
+              "name": "type",
+              "type": "byte",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "size",
+              "type": "integer",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "indices",
+              "type": {
+                "type": "array",
+                "elementType": "integer",
+                "containsNull": false
+              },
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "values",
+              "type": {
+                "type": "array",
+                "elementType": "double",
+                "containsNull": false
+              },
+              "nullable": true,
+              "metadata": {}
+            }
+          ]
+        }
+      },
+      "nullable": true,
+      "metadata": {
+        "ml_attr": {
+          "num_attrs": 23,
+          "attrs": {
+            "binary": [
+              {
+                "name": "Western Europe",
+                "idx": 0
+              },
+              {
+                "name": "Central America",
+                "idx": 1
+              },
+              {
+                "name": "South America",
+                "idx": 2
+              },
+              {
+                "name": "Southeast Asia",
+                "idx": 3
+              },
+              {
+                "name": "Oceania",
+                "idx": 4
+              },
+              {
+                "name": "Northern Europe",
+                "idx": 5
+              },
+              {
+                "name": "Southern Europe",
+                "idx": 6
+              },
+              {
+                "name": "South Asia",
+                "idx": 7
+              },
+              {
+                "name": "Eastern Asia",
+                "idx": 8
+              },
+              {
+                "name": "Caribbean",
+                "idx": 9
+              },
+              {
+                "name": "West of USA ",
+                "idx": 10
+              },
+              {
+                "name": "East of USA",
+                "idx": 11
+              },
+              {
+                "name": "West Asia",
+                "idx": 12
+              },
+              {
+                "name": "US Center ",
+                "idx": 13
+              },
+              {
+                "name": "South of  USA ",
+                "idx": 14
+              },
+              {
+                "name": "Eastern Europe",
+                "idx": 15
+              },
+              {
+                "name": "West Africa",
+                "idx": 16
+              },
+              {
+                "name": "North Africa",
+                "idx": 17
+              },
+              {
+                "name": "East Africa",
+                "idx": 18
+              },
+              {
+                "name": "Central Africa",
+                "idx": 19
+              },
+              {
+                "name": "Southern Africa",
+                "idx": 20
+              },
+              {
+                "name": "Canada",
+                "idx": 21
+              },
+              {
+                "name": "Central Asia",
+                "idx": 22
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "market_vec",
+      "type": {
+        "type": "udt",
+        "class": "org.apache.spark.ml.linalg.VectorUDT",
+        "pyClass": "pyspark.ml.linalg.VectorUDT",
+        "sqlType": {
+          "type": "struct",
+          "fields": [
+            {
+              "name": "type",
+              "type": "byte",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "size",
+              "type": "integer",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "indices",
+              "type": {
+                "type": "array",
+                "elementType": "integer",
+                "containsNull": false
+              },
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "values",
+              "type": {
+                "type": "array",
+                "elementType": "double",
+                "containsNull": false
+              },
+              "nullable": true,
+              "metadata": {}
+            }
+          ]
+        }
+      },
+      "nullable": true,
+      "metadata": {
+        "ml_attr": {
+          "num_attrs": 5,
+          "attrs": {
+            "binary": [
+              {
+                "name": "Europe",
+                "idx": 0
+              },
+              {
+                "name": "Pacific Asia",
+                "idx": 1
+              },
+              {
+                "name": "LATAM",
+                "idx": 2
+              },
+              {
+                "name": "USCA",
+                "idx": 3
+              },
+              {
+                "name": "Africa",
+                "idx": 4
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "features",
+      "type": {
+        "type": "udt",
+        "class": "org.apache.spark.ml.linalg.VectorUDT",
+        "pyClass": "pyspark.ml.linalg.VectorUDT",
+        "sqlType": {
+          "type": "struct",
+          "fields": [
+            {
+              "name": "type",
+              "type": "byte",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "size",
+              "type": "integer",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "indices",
+              "type": {
+                "type": "array",
+                "elementType": "integer",
+                "containsNull": false
+              },
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "values",
+              "type": {
+                "type": "array",
+                "elementType": "double",
+                "containsNull": false
+              },
+              "nullable": true,
+              "metadata": {}
+            }
+          ]
+        }
+      },
+      "nullable": true,
+      "metadata": {
+        "ml_attr": {
+          "num_attrs": 196,
+          "attrs": {
+            "binary": [
+              {
+                "name": "shipping_mode_vec_Standard Class",
+                "idx": 1
+              },
+              {
+                "name": "shipping_mode_vec_Second Class",
+                "idx": 2
+              },
+              {
+                "name": "shipping_mode_vec_First Class",
+                "idx": 3
+              },
+              {
+                "name": "shipping_mode_vec_Same Day",
+                "idx": 4
+              },
+              {
+                "name": "destination_country_vec_Estados Unidos",
+                "idx": 5
+              },
+              {
+                "name": "destination_country_vec_Francia",
+                "idx": 6
+              },
+              {
+                "name": "destination_country_vec_México",
+                "idx": 7
+              },
+              {
+                "name": "destination_country_vec_Australia",
+                "idx": 8
+              },
+              {
+                "name": "destination_country_vec_Alemania",
+                "idx": 9
+              },
+              {
+                "name": "destination_country_vec_Reino Unido",
+                "idx": 10
+              },
+              {
+                "name": "destination_country_vec_Brasil",
+                "idx": 11
+              },
+              {
+                "name": "destination_country_vec_China",
+                "idx": 12
+              },
+              {
+                "name": "destination_country_vec_India",
+                "idx": 13
+              },
+              {
+                "name": "destination_country_vec_Italia",
+                "idx": 14
+              },
+              {
+                "name": "destination_country_vec_Indonesia",
+                "idx": 15
+              },
+              {
+                "name": "destination_country_vec_España",
+                "idx": 16
+              },
+              {
+                "name": "destination_country_vec_El Salvador",
+                "idx": 17
+              },
+              {
+                "name": "destination_country_vec_República Dominicana",
+                "idx": 18
+              },
+              {
+                "name": "destination_country_vec_Cuba",
+                "idx": 19
+              },
+              {
+                "name": "destination_country_vec_Honduras",
+                "idx": 20
+              },
+              {
+                "name": "destination_country_vec_Turquía",
+                "idx": 21
+              },
+              {
+                "name": "destination_country_vec_Nicaragua",
+                "idx": 22
+              },
+              {
+                "name": "destination_country_vec_Filipinas",
+                "idx": 23
+              },
+              {
+                "name": "destination_country_vec_Guatemala",
+                "idx": 24
+              },
+              {
+                "name": "destination_country_vec_Nigeria",
+                "idx": 25
+              },
+              {
+                "name": "destination_country_vec_Países Bajos",
+                "idx": 26
+              },
+              {
+                "name": "destination_country_vec_Argentina",
+                "idx": 27
+              },
+              {
+                "name": "destination_country_vec_Panamá",
+                "idx": 28
+              },
+              {
+                "name": "destination_country_vec_Colombia",
+                "idx": 29
+              },
+              {
+                "name": "destination_country_vec_Nueva Zelanda",
+                "idx": 30
+              },
+              {
+                "name": "destination_country_vec_Austria",
+                "idx": 31
+              },
+              {
+                "name": "destination_country_vec_Irán",
+                "idx": 32
+              },
+              {
+                "name": "destination_country_vec_Egipto",
+                "idx": 33
+              },
+              {
+                "name": "destination_country_vec_Tailandia",
+                "idx": 34
+              },
+              {
+                "name": "destination_country_vec_SudAfrica",
+                "idx": 35
+              },
+              {
+                "name": "destination_country_vec_Marruecos",
+                "idx": 36
+              },
+              {
+                "name": "destination_country_vec_Vietnam",
+                "idx": 37
+              },
+              {
+                "name": "destination_country_vec_Japón",
+                "idx": 38
+              },
+              {
+                "name": "destination_country_vec_Pakistán",
+                "idx": 39
+              },
+              {
+                "name": "destination_country_vec_República Democrática del Congo",
+                "idx": 40
+              },
+              {
+                "name": "destination_country_vec_Suecia",
+                "idx": 41
+              },
+              {
+                "name": "destination_country_vec_Irak",
+                "idx": 42
+              },
+              {
+                "name": "destination_country_vec_Rusia",
+                "idx": 43
+              },
+              {
+                "name": "destination_country_vec_Venezuela",
+                "idx": 44
+              },
+              {
+                "name": "destination_country_vec_Ucrania",
+                "idx": 45
+              },
+              {
+                "name": "destination_country_vec_Canada",
+                "idx": 46
+              },
+              {
+                "name": "destination_country_vec_Arabia Saudí",
+                "idx": 47
+              },
+              {
+                "name": "destination_country_vec_Malasia",
+                "idx": 48
+              },
+              {
+                "name": "destination_country_vec_Corea del Sur",
+                "idx": 49
+              },
+              {
+                "name": "destination_country_vec_Chile",
+                "idx": 50
+              },
+              {
+                "name": "destination_country_vec_Bélgica",
+                "idx": 51
+              },
+              {
+                "name": "destination_country_vec_Perú",
+                "idx": 52
+              },
+              {
+                "name": "destination_country_vec_Singapur",
+                "idx": 53
+              },
+              {
+                "name": "destination_country_vec_Polonia",
+                "idx": 54
+              },
+              {
+                "name": "destination_country_vec_Bangladés",
+                "idx": 55
+              },
+              {
+                "name": "destination_country_vec_Myanmar (Birmania)",
+                "idx": 56
+              },
+              {
+                "name": "destination_country_vec_Haití",
+                "idx": 57
+              },
+              {
+                "name": "destination_country_vec_Irlanda",
+                "idx": 58
+              },
+              {
+                "name": "destination_country_vec_Argelia",
+                "idx": 59
+              },
+              {
+                "name": "destination_country_vec_Rumania",
+                "idx": 60
+              },
+              {
+                "name": "destination_country_vec_Suiza",
+                "idx": 61
+              },
+              {
+                "name": "destination_country_vec_Tanzania",
+                "idx": 62
+              },
+              {
+                "name": "destination_country_vec_Portugal",
+                "idx": 63
+              },
+              {
+                "name": "destination_country_vec_Dinamarca",
+                "idx": 64
+              },
+              {
+                "name": "destination_country_vec_Finlandia",
+                "idx": 65
+              },
+              {
+                "name": "destination_country_vec_Noruega",
+                "idx": 66
+              },
+              {
+                "name": "destination_country_vec_Angola",
+                "idx": 67
+              },
+              {
+                "name": "destination_country_vec_Camerún",
+                "idx": 68
+              },
+              {
+                "name": "destination_country_vec_Costa de Marfil",
+                "idx": 69
+              },
+              {
+                "name": "destination_country_vec_Zambia",
+                "idx": 70
+              },
+              {
+                "name": "destination_country_vec_Kazajistán",
+                "idx": 71
+              },
+              {
+                "name": "destination_country_vec_Ecuador",
+                "idx": 72
+              },
+              {
+                "name": "destination_country_vec_Senegal",
+                "idx": 73
+              },
+              {
+                "name": "destination_country_vec_Israel",
+                "idx": 74
+              },
+              {
+                "name": "destination_country_vec_Ghana",
+                "idx": 75
+              },
+              {
+                "name": "destination_country_vec_Sudán",
+                "idx": 76
+              },
+              {
+                "name": "destination_country_vec_Kenia",
+                "idx": 77
+              },
+              {
+                "name": "destination_country_vec_Bolivia",
+                "idx": 78
+              },
+              {
+                "name": "destination_country_vec_Mozambique",
+                "idx": 79
+              },
+              {
+                "name": "destination_country_vec_Zimbabue",
+                "idx": 80
+              },
+              {
+                "name": "destination_country_vec_República Checa",
+                "idx": 81
+              },
+              {
+                "name": "destination_country_vec_Afganistán",
+                "idx": 82
+              },
+              {
+                "name": "destination_country_vec_Bielorrusia",
+                "idx": 83
+              },
+              {
+                "name": "destination_country_vec_Camboya",
+                "idx": 84
+              },
+              {
+                "name": "destination_country_vec_Bulgaria",
+                "idx": 85
+              },
+              {
+                "name": "destination_country_vec_Hungría",
+                "idx": 86
+              },
+              {
+                "name": "destination_country_vec_Jamaica",
+                "idx": 87
+              },
+              {
+                "name": "destination_country_vec_Madagascar",
+                "idx": 88
+              },
+              {
+                "name": "destination_country_vec_Somalia",
+                "idx": 89
+              },
+              {
+                "name": "destination_country_vec_Martinica",
+                "idx": 90
+              },
+              {
+                "name": "destination_country_vec_Trinidad y Tobago",
+                "idx": 91
+              },
+              {
+                "name": "destination_country_vec_Lituania",
+                "idx": 92
+              },
+              {
+                "name": "destination_country_vec_Barbados",
+                "idx": 93
+              },
+              {
+                "name": "destination_country_vec_Togo",
+                "idx": 94
+              },
+              {
+                "name": "destination_country_vec_Uruguay",
+                "idx": 95
+              },
+              {
+                "name": "destination_country_vec_Uzbekistán",
+                "idx": 96
+              },
+              {
+                "name": "destination_country_vec_Jordania",
+                "idx": 97
+              },
+              {
+                "name": "destination_country_vec_Hong Kong",
+                "idx": 98
+              },
+              {
+                "name": "destination_country_vec_Mali",
+                "idx": 99
+              },
+              {
+                "name": "destination_country_vec_Kirguistán",
+                "idx": 100
+              },
+              {
+                "name": "destination_country_vec_Libia",
+                "idx": 101
+              },
+              {
+                "name": "destination_country_vec_Georgia",
+                "idx": 102
+              },
+              {
+                "name": "destination_country_vec_Moldavia",
+                "idx": 103
+              },
+              {
+                "name": "destination_country_vec_Níger",
+                "idx": 104
+              },
+              {
+                "name": "destination_country_vec_Ruanda",
+                "idx": 105
+              },
+              {
+                "name": "destination_country_vec_Nepal",
+                "idx": 106
+              },
+              {
+                "name": "destination_country_vec_Mongolia",
+                "idx": 107
+              },
+              {
+                "name": "destination_country_vec_Benín",
+                "idx": 108
+              },
+              {
+                "name": "destination_country_vec_Yemen",
+                "idx": 109
+              },
+              {
+                "name": "destination_country_vec_Croacia",
+                "idx": 110
+              },
+              {
+                "name": "destination_country_vec_Papúa Nueva Guinea",
+                "idx": 111
+              },
+              {
+                "name": "destination_country_vec_Uganda",
+                "idx": 112
+              },
+              {
+                "name": "destination_country_vec_Paraguay",
+                "idx": 113
+              },
+              {
+                "name": "destination_country_vec_Siria",
+                "idx": 114
+              },
+              {
+                "name": "destination_country_vec_Turkmenistán",
+                "idx": 115
+              },
+              {
+                "name": "destination_country_vec_Bosnia y Herzegovina",
+                "idx": 116
+              },
+              {
+                "name": "destination_country_vec_Azerbaiyán",
+                "idx": 117
+              },
+              {
+                "name": "destination_country_vec_Guinea",
+                "idx": 118
+              },
+              {
+                "name": "destination_country_vec_Qatar",
+                "idx": 119
+              },
+              {
+                "name": "destination_country_vec_Albania",
+                "idx": 120
+              },
+              {
+                "name": "destination_country_vec_Gabón",
+                "idx": 121
+              },
+              {
+                "name": "destination_country_vec_Liberia",
+                "idx": 122
+              },
+              {
+                "name": "destination_country_vec_Emiratos Árabes Unidos",
+                "idx": 123
+              },
+              {
+                "name": "destination_country_vec_Guadalupe",
+                "idx": 124
+              },
+              {
+                "name": "destination_country_vec_Taiwán",
+                "idx": 125
+              },
+              {
+                "name": "destination_country_vec_Estonia",
+                "idx": 126
+              },
+              {
+                "name": "destination_country_vec_Líbano",
+                "idx": 127
+              },
+              {
+                "name": "destination_country_vec_Sri Lanka",
+                "idx": 128
+              },
+              {
+                "name": "destination_country_vec_Costa Rica",
+                "idx": 129
+              },
+              {
+                "name": "destination_country_vec_Guinea-Bissau",
+                "idx": 130
+              },
+              {
+                "name": "destination_country_vec_Túnez",
+                "idx": 131
+              },
+              {
+                "name": "destination_country_vec_Yibuti",
+                "idx": 132
+              },
+              {
+                "name": "destination_country_vec_Etiopía",
+                "idx": 133
+              },
+              {
+                "name": "destination_country_vec_Grecia",
+                "idx": 134
+              },
+              {
+                "name": "destination_country_vec_Sierra Leona",
+                "idx": 135
+              },
+              {
+                "name": "destination_country_vec_Eslovaquia",
+                "idx": 136
+              },
+              {
+                "name": "destination_country_vec_Guyana",
+                "idx": 137
+              },
+              {
+                "name": "destination_country_vec_Lesoto",
+                "idx": 138
+              },
+              {
+                "name": "destination_country_vec_Mauritania",
+                "idx": 139
+              },
+              {
+                "name": "destination_country_vec_Luxemburgo",
+                "idx": 140
+              },
+              {
+                "name": "destination_country_vec_República Centroafricana",
+                "idx": 141
+              },
+              {
+                "name": "destination_country_vec_Belice",
+                "idx": 142
+              },
+              {
+                "name": "destination_country_vec_Botsuana",
+                "idx": 143
+              },
+              {
+                "name": "destination_country_vec_Burkina Faso",
+                "idx": 144
+              },
+              {
+                "name": "destination_country_vec_Eslovenia",
+                "idx": 145
+              },
+              {
+                "name": "destination_country_vec_Guayana Francesa",
+                "idx": 146
+              },
+              {
+                "name": "destination_country_vec_Montenegro",
+                "idx": 147
+              },
+              {
+                "name": "destination_country_vec_Namibia",
+                "idx": 148
+              },
+              {
+                "name": "destination_country_vec_República del Congo",
+                "idx": 149
+              },
+              {
+                "name": "destination_country_vec_Tayikistán",
+                "idx": 150
+              },
+              {
+                "name": "destination_country_vec_Bután",
+                "idx": 151
+              },
+              {
+                "name": "destination_country_vec_Chipre",
+                "idx": 152
+              },
+              {
+                "name": "destination_country_vec_Guinea Ecuatorial",
+                "idx": 153
+              },
+              {
+                "name": "destination_country_vec_Laos",
+                "idx": 154
+              },
+              {
+                "name": "destination_country_vec_Macedonia",
+                "idx": 155
+              },
+              {
+                "name": "destination_country_vec_Omán",
+                "idx": 156
+              },
+              {
+                "name": "destination_country_vec_Surinam",
+                "idx": 157
+              },
+              {
+                "name": "destination_country_vec_Armenia",
+                "idx": 158
+              },
+              {
+                "name": "destination_country_vec_Burundi",
+                "idx": 159
+              },
+              {
+                "name": "destination_country_vec_Chad",
+                "idx": 160
+              },
+              {
+                "name": "destination_country_vec_Eritrea",
+                "idx": 161
+              },
+              {
+                "name": "destination_country_vec_Kuwait",
+                "idx": 162
+              },
+              {
+                "name": "destination_country_vec_República de Gambia",
+                "idx": 163
+              },
+              {
+                "name": "destination_country_vec_Serbia",
+                "idx": 164
+              },
+              {
+                "name": "destination_country_vec_Suazilandia",
+                "idx": 165
+              },
+              {
+                "name": "destination_country_vec_Sudán del Sur",
+                "idx": 166
+              },
+              {
+                "name": "destination_country_vec_Sáhara Occidental",
+                "idx": 167
+              },
+              {
+                "name": "destination_region_vec_Western Europe",
+                "idx": 168
+              },
+              {
+                "name": "destination_region_vec_Central America",
+                "idx": 169
+              },
+              {
+                "name": "destination_region_vec_South America",
+                "idx": 170
+              },
+              {
+                "name": "destination_region_vec_Southeast Asia",
+                "idx": 171
+              },
+              {
+                "name": "destination_region_vec_Oceania",
+                "idx": 172
+              },
+              {
+                "name": "destination_region_vec_Northern Europe",
+                "idx": 173
+              },
+              {
+                "name": "destination_region_vec_Southern Europe",
+                "idx": 174
+              },
+              {
+                "name": "destination_region_vec_South Asia",
+                "idx": 175
+              },
+              {
+                "name": "destination_region_vec_Eastern Asia",
+                "idx": 176
+              },
+              {
+                "name": "destination_region_vec_Caribbean",
+                "idx": 177
+              },
+              {
+                "name": "destination_region_vec_West of USA ",
+                "idx": 178
+              },
+              {
+                "name": "destination_region_vec_East of USA",
+                "idx": 179
+              },
+              {
+                "name": "destination_region_vec_West Asia",
+                "idx": 180
+              },
+              {
+                "name": "destination_region_vec_US Center ",
+                "idx": 181
+              },
+              {
+                "name": "destination_region_vec_South of  USA ",
+                "idx": 182
+              },
+              {
+                "name": "destination_region_vec_Eastern Europe",
+                "idx": 183
+              },
+              {
+                "name": "destination_region_vec_West Africa",
+                "idx": 184
+              },
+              {
+                "name": "destination_region_vec_North Africa",
+                "idx": 185
+              },
+              {
+                "name": "destination_region_vec_East Africa",
+                "idx": 186
+              },
+              {
+                "name": "destination_region_vec_Central Africa",
+                "idx": 187
+              },
+              {
+                "name": "destination_region_vec_Southern Africa",
+                "idx": 188
+              },
+              {
+                "name": "destination_region_vec_Canada",
+                "idx": 189
+              },
+              {
+                "name": "destination_region_vec_Central Asia",
+                "idx": 190
+              },
+              {
+                "name": "market_vec_Europe",
+                "idx": 191
+              },
+              {
+                "name": "market_vec_Pacific Asia",
+                "idx": 192
+              },
+              {
+                "name": "market_vec_LATAM",
+                "idx": 193
+              },
+              {
+                "name": "market_vec_USCA",
+                "idx": 194
+              },
+              {
+                "name": "market_vec_Africa",
+                "idx": 195
+              }
+            ],
+            "numeric": [
+              {
+                "name": "scheduled_shipping_days_imputed",
+                "idx": 0
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"status": "passed", "evidence": "docs\\evidence\\week4_member2", "rates": [9.103322712789685, 30.478512648557878, 60.35003017504265]}

@@ -1,0 +1,17 @@
+{
+  "exit_code": 0,
+  "stdout": "{\"read\": 100, \"accepted\": 100, \"rejected\": 0}\n",
+  "stderr": "",
+  "command": [
+    "tmp/week5-venv/Scripts/python.exe",
+    "-m",
+    "ingestion.validate_events",
+    "--input",
+    "ingestion/fixtures/week5/valid_100.jsonl",
+    "--accepted",
+    "tmp/week5/accepted.jsonl",
+    "--rejected",
+    "tmp/week5/rejected.jsonl"
+  ],
+  "captured_utc": "2026-11-21T13:38:46.069347+00:00"
+}

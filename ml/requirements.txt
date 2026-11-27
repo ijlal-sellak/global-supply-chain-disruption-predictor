@@ -1,0 +1,6 @@
+# Executed environment: Python 3.11.9, Java 17.0.12, bundled PySpark 4.3.0.
+pyspark==4.3.0
+numpy==1.24.3
+matplotlib==3.7.2
+pytest==8.3.4
+reportlab==4.4.3

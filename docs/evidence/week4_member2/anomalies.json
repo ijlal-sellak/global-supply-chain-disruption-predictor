@@ -1,0 +1,19 @@
+{
+  "read": 4,
+  "validated": 3,
+  "rejected": 1,
+  "enqueued": 0,
+  "confirmed": 0,
+  "delivery_errors": 0,
+  "enqueue_errors": 0,
+  "retries": 0,
+  "pending": 0,
+  "interrupted": false,
+  "dry_run": true,
+  "topic": "supply_chain_events",
+  "duration_seconds": 0.046999999998661224,
+  "confirmed_per_second": 0.0,
+  "requested_rate": 0.0,
+  "fatal_error": null,
+  "status": "completed_with_rejections"
+}

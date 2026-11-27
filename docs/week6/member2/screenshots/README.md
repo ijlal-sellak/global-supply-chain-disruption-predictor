@@ -36,3 +36,5 @@ SHA-256 des preuves disponibles au moment de sa génération.
 Les PNG/PDF sont hachés octet pour octet; les textes sont hachés après
 normalisation CRLF vers LF (`hash_mode: utf8-lf`) pour rester vérifiables
 après un clone Windows ou Linux.
+
+`104_team_integration.png` : capture du terminal lisant le resultat reel des 95 tests apres integration du depot collectif et executant le controle du diff.

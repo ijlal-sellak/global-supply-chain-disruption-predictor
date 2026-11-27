@@ -1,0 +1,61 @@
+<!doctype html><meta charset="utf-8"><style>body{font:17px Consolas,monospace;background:#f4f6fa;color:#172334;padding:30px;}h1{font:28px Segoe UI}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:22px;}</style><h1>Semaine 5 — 07_previous_data_and_spark.json</h1><p>Sortie réelle de commande — document de preuve, sans reconstitution du terminal.</p><pre>{
+  &quot;exit_code&quot;: 0,
+  &quot;command&quot;: [
+    &quot;tmp/week5-venv/Scripts/python.exe&quot;,
+    &quot;-m&quot;,
+    &quot;ingestion.week5_audit&quot;,
+    &quot;--source-root&quot;,
+    &quot;C:/Users/sdour/Documents/global-supply-chain-team&quot;,
+    &quot;--output&quot;,
+    &quot;docs/week5/evidence/source_audit.json&quot;
+  ],
+  &quot;captured_utc&quot;: &quot;2026-11-21T13:41:05.134098+00:00&quot;
+}
+
+STDOUT
+{
+  &quot;source_root&quot;: &quot;C:\\Users\\sdour\\Documents\\global-supply-chain-team&quot;,
+  &quot;source_hashes&quot;: {
+    &quot;ingestion/prepare_data.py&quot;: &quot;ed061c0d8d2df063a66262c730296d9e9fad5e5e0ba9bd67605658558ae7b7f6&quot;,
+    &quot;ingestion/producer.py&quot;: &quot;d01e3899f11ac91c48f34a6906e36845daef23e6b74d345967cddac053dd3ac6&quot;,
+    &quot;ingestion/consumer_check.py&quot;: &quot;42c14f90f553ae41098221707405e334a42f5617d7cc302400c90ee03fd31660&quot;,
+    &quot;ingestion/contract.py&quot;: &quot;6cd11a1fefc53a4f88bf9d1772416a45720660cc39ba7ab33df6a17426bdd0a0&quot;,
+    &quot;ingestion/schemas/order_event.schema.json&quot;:
+&quot;28f883b3501ed78283926680441c588f6707b331f3dd0b8ed74a7e4ec741eab7&quot;,
+    &quot;ingestion/requirements.txt&quot;: &quot;271483fe4bb49094b4ddfcd711609b26c810b89cc3138a6361d1af5f5017f005&quot;,
+    &quot;ingestion/requirements-dev.txt&quot;: &quot;b2cf40cfde63ffcd654d233d12aebeb06ea2092d1cbd22aa25c34efacfcfd804&quot;,
+    &quot;tests/test_ingestion_week4.py&quot;: &quot;a659b376649cae17c00827e9d7377f802ec5e7157e5bb874cd849058004a0724&quot;,
+    &quot;streaming/schema.py&quot;: &quot;1ef8dbcfff12aa34f1346acd8e2b768aac174bc73847ec5f14712a21387dbf06&quot;,
+    &quot;streaming/transformations.py&quot;: &quot;3413cf7f6bb406ea2855c356e5b42de2d86b008dc9dbc763c3a84f1bf364d8ad&quot;,
+    &quot;infra/docker-compose.yml&quot;: &quot;dced71751ed0b6a52ed0afef7c4322628b101801bafde31661c9d823b1416071&quot;
+  },
+  &quot;schema_check&quot;: &quot;static AST comparison; Spark runtime not executed&quot;,
+  &quot;spark_fields&quot;: {
+    &quot;order_id&quot;: &quot;StringType&quot;,
+    &quot;order_time&quot;: &quot;StringType&quot;,
+    &quot;shipping_time&quot;: &quot;StringType&quot;,
+    &quot;actual_shipping_days&quot;: &quot;DoubleType&quot;,
+    &quot;scheduled_shipping_days&quot;: &quot;DoubleType&quot;,
+    &quot;late_delivery_risk&quot;: &quot;IntegerType&quot;,
+    &quot;delivery_status&quot;: &quot;StringType&quot;,
+    &quot;shipping_mode&quot;: &quot;StringType&quot;,
+    &quot;destination_country&quot;: &quot;StringType&quot;,
+    &quot;destination_region&quot;: &quot;StringType&quot;,
+    &quot;market&quot;: &quot;StringType&quot;,
+    &quot;event_id&quot;: &quot;StringType&quot;,
+    &quot;event_time&quot;: &quot;StringType&quot;,
+    &quot;delay_days&quot;: &quot;DoubleType&quot;,
+    &quot;delay_hours&quot;: &quot;DoubleType&quot;,
+    &quot;ingestion_time&quot;: &quot;StringType&quot;
+  },
+  &quot;schema_mismatches&quot;: [],
+  &quot;prepared_data&quot;: {
+    &quot;sha256&quot;: &quot;9795746a4b88482876cbb923090a445681c4ae6552fb317a0cd1946867b7f2f3&quot;,
+    &quot;read&quot;: 65752,
+    &quot;accepted&quot;: 65752,
+    &quot;rejected&quot;: 0,
+    &quot;reasons&quot;: {}
+  },
+  &quot;status&quot;: &quot;passed&quot;
+}
+STDERR</pre>

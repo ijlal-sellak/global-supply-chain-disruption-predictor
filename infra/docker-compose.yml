@@ -1,0 +1,286 @@
+
+services:
+
+  # =====================================
+  # HDFS - NAMENODE
+  # =====================================
+  namenode:
+    image: bde2020/hadoop-namenode:2.0.0-hadoop3.2.1-java8
+    container_name: hdfs-namenode
+    restart: unless-stopped
+
+    ports:
+      - "9870:9870"
+      - "9000:9000"
+
+    environment:
+      CLUSTER_NAME: supply-chain-cluster
+      CORE_CONF_fs_defaultFS: hdfs://namenode:9000
+
+    env_file:
+      - ./hdfs/hadoop.env
+
+    volumes:
+      - namenode_data:/hadoop/dfs/name
+
+    networks:
+      - bigdata-network
+
+  # =====================================
+  # HDFS - DATANODE 1
+  # =====================================
+  datanode1:
+    image: bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8
+    container_name: hdfs-datanode-1
+    restart: unless-stopped
+
+    environment:
+      SERVICE_PRECONDITION: namenode:9870
+      CORE_CONF_fs_defaultFS: hdfs://namenode:9000
+
+    env_file:
+      - ./hdfs/hadoop.env
+
+    volumes:
+      - datanode1_data:/hadoop/dfs/data
+
+    depends_on:
+      - namenode
+
+    networks:
+      - bigdata-network
+
+  # =====================================
+  # HDFS - DATANODE 2
+  # =====================================
+  datanode2:
+    image: bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8
+    container_name: hdfs-datanode-2
+    restart: unless-stopped
+
+    environment:
+      SERVICE_PRECONDITION: namenode:9870
+      CORE_CONF_fs_defaultFS: hdfs://namenode:9000
+
+    env_file:
+      - ./hdfs/hadoop.env
+
+    volumes:
+      - datanode2_data:/hadoop/dfs/data
+
+    depends_on:
+      - namenode
+
+    networks:
+      - bigdata-network
+
+  # =====================================
+  # SPARK MASTER
+  # =====================================
+  spark-master:
+    image: supply-chain-spark:3.5
+    container_name: spark-master
+    restart: unless-stopped
+
+    environment:
+      SPARK_MODE: master
+      SPARK_RPC_AUTHENTICATION_ENABLED: "no"
+      SPARK_RPC_ENCRYPTION_ENABLED: "no"
+      SPARK_LOCAL_STORAGE_ENCRYPTION_ENABLED: "no"
+      SPARK_SSL_ENABLED: "no"
+
+      HADOOP_USER_NAME: root
+
+      # PostgreSQL - Docker internal connection
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+
+    env_file:
+      - ../.env
+
+    ports:
+      - "8080:8080"
+      - "7077:7077"
+
+    volumes:
+      - ../streaming:/opt/supply-chain/streaming:ro
+
+    # WEEK 5 - Spark Master healthcheck
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import socket; socket.create_connection(('spark-master', 7077), 5).close()"
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 90s
+
+    networks:
+      - bigdata-network
+
+  # =====================================
+  # SPARK WORKER 1
+  # =====================================
+  spark-worker-1:
+    image: bitnamilegacy/spark:3.5
+    container_name: spark-worker-1
+    restart: unless-stopped
+
+    environment:
+      SPARK_MODE: worker
+      SPARK_MASTER_URL: spark://spark-master:7077
+      SPARK_WORKER_MEMORY: 1G
+      SPARK_WORKER_CORES: 1
+      SPARK_RPC_AUTHENTICATION_ENABLED: "no"
+      SPARK_RPC_ENCRYPTION_ENABLED: "no"
+      SPARK_LOCAL_STORAGE_ENCRYPTION_ENABLED: "no"
+      SPARK_SSL_ENABLED: "no"
+
+    # WEEK 5 - Wait until Spark Master is healthy
+    depends_on:
+      spark-master:
+        condition: service_healthy
+
+    # WEEK 5 - Spark Worker 1 healthcheck
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import subprocess,sys; sys.exit(0 if 'org.apache.spark.deploy.worker.Worker' in subprocess.check_output(['ps','-ef'], text=True) else 1)"
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 90s
+
+    networks:
+      - bigdata-network
+
+  # =====================================
+  # SPARK WORKER 2
+  # =====================================
+  spark-worker-2:
+    image: bitnamilegacy/spark:3.5
+    container_name: spark-worker-2
+    restart: unless-stopped
+
+    environment:
+      SPARK_MODE: worker
+      SPARK_MASTER_URL: spark://spark-master:7077
+      SPARK_WORKER_MEMORY: 1G
+      SPARK_WORKER_CORES: 1
+      SPARK_RPC_AUTHENTICATION_ENABLED: "no"
+      SPARK_RPC_ENCRYPTION_ENABLED: "no"
+      SPARK_LOCAL_STORAGE_ENCRYPTION_ENABLED: "no"
+      SPARK_SSL_ENABLED: "no"
+
+    # WEEK 5 - Wait until Spark Master is healthy
+    depends_on:
+      spark-master:
+        condition: service_healthy
+
+    # WEEK 5 - Spark Worker 2 healthcheck
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import subprocess,sys; sys.exit(0 if 'org.apache.spark.deploy.worker.Worker' in subprocess.check_output(['ps','-ef'], text=True) else 1)"
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 90s
+
+    networks:
+      - bigdata-network
+
+  # =====================================
+  # KAFKA
+  # =====================================
+  kafka:
+    image: bitnamilegacy/kafka:3.6
+    container_name: kafka
+    restart: unless-stopped
+
+    ports:
+      - "9094:9094"
+
+    environment:
+      KAFKA_CFG_NODE_ID: 0
+      KAFKA_CFG_PROCESS_ROLES: controller,broker
+
+      KAFKA_CFG_LISTENERS: INTERNAL://:9092,EXTERNAL://:9094,CONTROLLER://:9093
+      KAFKA_CFG_ADVERTISED_LISTENERS: INTERNAL://kafka:9092,EXTERNAL://localhost:9094
+      KAFKA_CFG_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,INTERNAL:PLAINTEXT,EXTERNAL:PLAINTEXT
+
+      KAFKA_CFG_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_CFG_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CFG_CONTROLLER_QUORUM_VOTERS: 0@kafka:9093
+
+      KAFKA_KRAFT_CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qk
+      ALLOW_PLAINTEXT_LISTENER: "yes"
+
+    volumes:
+      - kafka_data:/bitnami/kafka
+
+    # WEEK 5 - Kafka broker healthcheck
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - "kafka-broker-api-versions.sh --bootstrap-server kafka:9092 >/dev/null 2>&1"
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 90s
+
+    networks:
+      - bigdata-network
+
+  # =====================================
+  # POSTGRESQL
+  # =====================================
+  postgres:
+    image: postgres:16
+    container_name: supply-chain-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB}
+
+    ports:
+      - "127.0.0.1:5433:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+    networks:
+      - bigdata-network
+
+# =====================================
+# PERSISTENT VOLUMES
+# =====================================
+volumes:
+  namenode_data:
+  datanode1_data:
+  datanode2_data:
+  kafka_data:
+  postgres_data:
+
+# =====================================
+# DOCKER NETWORK
+# =====================================
+networks:
+  bigdata-network:
+    driver: bridge

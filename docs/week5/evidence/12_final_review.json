@@ -1,0 +1,11 @@
+{
+  "exit_code": 0,
+  "stdout": "{\n  \"branch\": \"feature/member2-week5\",\n  \"source_files_unchanged\": true,\n  \"changed_source_files\": [],\n  \"staged_files\": 62,\n  \"scope_errors\": [],\n  \"files_over_1mb\": [],\n  \"secret_or_raw_data_findings\": [],\n  \"diff_check\": \"passed\",\n  \"status\": \"passed\"\n}\n",
+  "stderr": "",
+  "command": [
+    "tmp/week5-venv/Scripts/python.exe",
+    "-m",
+    "ingestion.week5_review"
+  ],
+  "captured_utc": "2026-11-21T13:46:57.103623+00:00"
+}

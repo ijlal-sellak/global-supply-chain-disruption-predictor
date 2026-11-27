@@ -2,6 +2,9 @@
 
 Point d'entrée : [rapport final](07_final_report.md).
 
+**Dépôt collectif :** voir [la note de livraison et de revalidation](08_team_delivery.md).
+Les PR 1 et 2 du rapport historique concernent le fork `ay0788`, pas le dépôt `ijlal-sellak`.
+
 - [Audit et reprise des acquis](01_repository_audit.md)
 - [Contrat Kafka–Spark](02_data_contract_validation.md)
 - [Benchmarks](03_kafka_benchmarks.md)

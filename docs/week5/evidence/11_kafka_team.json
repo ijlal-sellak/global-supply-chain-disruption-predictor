@@ -1,0 +1,17 @@
+{
+  "exit_code": 1,
+  "stdout": "{\"status\": \"blocked_or_failed\", \"broker\": \"127.0.0.1:9094\", \"topic\": \"supply_chain_week5_test\", \"error_type\": \"KafkaException\", \"detail\": \"KafkaError{code=_TRANSPORT,val=-195,str=\\\"Failed to get metadata: Local: Broker transport failure\\\"}\"}\n",
+  "stderr": "%3|1795268529.023|FAIL|rdkafka#producer-1| [thrd:127.0.0.1:9094/bootstrap]: 127.0.0.1:9094/bootstrap: Connect to ipv4#127.0.0.1:9094 failed: Unknown error (after 2002ms in state CONNECT)\n%3|1795268531.078|FAIL|rdkafka#producer-1| [thrd:127.0.0.1:9094/bootstrap]: 127.0.0.1:9094/bootstrap: Connect to ipv4#127.0.0.1:9094 failed: Unknown error (after 2002ms in state CONNECT)\n%3|1795268533.141|FAIL|rdkafka#producer-1| [thrd:127.0.0.1:9094/bootstrap]: 127.0.0.1:9094/bootstrap: Connect to ipv4#127.0.0.1:9094 failed: Unknown error (after 2009ms in state CONNECT)\n",
+  "command": [
+    "tmp/week5-venv/Scripts/python.exe",
+    "-m",
+    "ingestion.week5_integration",
+    "--bootstrap-servers",
+    "127.0.0.1:9094",
+    "--timeout",
+    "8",
+    "--output",
+    "docs/week5/evidence/kafka_team_result.json"
+  ],
+  "captured_utc": "2026-11-21T13:42:15.081694+00:00"
+}
