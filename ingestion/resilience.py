@@ -44,6 +44,9 @@ def main():
 
         def capture(label):
             print(json.dumps({'scenario': scenario, 'phase': label, 'utc_epoch': time.time()}), flush=True)
+            state = subprocess.run(['docker', '--context', 'desktop-linux', 'inspect', '--format',
+                                    '{{.Name}}|{{.State.Status}}', CONTAINER], capture_output=True, text=True, check=True)
+            print(state.stdout.strip(), flush=True)
             if args.screenshots:
                 subprocess.run(['powershell', '-NoProfile', '-File', 'ingestion/capture_week6.ps1',
                                 '-Output', str(destination.parent.parent / 'screenshots' / (run_id + '-' + label + '.png'))], check=True)
@@ -53,7 +56,11 @@ def main():
                 time.sleep(.1 if scenario == 'unavailable_at_start' else 1.5)
                 docker('stop')
                 timeline.append({'phase': 'stopped', 'epoch': time.time()})
-                capture('broker_stopped')
+                try:
+                    capture('broker_stopped')
+                except Exception:
+                    docker('start')
+                    raise
                 time.sleep(4)
                 docker('start')
                 timeline.append({'phase': 'restart_requested', 'epoch': time.time()})
@@ -84,9 +91,16 @@ def main():
                     except Exception as error:
                         fault_errors.append(type(error).__name__)
                 return threading.Thread(target=restart, daemon=True)
-            result = run_benchmark(config, before_produce=startup_fault)
+            try:
+                result = run_benchmark(config, before_produce=startup_fault)
+            finally:
+                docker('start')
         else:
-            result = run_benchmark(config, fault=fault if scenario == 'interrupted_during_send' else None)
+            try:
+                result = run_benchmark(config, fault=fault if scenario == 'interrupted_during_send' else None)
+            finally:
+                if scenario == 'interrupted_during_send':
+                    docker('start')
         capture('completed')
         result.update(scenario=scenario, fault_timeline=timeline, fault_errors=fault_errors)
         if fault_errors:

@@ -106,3 +106,22 @@ def test_benchmark_rejects_shared_topics():
     from ingestion.benchmark import ensure_topic
     with pytest.raises(ValueError, match='isolated'):
         ensure_topic('unused:9092', 'supply_chain_events')
+
+
+@pytest.mark.parametrize('option,value', [('--rate', 'nan'), ('--rate', '-1'),
+    ('--consumer-delay', 'inf'), ('--consume-timeout', '0'), ('--delivery-timeout', '0'), ('--records', '0')])
+def test_benchmark_invalid_limits(option, value):
+    from ingestion.benchmark import parser as benchmark_parser, validate_arguments
+    args = benchmark_parser().parse_args(['--input', 'unused', '--output', 'unused', option, value])
+    with pytest.raises(ValueError):
+        validate_arguments(args)
+
+
+def test_benchmark_refuses_overwrite_before_network(tmp_path):
+    from ingestion.benchmark import parser as benchmark_parser, run_benchmark
+    output = tmp_path / 'exists.json'
+    output.write_text('preserve')
+    args = benchmark_parser().parse_args(['--input', 'unused', '--output', str(output)])
+    with pytest.raises(FileExistsError):
+        run_benchmark(args)
+    assert output.read_text() == 'preserve'

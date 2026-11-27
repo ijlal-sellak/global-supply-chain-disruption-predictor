@@ -1,7 +1,7 @@
 param([string]$SparkHome='C:\spark', [string]$JavaHome='C:\Program Files\jdk-21',
       [string]$Python='tmp/week5-venv/Scripts/python.exe',
       [string]$DataInput='ingestion/fixtures/week5/valid_100.jsonl')
-$ErrorActionPreference='Stop'
+$ErrorActionPreference='Continue'
 Set-Location $PSScriptRoot\..
 $env:SPARK_HOME=$SparkHome
 $env:JAVA_HOME=$JavaHome

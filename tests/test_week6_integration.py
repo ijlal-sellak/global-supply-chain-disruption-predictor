@@ -48,6 +48,7 @@ def test_real_dlq_and_local_outage_recovery(tmp_path):
     from confluent_kafka import TopicPartition
     c = consumer(BROKER, suffix)
     try:
+        c.list_topics(dlq_topic, timeout=10)
         _, dlq_start = c.get_watermark_offsets(TopicPartition(dlq_topic, 0), timeout=10)
     finally:
         c.close()
@@ -103,3 +104,12 @@ def test_real_replay_duplicates_and_consumer_dedup(tmp_path):
     assert duplicates == 100 and len(validator.seen) == 100
     print('REPLAY_PROOF ' + json.dumps(dict(status='passed', messages=200, unique=100,
           kafka_duplicates=100, consumer_rejected_duplicates=100, exactly_once=False)))
+
+
+def test_real_unreachable_delivery_is_reported():
+    args = parser().parse_args(['--input', 'ingestion/fixtures/week5/valid_100.jsonl',
+        '--topic', 'supply_chain_week6_unavailable', '--broker', '127.0.0.1:29999',
+        '--rate', '0', '--quiet', '--max-events', '1', '--delivery-timeout', '1'])
+    result = run(args)
+    assert result['status'] == 'failed' and result['confirmed'] == 0
+    assert result['delivery_errors'] == 1 and result['pending'] == 0

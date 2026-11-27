@@ -3,6 +3,7 @@ import argparse
 from collections import Counter
 from datetime import datetime, timezone
 import json
+import math
 import os
 from pathlib import Path
 import threading
@@ -28,6 +29,13 @@ def ensure_topic(broker, topic):
     except KafkaException as error:
         if error.args[0].code() != KafkaError.TOPIC_ALREADY_EXISTS:
             raise
+    deadline = time.monotonic() + 20
+    while time.monotonic() < deadline:
+        metadata = admin.list_topics(topic=topic, timeout=5).topics.get(topic)
+        if metadata and not metadata.error and metadata.partitions and all(p.leader >= 0 for p in metadata.partitions.values()):
+            return
+        time.sleep(.1)
+    raise TimeoutError('Created topic has no ready partition leader')
 
 
 def consumer(broker, run_id):
@@ -40,10 +48,14 @@ def consumer(broker, run_id):
 def run_benchmark(args, fault=None, before_produce=None):
     """fault(action) supports controlled, externally validated lifecycle experiments."""
     from confluent_kafka import TopicPartition
+    validate_arguments(args)
+    if Path(args.output).exists():
+        raise FileExistsError('Refusing to overwrite benchmark evidence')
     ensure_topic(args.broker, args.topic)
     checker = consumer(args.broker, args.run_id)
     tp = TopicPartition(args.topic, 0)
     try:
+        checker.list_topics(args.topic, timeout=20)
         low, start = checker.get_watermark_offsets(tp, timeout=20)
     finally:
         checker.close()
@@ -204,11 +216,20 @@ def parser():
     return p
 
 
+def validate_arguments(args):
+    if (args.records < 1 or any(not math.isfinite(v) for v in
+            (args.rate, args.consumer_delay, args.delivery_timeout, args.consume_timeout))
+            or args.rate < 0 or args.consumer_delay < 0 or args.delivery_timeout < 1 or args.consume_timeout <= 0):
+        raise ValueError('records positive; rate/delay finite nonnegative; delivery-timeout >= 1; consume-timeout positive')
+
+
 def main():
     p = parser()
     args = p.parse_args()
-    if args.records < 1 or args.rate < 0 or args.consumer_delay < 0:
-        p.error('records positive; rate and consumer-delay nonnegative')
+    try:
+        validate_arguments(args)
+    except ValueError as error:
+        p.error(str(error))
     if Path(args.output).exists():
         p.error('output already exists; choose a new run/output')
     return int(run_benchmark(args)['status'] != 'passed')

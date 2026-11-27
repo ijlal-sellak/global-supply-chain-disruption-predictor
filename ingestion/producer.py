@@ -69,7 +69,10 @@ def run(args, factory=None, stop=None):
 
     def statistics(raw):
         for name, broker in json.loads(raw).get('brokers', {}).items():
-            network_totals[name] = {key: broker.get(key, 0) for key in ('txretries', 'connects', 'disconnects')}
+            current = {key: broker.get(key, 0) for key in ('txretries', 'connects', 'disconnects')}
+            if current != network_totals.get(name):
+                log('broker_connection_statistics', broker=name, state=broker.get('state'), **current)
+            network_totals[name] = current
         for target, key in [('network_retries', 'txretries'), ('broker_connects', 'connects'), ('broker_disconnects', 'disconnects')]:
             stats[target] = sum(b[key] for b in network_totals.values())
 

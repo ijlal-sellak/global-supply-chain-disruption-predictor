@@ -1,7 +1,7 @@
 param([ValidateSet('audit','benchmarks','tests','integration','resilience','results')][string]$Step='audit',
       [string]$DataInput=$env:INGESTION_INPUT,
       [string]$Python='tmp/week5-venv/Scripts/python.exe')
-$ErrorActionPreference='Stop'
+$ErrorActionPreference='Continue'
 Set-Location $PSScriptRoot\..
 $Host.UI.RawUI.WindowTitle = 'Aya Sdour - Member 2 Week 6 - Live execution'
 $env:PYTEST_DISABLE_PLUGIN_AUTOLOAD='1'
@@ -18,9 +18,11 @@ if ($Step -eq 'audit') {
 } elseif ($Step -eq 'integration') {
     $env:WEEK6_KAFKA='1'
     & $Python -m pytest tests/test_week6_integration.py -v -s 2>&1 | Tee-Object -FilePath docs/week6/member2/results/integration_tests.txt
+    if ($LASTEXITCODE -ne 0) { throw 'Integration tests failed; inspect saved output' }
     & $PSScriptRoot\capture_week6.ps1 -Output docs/week6/member2/screenshots/80_integration_dlq_replay.png
 } elseif ($Step -eq 'resilience') {
     & $Python -m ingestion.resilience --execute-isolated-faults --screenshots 2>&1 | Tee-Object -FilePath docs/week6/member2/results/resilience_tests.txt
+    if ($LASTEXITCODE -ne 0) { throw 'Resilience failed; inspect saved output' }
     & $PSScriptRoot\capture_week6.ps1 -Output docs/week6/member2/screenshots/85_resilience_summary.png
 } elseif ($Step -eq 'results') {
     foreach ($volume in @(1000,10000,50000)) {
@@ -32,7 +34,9 @@ if ($Step -eq 'audit') {
         & $PSScriptRoot\capture_week6.ps1 -Output "docs/week6/member2/screenshots/results_$volume.png"
     }
 } else {
-    & $Python -m pytest -q
+    Remove-Item Env:WEEK6_KAFKA -ErrorAction SilentlyContinue
+    & $Python -m pytest -q 2>&1 | Tee-Object -FilePath docs/week6/member2/results/unit_tests.txt
+    if ($LASTEXITCODE -ne 0) { throw 'Unit tests failed; inspect saved output' }
     & $PSScriptRoot\capture_week6.ps1 -Output docs/week6/member2/screenshots/99_final_tests.png
 }
 Write-Host "FINISHED: $(Get-Date -Format o)" -ForegroundColor Cyan
