@@ -1,0 +1,123 @@
+============================= test session starts =============================
+
+platform win32 -- Python 3.12.0, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\sdour\Documents\global-supply-chain-disruption-predictor\global-supply-chain-week5\tmp\week5-venv\Scripts\python.exe
+
+cachedir: .pytest_cache
+
+rootdir: C:\Users\sdour\Documents\global-supply-chain-disruption-predictor\global-supply-chain-week5
+
+collecting ... collected 1 item
+
+
+
+tests/test_week6_load.py::test_real_50000 {"event": "started", "run_id": "892c6df4133d4c8d97e2711b420c4fe4", "topic": "supply_chain_week6_benchmark", "profile": "baseline", "dry_run": false}
+
+{"event": "broker_connection_statistics", "run_id": "892c6df4133d4c8d97e2711b420c4fe4", "broker": "127.0.0.1:29092/1", "state": "UP", "txretries": 0, "connects": 1, "disconnects": 0}
+
+%5|1795811963.403|REQTMOUT|rdkafka#consumer-5| [thrd:127.0.0.1:29092/1]: 127.0.0.1:29092/1: Timed out ListOffsetsRequest in flight (after 999ms, timeout #0)
+
+%5|1795811963.874|REQTMOUT|rdkafka#consumer-5| [thrd:127.0.0.1:29092/1]: 127.0.0.1:29092/1: Timed out ListOffsetsRequest in flight (after 999ms, timeout #1)
+
+%4|1795811963.874|REQTMOUT|rdkafka#consumer-5| [thrd:127.0.0.1:29092/1]: 127.0.0.1:29092/1: Timed out 2 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+
+%4|1795811964.950|REQTMOUT|rdkafka#consumer-5| [thrd:127.0.0.1:29092/1]: 127.0.0.1:29092/1: Timed out 0 in-flight, 0 retry-queued, 2 out-queue, 0 partially-sent requests
+
+%4|1795811966.115|REQTMOUT|rdkafka#consumer-5| [thrd:127.0.0.1:29092/1]: 127.0.0.1:29092/1: Timed out 0 in-flight, 0 retry-queued, 2 out-queue, 0 partially-sent requests
+
+%4|1795811967.264|REQTMOUT|rdkafka#consumer-5| [thrd:127.0.0.1:29092/1]: 127.0.0.1:29092/1: Timed out 0 in-flight, 0 retry-queued, 2 out-queue, 0 partially-sent requests
+
+%4|1795811968.781|REQTMOUT|rdkafka#consumer-5| [thrd:127.0.0.1:29092/1]: 127.0.0.1:29092/1: Timed out 0 in-flight, 0 retry-queued, 2 out-queue, 0 partially-sent requests
+
+%4|1795811970.040|REQTMOUT|rdkafka#consumer-5| [thrd:127.0.0.1:29092/1]: 127.0.0.1:29092/1: Timed out 0 in-flight, 0 retry-queued, 2 out-queue, 0 partially-sent requests
+
+%4|1795811971.261|REQTMOUT|rdkafka#consumer-5| [thrd:127.0.0.1:29092/1]: 127.0.0.1:29092/1: Timed out 0 in-flight, 0 retry-queued, 2 out-queue, 0 partially-sent requests
+
+%4|1795811972.308|REQTMOUT|rdkafka#consumer-5| [thrd:127.0.0.1:29092/1]: 127.0.0.1:29092/1: Timed out 0 in-flight, 0 retry-queued, 2 out-queue, 0 partially-sent requests
+
+%4|1795811973.809|REQTMOUT|rdkafka#consumer-5| [thrd:127.0.0.1:29092/1]: 127.0.0.1:29092/1: Timed out 0 in-flight, 0 retry-queued, 2 out-queue, 0 partially-sent requests
+
+%4|1795811975.060|REQTMOUT|rdkafka#consumer-5| [thrd:127.0.0.1:29092/1]: 127.0.0.1:29092/1: Timed out 0 in-flight, 0 retry-queued, 2 out-queue, 0 partially-sent requests
+
+%4|1795811976.310|REQTMOUT|rdkafka#consumer-5| [thrd:127.0.0.1:29092/1]: 127.0.0.1:29092/1: Timed out 0 in-flight, 0 retry-queued, 2 out-queue, 0 partially-sent requests
+
+%4|1795811977.561|REQTMOUT|rdkafka#consumer-5| [thrd:127.0.0.1:29092/1]: 127.0.0.1:29092/1: Timed out 0 in-flight, 0 retry-queued, 2 out-queue, 0 partially-sent requests
+
+%4|1795811978.813|REQTMOUT|rdkafka#consumer-5| [thrd:127.0.0.1:29092/1]: 127.0.0.1:29092/1: Timed out 0 in-flight, 0 retry-queued, 2 out-queue, 0 partially-sent requests
+
+%4|1795811980.063|REQTMOUT|rdkafka#consumer-5| [thrd:127.0.0.1:29092/1]: 127.0.0.1:29092/1: Timed out 0 in-flight, 0 retry-queued, 2 out-queue, 0 partially-sent requests
+
+%4|1795811981.314|REQTMOUT|rdkafka#consumer-5| [thrd:127.0.0.1:29092/1]: 127.0.0.1:29092/1: Timed out 0 in-flight, 0 retry-queued, 2 out-queue, 0 partially-sent requests
+
+%4|1795811982.318|REQTMOUT|rdkafka#consumer-5| [thrd:127.0.0.1:29092/1]: 127.0.0.1:29092/1: Timed out 0 in-flight, 0 retry-queued, 2 out-queue, 0 partially-sent requests
+
+%5|1795811983.334|REQTMOUT|rdkafka#consumer-3| [thrd:127.0.0.1:29092/1]: 127.0.0.1:29092/1: Timed out FetchRequest in flight (after 10607ms, timeout #0)
+
+%4|1795811983.334|REQTMOUT|rdkafka#consumer-3| [thrd:127.0.0.1:29092/1]: 127.0.0.1:29092/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+
+%4|1795811983.815|REQTMOUT|rdkafka#consumer-5| [thrd:127.0.0.1:29092/1]: 127.0.0.1:29092/1: Timed out 0 in-flight, 0 retry-queued, 2 out-queue, 0 partially-sent requests
+
+%4|1795811985.066|REQTMOUT|rdkafka#consumer-5| [thrd:127.0.0.1:29092/1]: 127.0.0.1:29092/1: Timed out 0 in-flight, 0 retry-queued, 2 out-queue, 0 partially-sent requests
+
+%4|1795811986.318|REQTMOUT|rdkafka#consumer-5| [thrd:127.0.0.1:29092/1]: 127.0.0.1:29092/1: Timed out 0 in-flight, 0 retry-queued, 2 out-queue, 0 partially-sent requests
+
+%4|1795811987.570|REQTMOUT|rdkafka#consumer-5| [thrd:127.0.0.1:29092/1]: 127.0.0.1:29092/1: Timed out 0 in-flight, 0 retry-queued, 2 out-queue, 0 partially-sent requests
+
+%4|1795811988.822|REQTMOUT|rdkafka#consumer-5| [thrd:127.0.0.1:29092/1]: 127.0.0.1:29092/1: Timed out 0 in-flight, 0 retry-queued, 2 out-queue, 0 partially-sent requests
+
+%4|1795811990.298|REQTMOUT|rdkafka#consumer-5| [thrd:127.0.0.1:29092/1]: 127.0.0.1:29092/1: Timed out 0 in-flight, 0 retry-queued, 2 out-queue, 0 partially-sent requests
+
+%4|1795811991.624|REQTMOUT|rdkafka#consumer-5| [thrd:127.0.0.1:29092/1]: 127.0.0.1:29092/1: Timed out 0 in-flight, 0 retry-queued, 2 out-queue, 0 partially-sent requests
+
+%4|1795811992.643|REQTMOUT|rdkafka#consumer-5| [thrd:127.0.0.1:29092/1]: 127.0.0.1:29092/1: Timed out 0 in-flight, 0 retry-queued, 2 out-queue, 0 partially-sent requests
+
+%4|1795811994.294|REQTMOUT|rdkafka#consumer-5| [thrd:127.0.0.1:29092/1]: 127.0.0.1:29092/1: Timed out 0 in-flight, 0 retry-queued, 2 out-queue, 0 partially-sent requests
+
+%4|1795811995.672|REQTMOUT|rdkafka#consumer-5| [thrd:127.0.0.1:29092/1]: 127.0.0.1:29092/1: Timed out 0 in-flight, 0 retry-queued, 2 out-queue, 0 partially-sent requests
+
+%4|1795811997.038|REQTMOUT|rdkafka#consumer-5| [thrd:127.0.0.1:29092/1]: 127.0.0.1:29092/1: Timed out 0 in-flight, 0 retry-queued, 2 out-queue, 0 partially-sent requests
+
+%4|1795811997.246|METADATAUPDATE|dataco-replay-week4#producer-4| [thrd:main]: Partition supply_chain_week6_benchmark(kz4nTWAYRrOTVScxvcxJnQ)[0]: new leader-1 not found in cache
+
+{"event": "kafka_error", "run_id": "892c6df4133d4c8d97e2711b420c4fe4", "code": -187}
+
+{"event": "broker_connection_statistics", "run_id": "892c6df4133d4c8d97e2711b420c4fe4", "broker": "127.0.0.1:29092/bootstrap", "state": "APIVERSION_QUERY", "txretries": 0, "connects": 1, "disconnects": 0}
+
+%4|1795811998.314|REQTMOUT|rdkafka#consumer-5| [thrd:127.0.0.1:29092/1]: 127.0.0.1:29092/1: Timed out 0 in-flight, 0 retry-queued, 2 out-queue, 0 partially-sent requests
+
+%4|1795811999.574|REQTMOUT|rdkafka#consumer-5| [thrd:127.0.0.1:29092/1]: 127.0.0.1:29092/1: Timed out 0 in-flight, 0 retry-queued, 2 out-queue, 0 partially-sent requests
+
+%4|1795812000.198|METADATAUPDATE|dataco-replay-week4#producer-4| [thrd:main]: Partition supply_chain_week6_benchmark(kz4nTWAYRrOTVScxvcxJnQ)[0]: new leader-1 not found in cache
+
+%4|1795812000.483|METADATAUPDATE|dataco-replay-week4#producer-4| [thrd:main]: Partition supply_chain_week6_benchmark(kz4nTWAYRrOTVScxvcxJnQ)[0]: new leader-1 not found in cache
+
+%4|1795812000.776|METADATAUPDATE|dataco-replay-week4#producer-4| [thrd:main]: Partition supply_chain_week6_benchmark(kz4nTWAYRrOTVScxvcxJnQ)[0]: new leader-1 not found in cache
+
+%4|1795812000.849|REQTMOUT|rdkafka#consumer-5| [thrd:127.0.0.1:29092/1]: 127.0.0.1:29092/1: Timed out 0 in-flight, 0 retry-queued, 2 out-queue, 0 partially-sent requests
+
+%4|1795812001.113|METADATAUPDATE|dataco-replay-week4#producer-4| [thrd:main]: Partition supply_chain_week6_benchmark(kz4nTWAYRrOTVScxvcxJnQ)[0]: new leader-1 not found in cache
+
+%4|1795812001.354|METADATAUPDATE|dataco-replay-week4#producer-4| [thrd:main]: Partition supply_chain_week6_benchmark(kz4nTWAYRrOTVScxvcxJnQ)[0]: new leader-1 not found in cache
+
+%4|1795812001.733|METADATAUPDATE|dataco-replay-week4#producer-4| [thrd:main]: Partition supply_chain_week6_benchmark(kz4nTWAYRrOTVScxvcxJnQ)[0]: new leader-1 not found in cache
+
+%4|1795812001.976|METADATAUPDATE|dataco-replay-week4#producer-4| [thrd:main]: Partition supply_chain_week6_benchmark(kz4nTWAYRrOTVScxvcxJnQ)[0]: new leader-1 not found in cache
+
+%4|1795812002.113|REQTMOUT|rdkafka#consumer-5| [thrd:127.0.0.1:29092/1]: 127.0.0.1:29092/1: Timed out 0 in-flight, 0 retry-queued, 2 out-queue, 0 partially-sent requests
+
+%4|1795812002.311|METADATAUPDATE|dataco-replay-week4#producer-4| [thrd:main]: Partition supply_chain_week6_benchmark(kz4nTWAYRrOTVScxvcxJnQ)[0]: new leader-1 not found in cache
+
+%4|1795812002.640|METADATAUPDATE|dataco-replay-week4#producer-4| [thrd:main]: Partition supply_chain_week6_benchmark(kz4nTWAYRrOTVScxvcxJnQ)[0]: new leader-1 not found in cache
+
+%4|1795812003.061|METADATAUPDATE|dataco-replay-week4#producer-4| [thrd:main]: Partition supply_chain_week6_benchmark(kz4nTWAYRrOTVScxvcxJnQ)[0]: new leader-1 not found in cache
+
+%4|1795812003.424|METADATAUPDATE|dataco-replay-week4#producer-4| [thrd:main]: Partition supply_chain_week6_benchmark(kz4nTWAYRrOTVScxvcxJnQ)[0]: new leader-1 not found in cache
+
+{"event": "summary", "read": 50000, "validated": 50000, "rejected": 0, "enqueued": 50000, "confirmed": 50000, "delivery_errors": 0, "enqueue_errors": 0, "retries": 0, "pending": 0, "interrupted": false, "dry_run": false, "topic": "supply_chain_week6_benchmark", "run_id": "892c6df4133d4c8d97e2711b420c4fe4", "profile": "baseline", "kafka_errors": 1, "network_retries": 0, "broker_connects": 2, "broker_disconnects": 0, "duration_seconds": 131.59299999999348, "confirmed_per_second": 379.95942033392714, "requested_rate": 0.0, "fatal_error": null, "ack_latency": {"count": 50000, "mean_ms": 5295.4274, "p50_ms": 31.0, "p95_ms": 23891.0, "p99_ms": 32266.0}, "dlq_confirmed": 0, "dlq_errors": 0, "dlq_durable_fallback": false, "status": "completed"}
+
+{"run_id": "892c6df4133d4c8d97e2711b420c4fe4", "status": "passed", "volume": 50000, "acknowledged": 50000, "consumed": 50000, "throughput_per_second": 363.71836559519795, "lag_final": 0}
+
+PASSED
+
+
+
+======================== 1 passed in 198.57s (0:03:18) ========================

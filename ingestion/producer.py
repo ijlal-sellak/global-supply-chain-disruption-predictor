@@ -13,6 +13,8 @@ if __package__ in (None, ''):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from ingestion.contract import InvalidEvent, validate_event
 from ingestion.validate_events import EventValidator, records
+from ingestion.metrics import producer_config, summarize
+from ingestion.dlq import DeadLetterQueue
 
 
 def emit(kind, **fields):
@@ -34,6 +36,11 @@ def parser():
     p.add_argument('--rejects', default='tmp/member2/rejects.jsonl')
     p.add_argument('--stats', help='write final JSON statistics')
     p.add_argument('--stop-file', help='stop gracefully when this file exists; also supports SIGINT/SIGTERM')
+    p.add_argument('--profile', choices=['baseline', 'reliability', 'throughput'], default='baseline')
+    p.add_argument('--run-id', help='technical correlation in Kafka headers, never business JSON')
+    p.add_argument('--quiet', action='store_true', help='omit per-record success logs')
+    p.add_argument('--dlq-topic', help='optional isolated week6 DLQ')
+    p.add_argument('--dlq-journal', default='tmp/member2/week6-dlq.jsonl')
     return p
 
 
@@ -46,6 +53,30 @@ def run(args, factory=None, stop=None):
     producer = None
     fatal = None
     validator = EventValidator() if args.deduplicate else None
+    ack_latencies = []
+    dlq = DeadLetterQueue(args.dlq_journal, args.dlq_topic, args.broker) if args.dlq_topic else None
+    stats.update(run_id=args.run_id, profile=args.profile, kafka_errors=0, network_retries=0,
+                 broker_connects=0, broker_disconnects=0)
+    network_totals = {}
+
+    def log(kind, **fields):
+        if not args.quiet or kind not in ('delivered', 'validated'):
+            emit(kind, run_id=args.run_id, **fields)
+
+    def kafka_error(error):
+        stats['kafka_errors'] += 1
+        log('kafka_error', code=error.code())
+
+    def statistics(raw):
+        for name, broker in json.loads(raw).get('brokers', {}).items():
+            current = {key: broker.get(key, 0) for key in ('txretries', 'connects', 'disconnects')}
+            if current != network_totals.get(name):
+                log('broker_connection_statistics', broker=name, state=broker.get('state'), **current)
+            network_totals[name] = current
+        for target, key in [('network_retries', 'txretries'), ('broker_connects', 'connects'), ('broker_disconnects', 'disconnects')]:
+            stats[target] = sum(b[key] for b in network_totals.values())
+
+    log('started', topic=args.topic, profile=args.profile, dry_run=args.dry_run)
 
     def stopping():
         return stop.is_set() or bool(args.stop_file and Path(args.stop_file).exists())
@@ -59,28 +90,27 @@ def run(args, factory=None, stop=None):
             else:
                 stop.wait(duration)
 
-    def delivered(error, message):
+    def delivered(error, message, sent=None):
         if error:
             stats['delivery_errors'] += 1
-            emit('delivery_failed', code=error.code())
+            log('delivery_failed', code=error.code())
         else:
             stats['confirmed'] += 1
-            emit('delivered', partition=message.partition(), offset=message.offset())
+            if sent is not None:
+                ack_latencies.append((time.monotonic_ns() - sent) / 1e6)
+            log('delivered', partition=message.partition(), offset=message.offset())
 
     try:
         if not args.dry_run:
             if factory is None:
                 from confluent_kafka import Producer
                 factory = Producer
-            producer = factory({'bootstrap.servers': args.broker, 'client.id': 'dataco-replay-week4',
-                                'acks': 'all', 'enable.idempotence': True,
-                                'delivery.timeout.ms': int(args.delivery_timeout * 1000),
-                                'request.timeout.ms': min(10000, int(args.delivery_timeout * 1000)),
-                                'retry.backoff.ms': max(1, int(args.backoff * 1000)),
-                                'retry.backoff.max.ms': max(1000, int(args.backoff * 1000)),
-                                'reconnect.backoff.ms': 100, 'reconnect.backoff.max.ms': 2000})
+            config = producer_config(args)
+            if args.run_id:
+                config.update({'error_cb': kafka_error, 'stats_cb': statistics, 'statistics.interval.ms': 100})
+            producer = factory(config)
         next_due = time.monotonic()
-        for row_number, event, reason in records(args.input):
+        for row_number, event, reason in records(args.input, include_invalid=bool(dlq)):
             if stats['read'] >= args.limit or stopping():
                 break
             stats['read'] += 1
@@ -95,7 +125,9 @@ def run(args, factory=None, stop=None):
                 destination.parent.mkdir(parents=True, exist_ok=True)
                 with destination.open('a', encoding='utf-8') as rejected_file:
                     rejected_file.write(json.dumps(rejected) + '\n')
-                emit('rejected', **rejected)
+                if dlq:
+                    dlq.reject(producer, event, str(error), args.topic, args.run_id, row_number)
+                log('rejected', **rejected)
                 continue
             stats['validated'] += 1
             if args.rate:
@@ -105,8 +137,12 @@ def run(args, factory=None, stop=None):
             if producer is not None:
                 for attempt in range(args.retries + 1):
                     try:
+                        sent = time.monotonic_ns()
+                        headers = {'headers': [('run_id', args.run_id.encode()),
+                                               ('sent_ns', str(time.time_ns()).encode())]} if args.run_id else {}
                         producer.produce(args.topic, key=event['event_id'].encode('utf-8'),
-                                         value=payload.encode('utf-8'), on_delivery=delivered)
+                                         value=payload.encode('utf-8'),
+                                         on_delivery=lambda e, m, sent=sent: delivered(e, m, sent), **headers)
                         stats['enqueued'] += 1
                         producer.poll(0)
                         break
@@ -116,11 +152,12 @@ def run(args, factory=None, stop=None):
                             emit('enqueue_failed', reason='queue_full')
                             break
                         stats['retries'] += 1
+                        log('enqueue_retry', attempt=attempt + 1)
                         wait(min(args.backoff * 2 ** attempt, 5))
                         if stopping():
                             break
             else:
-                emit('validated', row=row_number, bytes=len(payload.encode('utf-8')))
+                log('validated', row=row_number, bytes=len(payload.encode('utf-8')))
             if args.rate:
                 next_due = time.monotonic() + 1 / args.rate
     except KeyboardInterrupt:
@@ -139,6 +176,10 @@ def run(args, factory=None, stop=None):
         stats.update(duration_seconds=elapsed,
                      confirmed_per_second=stats['confirmed'] / elapsed if elapsed else 0,
                      requested_rate=args.rate, fatal_error=fatal)
+        stats['ack_latency'] = summarize(ack_latencies)
+        stats['dlq_confirmed'] = dlq.confirmed if dlq else 0
+        stats['dlq_errors'] = dlq.errors if dlq else 0
+        stats['dlq_durable_fallback'] = bool(dlq and dlq.confirmed < stats['rejected'])
         stats['status'] = ('failed' if fatal or stats['delivery_errors'] or stats['enqueue_errors'] or stats['pending']
                            or (not args.dry_run and stats['confirmed'] != stats['enqueued'])
                            else 'interrupted' if stats['interrupted'] else 'completed_with_rejections' if stats['rejected'] else 'completed')

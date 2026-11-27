@@ -1,0 +1,74 @@
+{
+  "status": "passed",
+  "mode": "static_contract",
+  "fields": {
+    "order_id": {
+      "type": "StringType",
+      "nullable": true
+    },
+    "order_time": {
+      "type": "StringType",
+      "nullable": true
+    },
+    "shipping_time": {
+      "type": "StringType",
+      "nullable": true
+    },
+    "actual_shipping_days": {
+      "type": "DoubleType",
+      "nullable": true
+    },
+    "scheduled_shipping_days": {
+      "type": "DoubleType",
+      "nullable": true
+    },
+    "late_delivery_risk": {
+      "type": "IntegerType",
+      "nullable": true
+    },
+    "delivery_status": {
+      "type": "StringType",
+      "nullable": true
+    },
+    "shipping_mode": {
+      "type": "StringType",
+      "nullable": true
+    },
+    "destination_country": {
+      "type": "StringType",
+      "nullable": true
+    },
+    "destination_region": {
+      "type": "StringType",
+      "nullable": true
+    },
+    "market": {
+      "type": "StringType",
+      "nullable": true
+    },
+    "event_id": {
+      "type": "StringType",
+      "nullable": true
+    },
+    "event_time": {
+      "type": "StringType",
+      "nullable": true
+    },
+    "delay_days": {
+      "type": "DoubleType",
+      "nullable": true
+    },
+    "delay_hours": {
+      "type": "DoubleType",
+      "nullable": true
+    },
+    "ingestion_time": {
+      "type": "StringType",
+      "nullable": true
+    }
+  },
+  "source_commit": "699a2e693a98cc65bd81cafdecc4bdebe6a228b4",
+  "source_path": "streaming/schema.py",
+  "reference_sha256": "d45886eb07446b6ed234ffccaa4c4447110cdc9a44f8ff7c67c4664a1902b4f8",
+  "limitation": "Spark schema permits nulls even for producer-required identifiers; producer validation remains stricter"
+}

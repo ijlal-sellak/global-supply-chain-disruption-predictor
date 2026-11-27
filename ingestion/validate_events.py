@@ -10,19 +10,20 @@ if __package__ in (None, ''):
 from ingestion.contract import InvalidEvent, prepare_event, validate_event
 
 
-def records(path):
+def records(path, include_invalid=False):
     """Yield (physical row, event, safe error); invalid JSON does not stop replay."""
     path = Path(path)
     with path.open(encoding='utf-8-sig', newline='') as handle:
         if path.suffix.lower() in ('.jsonl', '.ndjson'):
             for line, content in enumerate(handle, 1):
+                event = None
                 try:
                     event = json.loads(content)
                     validate_event(event)
                     yield line, event, None
                 except (ValueError, TypeError) as error:
                     reason = str(error) if isinstance(error, InvalidEvent) else 'event: invalid JSON'
-                    yield line, None, reason
+                    yield line, event if include_invalid else None, reason
         else:
             reader = csv.DictReader(handle)
             if not reader.fieldnames or 'order_id' not in reader.fieldnames:

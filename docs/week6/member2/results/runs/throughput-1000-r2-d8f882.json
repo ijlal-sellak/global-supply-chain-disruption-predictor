@@ -1,0 +1,116 @@
+{
+  "run_id": "throughput-1000-r2-d8f882",
+  "timestamp": "2026-11-27T08:00:26.243789+00:00",
+  "profile": "throughput",
+  "volume": 1000,
+  "topic": "supply_chain_week6_benchmark",
+  "broker": "127.0.0.1:29092",
+  "status": "passed",
+  "submitted": 1000,
+  "acknowledged": 1000,
+  "consumed": 1000,
+  "rejected": 0,
+  "duplicates": 0,
+  "missing": 0,
+  "unexpected": 0,
+  "schema_errors": 0,
+  "offset_errors": 0,
+  "offsets_start": 184800,
+  "offsets_end": 185800,
+  "duration_seconds": 2.0,
+  "throughput_per_second": 500.0,
+  "producer_throughput": 537.923614847635,
+  "ack_latency": {
+    "count": 1000,
+    "mean_ms": 149.331,
+    "p50_ms": 31.0,
+    "p95_ms": 469.7499999999993,
+    "p99_ms": 500.0
+  },
+  "end_to_end_latency": {
+    "count": 1000,
+    "mean_ms": 141.07537280000003,
+    "p50_ms": 33.978449999999995,
+    "p95_ms": 474.528305,
+    "p99_ms": 510.058918
+  },
+  "error_rate": 0.0,
+  "delivery_rate": 1.0,
+  "enqueue_retries": 0,
+  "network_retries_sampled": 0,
+  "lag_peak": 295,
+  "lag_final": 0,
+  "lag_samples": [
+    {
+      "seconds": 0.0470000000204891,
+      "lag": 0
+    },
+    {
+      "seconds": 0.32800000003771856,
+      "lag": 0
+    },
+    {
+      "seconds": 0.5780000000377186,
+      "lag": 295
+    },
+    {
+      "seconds": 0.875,
+      "lag": 11
+    },
+    {
+      "seconds": 1.1410000000032596,
+      "lag": 18
+    },
+    {
+      "seconds": 1.4060000000172295,
+      "lag": 0
+    },
+    {
+      "seconds": 1.7030000000377186,
+      "lag": 0
+    },
+    {
+      "seconds": 1.9530000000377186,
+      "lag": 0
+    }
+  ],
+  "cpu_process_mean_percent": 76.1875,
+  "rss_process_peak_mb": 47.38671875,
+  "consumer_errors": [],
+  "validation_errors": [],
+  "producer": {
+    "read": 1000,
+    "validated": 1000,
+    "rejected": 0,
+    "enqueued": 1000,
+    "confirmed": 1000,
+    "delivery_errors": 0,
+    "enqueue_errors": 0,
+    "retries": 0,
+    "pending": 0,
+    "interrupted": false,
+    "dry_run": false,
+    "topic": "supply_chain_week6_benchmark",
+    "run_id": "throughput-1000-r2-d8f882",
+    "profile": "throughput",
+    "kafka_errors": 0,
+    "network_retries": 0,
+    "broker_connects": 1,
+    "broker_disconnects": 0,
+    "duration_seconds": 1.8589999999967404,
+    "confirmed_per_second": 537.923614847635,
+    "requested_rate": 0.0,
+    "fatal_error": null,
+    "ack_latency": {
+      "count": 1000,
+      "mean_ms": 149.331,
+      "p50_ms": 31.0,
+      "p95_ms": 469.7499999999993,
+      "p99_ms": 500.0
+    },
+    "dlq_confirmed": 0,
+    "dlq_errors": 0,
+    "dlq_durable_fallback": false,
+    "status": "completed"
+  }
+}

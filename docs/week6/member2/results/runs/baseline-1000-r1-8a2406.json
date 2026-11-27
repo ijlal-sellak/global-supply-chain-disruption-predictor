@@ -1,0 +1,128 @@
+{
+  "run_id": "baseline-1000-r1-8a2406",
+  "timestamp": "2026-11-27T07:47:51.129826+00:00",
+  "profile": "baseline",
+  "volume": 1000,
+  "topic": "supply_chain_week6_benchmark",
+  "broker": "127.0.0.1:29092",
+  "status": "passed",
+  "submitted": 1000,
+  "acknowledged": 1000,
+  "consumed": 1000,
+  "rejected": 0,
+  "duplicates": 0,
+  "missing": 0,
+  "unexpected": 0,
+  "schema_errors": 0,
+  "offset_errors": 0,
+  "offsets_start": 500,
+  "offsets_end": 1500,
+  "duration_seconds": 3.327999999979511,
+  "throughput_per_second": 300.48076923261914,
+  "producer_throughput": 321.6468317790442,
+  "ack_latency": {
+    "count": 1000,
+    "mean_ms": 384.79,
+    "p50_ms": 187.0,
+    "p95_ms": 1156.0,
+    "p99_ms": 1250.0
+  },
+  "end_to_end_latency": {
+    "count": 1000,
+    "mean_ms": 654.9810583000001,
+    "p50_ms": 784.8917,
+    "p95_ms": 1195.98686,
+    "p99_ms": 1244.645481
+  },
+  "error_rate": 0.0,
+  "delivery_rate": 1.0,
+  "enqueue_retries": 0,
+  "network_retries_sampled": 0,
+  "lag_peak": 417,
+  "lag_final": 0,
+  "lag_samples": [
+    {
+      "seconds": 0.10899999999674037,
+      "lag": 0
+    },
+    {
+      "seconds": 0.4369999999762513,
+      "lag": 0
+    },
+    {
+      "seconds": 0.7179999999934807,
+      "lag": 0
+    },
+    {
+      "seconds": 1.0459999999729916,
+      "lag": 0
+    },
+    {
+      "seconds": 1.375,
+      "lag": 417
+    },
+    {
+      "seconds": 1.6400000000139698,
+      "lag": 354
+    },
+    {
+      "seconds": 1.9369999999762513,
+      "lag": 247
+    },
+    {
+      "seconds": 2.202999999979511,
+      "lag": 109
+    },
+    {
+      "seconds": 2.51500000001397,
+      "lag": 8
+    },
+    {
+      "seconds": 2.8589999999967404,
+      "lag": 2
+    },
+    {
+      "seconds": 3.125,
+      "lag": 0
+    }
+  ],
+  "cpu_process_mean_percent": 82.61818181818181,
+  "rss_process_peak_mb": 42.22265625,
+  "consumer_errors": [],
+  "validation_errors": [],
+  "producer": {
+    "read": 1000,
+    "validated": 1000,
+    "rejected": 0,
+    "enqueued": 1000,
+    "confirmed": 1000,
+    "delivery_errors": 0,
+    "enqueue_errors": 0,
+    "retries": 0,
+    "pending": 0,
+    "interrupted": false,
+    "dry_run": false,
+    "topic": "supply_chain_week6_benchmark",
+    "run_id": "baseline-1000-r1-8a2406",
+    "profile": "baseline",
+    "kafka_errors": 0,
+    "network_retries": 0,
+    "broker_connects": 1,
+    "broker_disconnects": 0,
+    "duration_seconds": 3.1089999999967404,
+    "confirmed_per_second": 321.6468317790442,
+    "requested_rate": 0.0,
+    "fatal_error": null,
+    "ack_latency": {
+      "count": 1000,
+      "mean_ms": 384.79,
+      "p50_ms": 187.0,
+      "p95_ms": 1156.0,
+      "p99_ms": 1250.0
+    },
+    "dlq_confirmed": 0,
+    "dlq_errors": 0,
+    "dlq_durable_fallback": false,
+    "status": "completed"
+  }
+}

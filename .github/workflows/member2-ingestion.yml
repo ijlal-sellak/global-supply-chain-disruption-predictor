@@ -1,0 +1,25 @@
+name: Member 2 ingestion contracts
+on:
+  pull_request:
+    paths:
+      - 'ingestion/**'
+      - 'tests/**'
+      - '.github/workflows/member2-ingestion.yml'
+  push:
+    branches: ['feature/member2-week6']
+jobs:
+  unit-contracts:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: 'ingestion/requirements*.txt'
+      - run: python -m pip install -r ingestion/requirements-dev.txt
+      - run: python -m pytest tests/test_ingestion_week4.py tests/test_ingestion_week5.py tests/test_ingestion_week6.py -v
+        env:
+          PYTEST_DISABLE_PLUGIN_AUTOLOAD: '1'

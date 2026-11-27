@@ -1,0 +1,89 @@
+============================= test session starts =============================
+
+platform win32 -- Python 3.12.0, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\sdour\Documents\global-supply-chain-disruption-predictor\global-supply-chain-week5\tmp\week5-venv\Scripts\python.exe
+
+cachedir: .pytest_cache
+
+rootdir: C:\Users\sdour\Documents\global-supply-chain-disruption-predictor\global-supply-chain-week5
+
+collecting ... collected 4 items
+
+
+
+tests/test_week6_integration.py::test_real_roundtrip {"event": "started", "run_id": "test-3fab1d948fa5456e822a1be6d1bc2f82", "topic": "supply_chain_week6_benchmark", "profile": "baseline", "dry_run": false}
+
+{"event": "broker_connection_statistics", "run_id": "test-3fab1d948fa5456e822a1be6d1bc2f82", "broker": "127.0.0.1:29092/1", "state": "UP", "txretries": 0, "connects": 1, "disconnects": 0}
+
+{"event": "summary", "read": 100, "validated": 100, "rejected": 0, "enqueued": 100, "confirmed": 100, "delivery_errors": 0, "enqueue_errors": 0, "retries": 0, "pending": 0, "interrupted": false, "dry_run": false, "topic": "supply_chain_week6_benchmark", "run_id": "test-3fab1d948fa5456e822a1be6d1bc2f82", "profile": "baseline", "kafka_errors": 0, "network_retries": 0, "broker_connects": 1, "broker_disconnects": 0, "duration_seconds": 0.5939999999827705, "confirmed_per_second": 168.3501683550515, "requested_rate": 0.0, "fatal_error": null, "ack_latency": {"count": 100, "mean_ms": 486.89, "p50_ms": 484.0, "p95_ms": 547.0, "p99_ms": 562.0}, "dlq_confirmed": 0, "dlq_errors": 0, "dlq_durable_fallback": false, "status": "completed"}
+
+{"run_id": "test-3fab1d948fa5456e822a1be6d1bc2f82", "status": "passed", "volume": 100, "acknowledged": 100, "consumed": 100, "throughput_per_second": 123.15270936320778, "lag_final": 0}
+
+PASSED
+
+tests/test_week6_integration.py::test_real_dlq_and_local_outage_recovery FAILED
+
+tests/test_week6_integration.py::test_real_replay_duplicates_and_consumer_dedup {"event": "started", "run_id": null, "topic": "supply_chain_week6_replay_644eaefd", "profile": "baseline", "dry_run": false}
+
+{"event": "summary", "read": 100, "validated": 100, "rejected": 0, "enqueued": 100, "confirmed": 100, "delivery_errors": 0, "enqueue_errors": 0, "retries": 0, "pending": 0, "interrupted": false, "dry_run": false, "topic": "supply_chain_week6_replay_644eaefd", "run_id": null, "profile": "baseline", "kafka_errors": 0, "network_retries": 0, "broker_connects": 0, "broker_disconnects": 0, "duration_seconds": 0.26600000000325963, "confirmed_per_second": 375.9398496194533, "requested_rate": 0.0, "fatal_error": null, "ack_latency": {"count": 100, "mean_ms": 210.33, "p50_ms": 203.0, "p95_ms": 266.0, "p99_ms": 266.0}, "dlq_confirmed": 0, "dlq_errors": 0, "dlq_durable_fallback": false, "status": "completed"}
+
+{"event": "started", "run_id": null, "topic": "supply_chain_week6_replay_644eaefd", "profile": "baseline", "dry_run": false}
+
+{"event": "summary", "read": 100, "validated": 100, "rejected": 0, "enqueued": 100, "confirmed": 100, "delivery_errors": 0, "enqueue_errors": 0, "retries": 0, "pending": 0, "interrupted": false, "dry_run": false, "topic": "supply_chain_week6_replay_644eaefd", "run_id": null, "profile": "baseline", "kafka_errors": 0, "network_retries": 0, "broker_connects": 0, "broker_disconnects": 0, "duration_seconds": 0.5470000000204891, "confirmed_per_second": 182.8153564830974, "requested_rate": 0.0, "fatal_error": null, "ack_latency": {"count": 100, "mean_ms": 505.77, "p50_ms": 515.0, "p95_ms": 547.0, "p99_ms": 547.0}, "dlq_confirmed": 0, "dlq_errors": 0, "dlq_durable_fallback": false, "status": "completed"}
+
+REPLAY_PROOF {"status": "passed", "messages": 200, "unique": 100, "kafka_duplicates": 100, "consumer_rejected_duplicates": 100, "exactly_once": false}
+
+PASSED
+
+tests/test_week6_integration.py::test_real_unreachable_delivery_is_reported {"event": "started", "run_id": null, "topic": "supply_chain_week6_unavailable", "profile": "baseline", "dry_run": false}
+
+{"event": "delivery_failed", "run_id": null, "code": -192}
+
+{"event": "summary", "read": 1, "validated": 1, "rejected": 0, "enqueued": 1, "confirmed": 0, "delivery_errors": 1, "enqueue_errors": 0, "retries": 0, "pending": 0, "interrupted": false, "dry_run": false, "topic": "supply_chain_week6_unavailable", "run_id": null, "profile": "baseline", "kafka_errors": 0, "network_retries": 0, "broker_connects": 0, "broker_disconnects": 0, "duration_seconds": 2.0, "confirmed_per_second": 0.0, "requested_rate": 0.0, "fatal_error": null, "ack_latency": {"count": 0, "mean_ms": null, "p50_ms": null, "p95_ms": null, "p99_ms": null}, "dlq_confirmed": 0, "dlq_errors": 0, "dlq_durable_fallback": false, "status": "failed"}
+
+PASSED
+
+
+
+================================== FAILURES ===================================
+
+___________________ test_real_dlq_and_local_outage_recovery ___________________
+
+
+
+tmp_path = WindowsPath('C:/Users/sdour/AppData/Local/Temp/pytest-of-sdour/pytest-162/test_real_dlq_and_local_outage0')
+
+
+
+    def test_real_dlq_and_local_outage_recovery(tmp_path):
+
+        from confluent_kafka import Producer
+
+        suffix = uuid.uuid4().hex[:8]
+
+        topic = 'supply_chain_week6_valid_' + suffix
+
+        dlq_topic = 'supply_chain_week6_dlq'
+
+        ensure_topic(BROKER, topic); ensure_topic(BROKER, dlq_topic)
+
+        from confluent_kafka import TopicPartition
+
+        c = consumer(BROKER, suffix)
+
+        try:
+
+>           _, dlq_start = c.get_watermark_offsets(TopicPartition(dlq_topic, 0), timeout=10)
+
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+E           cimpl.KafkaException: KafkaError{code=_UNKNOWN_PARTITION,val=-190,str="Failed to get watermark offsets: Local: Unknown partition"}
+
+
+
+tests\test_week6_integration.py:51: KafkaException
+
+=========================== short test summary info ===========================
+
+FAILED tests/test_week6_integration.py::test_real_dlq_and_local_outage_recovery
+
+========================= 1 failed, 3 passed in 6.11s =========================

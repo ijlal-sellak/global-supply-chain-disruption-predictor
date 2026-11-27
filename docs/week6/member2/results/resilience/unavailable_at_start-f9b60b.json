@@ -1,0 +1,133 @@
+{
+  "run_id": "unavailable_at_start-f9b60b",
+  "timestamp": "2026-11-27T08:18:11.500270+00:00",
+  "profile": "reliability",
+  "volume": 100,
+  "topic": "supply_chain_week6_resilience",
+  "broker": "127.0.0.1:29092",
+  "status": "passed",
+  "submitted": 100,
+  "acknowledged": 100,
+  "consumed": 100,
+  "rejected": 0,
+  "duplicates": 0,
+  "missing": 0,
+  "unexpected": 0,
+  "schema_errors": 0,
+  "offset_errors": 0,
+  "offsets_start": 0,
+  "offsets_end": 100,
+  "duration_seconds": 84.26600000000326,
+  "throughput_per_second": 1.1867182493531927,
+  "producer_throughput": 1.402268871032865,
+  "ack_latency": {
+    "count": 100,
+    "mean_ms": 71162.1,
+    "p50_ms": 71157.0,
+    "p95_ms": 71250.0,
+    "p99_ms": 71250.0
+  },
+  "end_to_end_latency": {
+    "count": 100,
+    "mean_ms": 71318.470148,
+    "p50_ms": 71314.54579999999,
+    "p95_ms": 71377.660595,
+    "p99_ms": 71378.391649
+  },
+  "error_rate": 0.0,
+  "delivery_rate": 1.0,
+  "enqueue_retries": 0,
+  "network_retries_sampled": 0,
+  "lag_peak": 0,
+  "lag_final": 0,
+  "lag_samples": [
+    {
+      "seconds": 0.06300000002374873,
+      "lag": 0
+    },
+    {
+      "seconds": 0.32900000002700835,
+      "lag": 0
+    },
+    {
+      "seconds": 0.5790000000270084,
+      "lag": 0
+    },
+    {
+      "seconds": 0.8290000000270084,
+      "lag": 0
+    },
+    {
+      "seconds": 1.0790000000270084,
+      "lag": 0
+    },
+    {
+      "seconds": 1.3440000000409782,
+      "lag": 0
+    },
+    {
+      "seconds": 83.64100000000326,
+      "lag": 0
+    },
+    {
+      "seconds": 83.90700000000652,
+      "lag": 0
+    },
+    {
+      "seconds": 84.15700000000652,
+      "lag": 0
+    }
+  ],
+  "cpu_process_mean_percent": 7.446525679758309,
+  "rss_process_peak_mb": 40.2578125,
+  "consumer_errors": [],
+  "validation_errors": [],
+  "producer": {
+    "read": 100,
+    "validated": 100,
+    "rejected": 0,
+    "enqueued": 100,
+    "confirmed": 100,
+    "delivery_errors": 0,
+    "enqueue_errors": 0,
+    "retries": 0,
+    "pending": 0,
+    "interrupted": false,
+    "dry_run": false,
+    "topic": "supply_chain_week6_resilience",
+    "run_id": "unavailable_at_start-f9b60b",
+    "profile": "reliability",
+    "kafka_errors": 39,
+    "network_retries": 0,
+    "broker_connects": 2,
+    "broker_disconnects": 0,
+    "duration_seconds": 71.31300000002375,
+    "confirmed_per_second": 1.402268871032865,
+    "requested_rate": 0.0,
+    "fatal_error": null,
+    "ack_latency": {
+      "count": 100,
+      "mean_ms": 71162.1,
+      "p50_ms": 71157.0,
+      "p95_ms": 71250.0,
+      "p99_ms": 71250.0
+    },
+    "dlq_confirmed": 0,
+    "dlq_errors": 0,
+    "dlq_durable_fallback": false,
+    "status": "completed"
+  },
+  "scenario": "unavailable_at_start",
+  "fault_timeline": [
+    {
+      "phase": "stopped",
+      "epoch": 1795767416.5622952
+    },
+    {
+      "phase": "restart_requested",
+      "epoch": 1795767444.8979495
+    }
+  ],
+  "fault_errors": [],
+  "recovery_upper_bound_seconds": 49.93131184577942
+}

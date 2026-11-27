@@ -1,0 +1,119 @@
+{
+  "run_id": "smoke-first",
+  "timestamp": "2026-11-27T07:44:10.334471+00:00",
+  "profile": "baseline",
+  "volume": 100,
+  "topic": "supply_chain_week6_benchmark",
+  "broker": "127.0.0.1:29092",
+  "status": "failed",
+  "submitted": 100,
+  "acknowledged": 100,
+  "consumed": 100,
+  "rejected": 0,
+  "duplicates": 0,
+  "missing": 0,
+  "unexpected": 0,
+  "schema_errors": 1,
+  "offset_errors": 0,
+  "offsets_start": 0,
+  "offsets_end": 100,
+  "duration_seconds": 2.9530000000377186,
+  "throughput_per_second": 33.86386725320782,
+  "producer_throughput": 62.73525721523268,
+  "ack_latency": {
+    "count": 100,
+    "mean_ms": 1474.0,
+    "p50_ms": 1469.0,
+    "p95_ms": 1562.0,
+    "p99_ms": 1562.16
+  },
+  "end_to_end_latency": {
+    "count": 100,
+    "mean_ms": 1582.3878320000001,
+    "p50_ms": 1582.83505,
+    "p95_ms": 1608.22474,
+    "p99_ms": 1609.790349
+  },
+  "error_rate": 0.0,
+  "delivery_rate": 1.0,
+  "enqueue_retries": 0,
+  "network_retries_sampled": 0,
+  "lag_peak": 100,
+  "lag_final": 0,
+  "lag_samples": [
+    {
+      "seconds": 0.39000000001396984,
+      "lag": 0
+    },
+    {
+      "seconds": 0.6560000000172295,
+      "lag": 0
+    },
+    {
+      "seconds": 0.9060000000172295,
+      "lag": 0
+    },
+    {
+      "seconds": 1.375,
+      "lag": 0
+    },
+    {
+      "seconds": 1.6400000000139698,
+      "lag": 100
+    },
+    {
+      "seconds": 1.9060000000172295,
+      "lag": 0
+    },
+    {
+      "seconds": 2.1560000000172295,
+      "lag": 0
+    },
+    {
+      "seconds": 2.422000000020489,
+      "lag": 0
+    },
+    {
+      "seconds": 2.7030000000377186,
+      "lag": 0
+    }
+  ],
+  "cpu_process_mean_percent": 3.2777777777777777,
+  "rss_process_peak_mb": 39.5234375,
+  "consumer_errors": [],
+  "producer": {
+    "read": 100,
+    "validated": 100,
+    "rejected": 0,
+    "enqueued": 100,
+    "confirmed": 100,
+    "delivery_errors": 0,
+    "enqueue_errors": 0,
+    "retries": 0,
+    "pending": 0,
+    "interrupted": false,
+    "dry_run": false,
+    "topic": "supply_chain_week6_benchmark",
+    "run_id": "smoke-first",
+    "profile": "baseline",
+    "kafka_errors": 0,
+    "network_retries": 0,
+    "broker_connects": 1,
+    "broker_disconnects": 0,
+    "duration_seconds": 1.5939999999827705,
+    "confirmed_per_second": 62.73525721523268,
+    "requested_rate": 0.0,
+    "fatal_error": null,
+    "ack_latency": {
+      "count": 100,
+      "mean_ms": 1474.0,
+      "p50_ms": 1469.0,
+      "p95_ms": 1562.0,
+      "p99_ms": 1562.16
+    },
+    "dlq_confirmed": 0,
+    "dlq_errors": 0,
+    "dlq_durable_fallback": false,
+    "status": "completed"
+  }
+}

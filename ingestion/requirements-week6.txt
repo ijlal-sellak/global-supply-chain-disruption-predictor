@@ -1,0 +1,5 @@
+-r requirements-dev.txt
+matplotlib>=3.9,<4
+psutil>=6,<8
+reportlab>=4,<5
+pillow>=9,<12
