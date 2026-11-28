@@ -1,0 +1,3 @@
+error while interpolating services.postgres.environment.POSTGRES_DB: required variable POSTGRES_DB is missing a value: Set POSTGRES_DB
+error while interpolating services.postgres.environment.POSTGRES_PASSWORD: required variable POSTGRES_PASSWORD is missing a value: Set POSTGRES_PASSWORD
+error while interpolating services.postgres.environment.POSTGRES_USER: required variable POSTGRES_USER is missing a value: Set POSTGRES_USER

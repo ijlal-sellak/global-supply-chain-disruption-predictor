@@ -1,0 +1,12 @@
+hdfs-namenode 
+java
+hdfs-datanode-1 
+java
+hdfs-datanode-2 
+java
+spark-master 
+java
+spark-worker-1 
+java
+spark-worker-2 
+java

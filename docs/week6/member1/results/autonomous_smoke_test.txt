@@ -1,0 +1,43 @@
+======================================
+SUPPLY CHAIN - WEEK 6 SMOKE TEST V2
+Autonomous infrastructure validation
+Date: 2026-11-28 13:24:03
+======================================
+[PASS] Docker Compose configuration
+[PASS] Eight healthy containers
+[PASS] HDFS two live DataNodes
+2026-11-28 13:24:15,741 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-11-28 13:24:18,322 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+HDFS content verified: 12e10983138a4333be0d5905826ec841
+Deleted /week6/smoke/12e10983138a4333be0d5905826ec841.txt
+[PASS] HDFS write and read
+WARNING: Due to limitations in metric names, topics with a period ('.') or underscore ('_') could collide. To avoid issues it is best to use either, but not both.
+Kafka topic verified: supply_chain_week6_smoke
+[PASS] Kafka broker and topic initialization
+Spark workers: 2
+Spark cores: 2
+Spark memory: 2048 MiB
+[PASS] Spark Master and two ALIVE workers
+PostgreSQL response: [1]
+PostgreSQL exit code: 0
+[PASS] PostgreSQL SQL query
+[PASS] Spark to Kafka and PostgreSQL connectivity
+
+========== FINAL RESULTS ==========
+
+Component                                  Status
+---------                                  ------
+Docker Compose configuration               PASS  
+Eight healthy containers                   PASS  
+HDFS two live DataNodes                    PASS  
+HDFS write and read                        PASS  
+Kafka broker and topic initialization      PASS  
+Spark Master and two ALIVE workers         PASS  
+PostgreSQL SQL query                       PASS  
+Spark to Kafka and PostgreSQL connectivity PASS  
+
+
+
+Passed: 8
+Failed: 0
+SMOKE TEST: PASS

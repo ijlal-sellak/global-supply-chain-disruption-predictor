@@ -1,0 +1,5 @@
+ id | component  | status 
+----+------------+--------
+  1 | PostgreSQL | PASS
+(1 row)
+

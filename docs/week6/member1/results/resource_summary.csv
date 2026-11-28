@@ -1,0 +1,9 @@
+Service,MeanMemoryMiB,MeanCPU,MaxCPU
+DataNode 1,250.800,0.350,0.560
+DataNode 2,280.800,0.963,1.750
+Kafka,484.433,20.637,57.730
+NameNode,295.167,0.363,0.460
+PostgreSQL,19.437,2.683,8.040
+Spark Master,240.533,0.150,0.160
+Spark Worker 1,198.433,0.127,0.140
+Spark Worker 2,218.333,8.663,25.710

@@ -1,0 +1,60 @@
+==========================================
+SUPPLY CHAIN - WEEK 6
+Infrastructure startup
+==========================================
+
+[1/5] Checking Docker availability...
+[2/5] Checking environment configuration...
+[3/5] Validating Docker Compose...
+[4/5] Starting infrastructure...
+ Container spark-master Starting 
+ Container kafka Starting 
+ Container supply-chain-postgres Starting 
+ Container hdfs-namenode Starting 
+ Container spark-master Started 
+ Container spark-master Waiting 
+ Container spark-master Waiting 
+ Container kafka Started 
+ Container supply-chain-postgres Started 
+ Container hdfs-namenode Started 
+ Container hdfs-datanode-2 Starting 
+ Container hdfs-datanode-1 Starting 
+ Container hdfs-datanode-2 Started 
+ Container hdfs-datanode-1 Started 
+ Container spark-master Healthy 
+ Container spark-worker-2 Starting 
+ Container spark-master Healthy 
+ Container spark-worker-1 Starting 
+ Container spark-worker-2 Started 
+ Container spark-worker-1 Started 
+ Container hdfs-namenode Waiting 
+ Container supply-chain-postgres Waiting 
+ Container spark-master Waiting 
+ Container spark-worker-1 Waiting 
+ Container spark-worker-2 Waiting 
+ Container hdfs-datanode-2 Waiting 
+ Container hdfs-datanode-1 Waiting 
+ Container kafka Waiting 
+ Container spark-master Healthy 
+ Container supply-chain-postgres Healthy 
+ Container spark-worker-2 Healthy 
+ Container spark-worker-1 Healthy 
+ Container hdfs-namenode Healthy 
+ Container hdfs-datanode-2 Healthy 
+ Container hdfs-datanode-1 Healthy 
+ Container kafka Healthy 
+[5/5] Displaying service status...
+NAME                    IMAGE                                             COMMAND                  SERVICE          CREATED          STATUS                   PORTS
+hdfs-datanode-1         bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8   "/entrypoint.sh /run…"   datanode1        10 minutes ago   Up 2 minutes (healthy)   9864/tcp
+hdfs-datanode-2         bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8   "/entrypoint.sh /run…"   datanode2        10 minutes ago   Up 2 minutes (healthy)   9864/tcp
+hdfs-namenode           bde2020/hadoop-namenode:2.0.0-hadoop3.2.1-java8   "/entrypoint.sh /run…"   namenode         10 minutes ago   Up 2 minutes (healthy)   0.0.0.0:9000->9000/tcp, [::]:9000->9000/tcp, 0.0.0.0:9870->9870/tcp, [::]:9870->9870/tcp
+kafka                   bitnamilegacy/kafka:3.6                           "/opt/bitnami/script…"   kafka            7 days ago       Up 2 minutes (healthy)   0.0.0.0:9094->9094/tcp, [::]:9094->9094/tcp
+spark-master            supply-chain-spark:3.5                            "/opt/bitnami/script…"   spark-master     16 minutes ago   Up 2 minutes (healthy)   0.0.0.0:7077->7077/tcp, [::]:7077->7077/tcp, 0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+spark-worker-1          bitnamilegacy/spark:3.5                           "/opt/bitnami/script…"   spark-worker-1   16 minutes ago   Up 2 minutes (healthy)   
+spark-worker-2          bitnamilegacy/spark:3.5                           "/opt/bitnami/script…"   spark-worker-2   16 minutes ago   Up 2 minutes (healthy)   
+supply-chain-postgres   postgres:16                                       "docker-entrypoint.s…"   postgres         7 days ago       Up 2 minutes (healthy)   127.0.0.1:5433->5432/tcp
+
+==========================================
+INFRASTRUCTURE STARTUP: PASS
+==========================================
+Startup duration: 165.39 seconds

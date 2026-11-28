@@ -1,0 +1,10 @@
+426d455 Merge pull request #20 from ijlal-sellak/feature/member2-week6
+56edee7 merge(week6): integrate team main and revalidate Member 2 delivery
+dec7ffe test(week6): verify committed-offset recovery and archive GitHub delivery
+52c51ef Merge pull request #1 from ay0788/feature/member2-week6
+54df3d3 docs(evidence): make proof checksums portable across Windows and Linux
+9313092 docs(week6): publish measured benchmarks authentic evidence and final report
+7288591 fix(kafka): await topic readiness and harden measured recovery checks
+bc591eb test(kafka): add isolated recovery replay and DLQ integration scenarios
+7379c1e feat(ingestion): add measured producer profiles durable DLQ and Spark contract checks
+a085520 docs(week6): audit and selectively reuse validated member 2 ingestion

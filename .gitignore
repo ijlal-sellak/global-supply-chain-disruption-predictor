@@ -39,3 +39,6 @@ ingestion/data/processed/
 
 # IDE
 .vscode/
+
+# Week 6 - Local infrastructure backups
+infra/backups/
