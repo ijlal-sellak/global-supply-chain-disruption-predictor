@@ -1,4 +1,5 @@
 
+
 services:
 
   # =====================================
@@ -22,6 +23,7 @@ services:
 
     volumes:
       - namenode_data:/hadoop/dfs/name
+      - ./hdfs/scripts/namenode-run.sh:/run.sh:ro
 
     networks:
       - bigdata-network
@@ -43,6 +45,7 @@ services:
 
     volumes:
       - datanode1_data:/hadoop/dfs/data
+      - ./hdfs/scripts/datanode-run.sh:/run.sh:ro
 
     depends_on:
       - namenode
@@ -67,6 +70,7 @@ services:
 
     volumes:
       - datanode2_data:/hadoop/dfs/data
+      - ./hdfs/scripts/datanode-run.sh:/run.sh:ro
 
     depends_on:
       - namenode
@@ -104,8 +108,10 @@ services:
 
     volumes:
       - ../streaming:/opt/supply-chain/streaming:ro
+      - ./spark/scripts/start-master.sh:/opt/bitnami/spark/sbin/start-master.sh:ro
+      - ./spark/scripts/spark-daemon.sh:/opt/bitnami/spark/sbin/spark-daemon.sh:ro
 
-    # WEEK 5 - Spark Master healthcheck
+    # Spark Master healthcheck
     healthcheck:
       test:
         - CMD
@@ -138,22 +144,33 @@ services:
       SPARK_LOCAL_STORAGE_ENCRYPTION_ENABLED: "no"
       SPARK_SSL_ENABLED: "no"
 
-    # WEEK 5 - Wait until Spark Master is healthy
+    # Wait until Spark Master is healthy
     depends_on:
       spark-master:
         condition: service_healthy
 
-    # WEEK 5 - Spark Worker 1 healthcheck
+    # WEEK 6 - Reliable Spark Worker JVM healthcheck
+    # Avoid false positives from Bash scripts and
+    # the healthcheck command itself.
     healthcheck:
       test:
         - CMD
         - python
         - -c
-        - "import subprocess,sys; sys.exit(0 if 'org.apache.spark.deploy.worker.Worker' in subprocess.check_output(['ps','-ef'], text=True) else 1)"
+        - >-
+          import subprocess,sys;
+          rows=subprocess.check_output(['ps','-eo','args'],text=True).splitlines();
+          sys.exit(0 if any(r.split() and r.split()[0].endswith('/java')
+          and 'org.apache.spark.deploy.worker.Worker' in r.split()
+          for r in rows) else 1)
       interval: 15s
       timeout: 10s
       retries: 5
       start_period: 90s
+
+    volumes:
+      - ./spark/scripts/start-worker.sh:/opt/bitnami/spark/sbin/start-worker.sh:ro
+      - ./spark/scripts/spark-daemon.sh:/opt/bitnami/spark/sbin/spark-daemon.sh:ro
 
     networks:
       - bigdata-network
@@ -176,18 +193,25 @@ services:
       SPARK_LOCAL_STORAGE_ENCRYPTION_ENABLED: "no"
       SPARK_SSL_ENABLED: "no"
 
-    # WEEK 5 - Wait until Spark Master is healthy
+    # Wait until Spark Master is healthy
     depends_on:
       spark-master:
         condition: service_healthy
 
-    # WEEK 5 - Spark Worker 2 healthcheck
+    # WEEK 6 - Reliable Spark Worker JVM healthcheck
+    # Avoid false positives from Bash scripts and
+    # the healthcheck command itself.
     healthcheck:
       test:
         - CMD
         - python
         - -c
-        - "import subprocess,sys; sys.exit(0 if 'org.apache.spark.deploy.worker.Worker' in subprocess.check_output(['ps','-ef'], text=True) else 1)"
+        - >-
+          import subprocess,sys;
+          rows=subprocess.check_output(['ps','-eo','args'],text=True).splitlines();
+          sys.exit(0 if any(r.split() and r.split()[0].endswith('/java')
+          and 'org.apache.spark.deploy.worker.Worker' in r.split()
+          for r in rows) else 1)
       interval: 15s
       timeout: 10s
       retries: 5
@@ -195,6 +219,10 @@ services:
 
     networks:
       - bigdata-network
+
+    volumes:
+      - ./spark/scripts/start-worker.sh:/opt/bitnami/spark/sbin/start-worker.sh:ro
+      - ./spark/scripts/spark-daemon.sh:/opt/bitnami/spark/sbin/spark-daemon.sh:ro
 
   # =====================================
   # KAFKA
@@ -225,7 +253,7 @@ services:
     volumes:
       - kafka_data:/bitnami/kafka
 
-    # WEEK 5 - Kafka broker healthcheck
+    # Kafka broker healthcheck
     healthcheck:
       test:
         - CMD-SHELL
@@ -257,6 +285,7 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
+    # PostgreSQL healthcheck
     healthcheck:
       test:
         - CMD-SHELL

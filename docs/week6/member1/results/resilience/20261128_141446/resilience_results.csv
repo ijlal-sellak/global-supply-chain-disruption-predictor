@@ -1,0 +1,6 @@
+﻿"Scenario","Description","Status","DurationSeconds","Details"
+"R01","Kafka persistence","PASS","57.73","Validation successful"
+"R02","PostgreSQL persistence","PASS","19.33","Validation successful"
+"R03","Spark worker recovery","PASS","25.18","Validation successful"
+"R04","Controlled shutdown and recovery","PASS","179.49","Validation successful"
+"R05","Invalid configuration detection","PASS","0.75","Validation successful"

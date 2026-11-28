@@ -1,0 +1,33 @@
+======================================
+SUPPLY CHAIN - WEEK 6 SMOKE TEST
+Date: 2026-11-28 12:44:21
+======================================
+[PASS] Docker Compose configuration
+[PASS] Eight healthy containers
+[PASS] HDFS two live DataNodes
+2026-11-28 12:44:32,278 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+[PASS] HDFS file read
+[PASS] Kafka broker and test topic
+[PASS] Spark Master and two ALIVE workers
+PostgreSQL response: [1]
+PostgreSQL exit code: 0
+[PASS] PostgreSQL SQL query
+[PASS] Spark to Kafka and PostgreSQL connectivity
+
+========== FINAL RESULTS ==========
+
+Component                                  Status
+---------                                  ------
+Docker Compose configuration               PASS  
+Eight healthy containers                   PASS  
+HDFS two live DataNodes                    PASS  
+HDFS file read                             PASS  
+Kafka broker and test topic                PASS  
+Spark Master and two ALIVE workers         PASS  
+PostgreSQL SQL query                       PASS  
+Spark to Kafka and PostgreSQL connectivity PASS  
+
+
+Passed: 8
+Failed: 0
+SMOKE TEST: PASS
