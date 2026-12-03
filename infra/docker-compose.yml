@@ -135,8 +135,32 @@ services:
     networks:
       - bigdata-network
 
+  # ==========================================
+  # 4. POSTGRESQL - Prediction Storage
+  # ==========================================
+
+  postgres:
+    image: postgres:16
+    container_name: supply-chain-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: supply_user
+      POSTGRES_PASSWORD: LocalOnly_ChangeMe_2026
+      POSTGRES_DB: supply_chain_db
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U supply_user -d supply_chain_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - bigdata-network
+
 # ==========================================
-# 4. PERSISTENT VOLUMES
+# 5. PERSISTENT VOLUMES
 # ==========================================
 
 volumes:
@@ -144,9 +168,10 @@ volumes:
   datanode1_data:
   datanode2_data:
   kafka_data:
+  postgres_data:
 
 # ==========================================
-# 5. NETWORK
+# 6. NETWORK
 # ==========================================
 
 networks:
