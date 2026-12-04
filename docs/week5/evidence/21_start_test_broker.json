@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "stdout": "aya-week4-kafka-kafka-1\n",
+  "stderr": "",
+  "command": [
+    "docker",
+    "--context",
+    "desktop-linux",
+    "start",
+    "aya-week4-kafka-kafka-1"
+  ],
+  "captured_utc": "2026-11-21T14:02:48.048697+00:00"
+}

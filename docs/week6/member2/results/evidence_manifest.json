@@ -1,9 +1,9 @@
 [
   {
     "path": "docs/week6/member2/.gitattributes",
-    "bytes": 52,
+    "bytes": 69,
     "hash_mode": "utf8-lf",
-    "sha256": "cb840f34176b305905b5628a013c81da7dfc57bde8c6265ef23c6f9b1ac60519"
+    "sha256": "a54adc39b28b0ec89d51aadc62b20feca1eaa2f4fc966ec155bc962ec482cf70"
   },
   {
     "path": "docs/week6/member2/01_repository_audit.md",
@@ -45,13 +45,19 @@
     "path": "docs/week6/member2/07_final_report.md",
     "bytes": 22437,
     "hash_mode": "utf8-lf",
-    "sha256": "8c3dc9416691eb5e1ab016313a8a9be8af72e5194a3155f5fb1cb3b6b523e243"
+    "sha256": "ed2821531393e96f68416142b4d1cf24991ccbf20ee69725e2872e25eeaf030f"
   },
   {
     "path": "docs/week6/member2/07_final_report.pdf",
     "bytes": 488714,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "87e2200110b99cd8d06a6d58043ce264e4ed3ede9bf35578079e3686aa9b86af"
+  },
+  {
+    "path": "docs/week6/member2/08_team_delivery.md",
+    "bytes": 2618,
+    "hash_mode": "utf8-lf",
+    "sha256": "3247ec72a3a1388458dee28d431d73ccf2fbf8b019d2059ffa502f995e51923c"
   },
   {
     "path": "docs/week6/member2/commands_executed.md",
@@ -62,38 +68,38 @@
   {
     "path": "docs/week6/member2/figures/duration_comparison.png",
     "bytes": 66628,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "1cdb3e044706b709a73446a277a05eb8f3ec0adf1ad27859a234075758240129"
   },
   {
     "path": "docs/week6/member2/figures/error_rate_comparison.png",
     "bytes": 31839,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "2b5b3c0651e2378b7f551343845d722b1f693388f8b011167f07248ac43b70db"
   },
   {
     "path": "docs/week6/member2/figures/latency_comparison.png",
     "bytes": 130838,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "4b6073266858d315f3af85fe0ef2df7dfea8257eca47119ed08f402cfefc7632"
   },
   {
     "path": "docs/week6/member2/figures/recovery_analysis.png",
     "bytes": 41905,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "09bff1885e101f60756380f946fee9d984e0b7e15a3a9a32e9ed18ae5f289cd2"
   },
   {
     "path": "docs/week6/member2/figures/throughput_comparison.png",
     "bytes": 93735,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "2eec8b1bf2ebb49ebb6eaf35bec09e0acdbd3e47e6d2fbeaaf05a5a82d1bec25"
   },
   {
     "path": "docs/week6/member2/README.md",
-    "bytes": 884,
+    "bytes": 1074,
     "hash_mode": "utf8-lf",
-    "sha256": "18891aa963aa14a235e2e5c1d0cc7946e108c9c54c5a9c028abc24c8656d3bd0"
+    "sha256": "1f489bf2f21476f8e701ed32da043ebf0328ddc4e6fdc7916a9fbd0cc9fb5aee"
   },
   {
     "path": "docs/week6/member2/results/additional_check_exit_codes.json",
@@ -414,6 +420,12 @@
     "sha256": "07b5496c1d9e870c2d2b4e71ef634b244a353b4a57ff60da545c14207fe3cfe6"
   },
   {
+    "path": "docs/week6/member2/results/team_integration_tests.txt",
+    "bytes": 180,
+    "hash_mode": "utf8-lf",
+    "sha256": "506d665b71cb55119ab1d33739f8dcc6e48bec7ff127bf87cb7a74ceee1ab71f"
+  },
+  {
     "path": "docs/week6/member2/results/unit_tests.txt",
     "bytes": 190,
     "hash_mode": "utf8-lf",
@@ -428,265 +440,271 @@
   {
     "path": "docs/week6/member2/screenshots/01_audit_baseline.png",
     "bytes": 71062,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "a8d44cc825bf0fd64b8600bc540eb1a6e84c05e7df377ec54d16b03982970d30"
   },
   {
     "path": "docs/week6/member2/screenshots/101_consumer_restart.png",
     "bytes": 98664,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "c98efd3dabc44efa213166527b7048fce0691acf774c351efce5251bc0f4a1e7"
   },
   {
     "path": "docs/week6/member2/screenshots/102_final_tests.png",
     "bytes": 18789,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "7e8028ccde2a1cacbc9cb8299c51a48860b9678e44c2898a63bfcf2a9732693f"
   },
   {
     "path": "docs/week6/member2/screenshots/103_github_primary_merge.png",
     "bytes": 73212,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "95a1de2aaf1a7cdbdbd20e2fb05092c1e53be0808ae876dc94e86255cdbd880f"
+  },
+  {
+    "path": "docs/week6/member2/screenshots/104_team_integration.png",
+    "bytes": 35530,
+    "hash_mode": "binary",
+    "sha256": "0cbf196a44924eadc1b442ee3eae404c8880bbdc21eddb664d984e865e01aefa"
   },
   {
     "path": "docs/week6/member2/screenshots/80_integration_dlq_replay.png",
     "bytes": 163697,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "05823e110ce20d6456c852848468ac70318aa06138eb6bf179913358da780bf3"
   },
   {
     "path": "docs/week6/member2/screenshots/85_resilience_summary.png",
     "bytes": 171616,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "1d150d9c359544e426d72cdcbe12b4de5df68a7c673edae7fd9fcf0a34a49a77"
   },
   {
     "path": "docs/week6/member2/screenshots/95_spark_real_contract.png",
     "bytes": 35282,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "aa3b255db6474cb1fb473ab99c8c8885c269fa62211b0b1c0084ed4595402a38"
   },
   {
     "path": "docs/week6/member2/screenshots/99_final_tests.png",
     "bytes": 47022,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "607791a3be1e59f8cbb76bf6a0ae0ab7db803fc6066cfa8b526d68c7a6bd30f9"
   },
   {
     "path": "docs/week6/member2/screenshots/baseline-100-r1-c33611.png",
     "bytes": 100890,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "a43d2ad95c7b4a6a7341df7a67449bb762c51da727627ad0bfb932ca2d86672c"
   },
   {
     "path": "docs/week6/member2/screenshots/baseline-100-r2-5e03fc.png",
     "bytes": 175552,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "80eb86a005448a722cff6ff37145bf1f3450bfde5dfcc9f3c6f6ffd3dbc74f55"
   },
   {
     "path": "docs/week6/member2/screenshots/baseline-1000-r1-8a2406.png",
     "bytes": 175598,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "a615d5dd864b6bf32bd4cc8708403b2b5c72cac56149b71ebd03f0eb8e890f0e"
   },
   {
     "path": "docs/week6/member2/screenshots/baseline-1000-r2-2cc48b.png",
     "bytes": 181991,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "d17a87f8aacc2abdff64c64955befae337f8a1b5453aaaa6e759f0aa6d460707"
   },
   {
     "path": "docs/week6/member2/screenshots/baseline-10000-r1-1b0fb6.png",
     "bytes": 177507,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "6613a2cbe1302ab174206f0fa6f5aa4f98a357c76581b4238dd77dc2982a0e9e"
   },
   {
     "path": "docs/week6/member2/screenshots/baseline-10000-r2-06b37e.png",
     "bytes": 182842,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "82a2b1e5137945b7837bf41699a27240547c06da749c41ac225c7a23b1e88383"
   },
   {
     "path": "docs/week6/member2/screenshots/baseline-50000-r1-5e71d7.png",
     "bytes": 132315,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "ae2d37d0794e415de5ef845e0623cd6bd29990967fa5017afd5118b0e7882a25"
   },
   {
     "path": "docs/week6/member2/screenshots/baseline-50000-r2-d8722c.png",
     "bytes": 159952,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "e0547d6b6c281ce3536e19da8b157a7a548a67de1bbb3e8c2307ad487035da35"
   },
   {
     "path": "docs/week6/member2/screenshots/consumer_paused-d984d3-completed.png",
     "bytes": 134632,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "0f37ee355942b8e6d27a9841b4e0ed436fd00967da3ae3ecc993f5970662ff2c"
   },
   {
     "path": "docs/week6/member2/screenshots/desktop_probe.png",
     "bytes": 133732,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "86c298e450837dea5a44685d02f62ca7ce6fdb41fe600eb0f34e14c074e83d7e"
   },
   {
     "path": "docs/week6/member2/screenshots/interrupted_during_send-e8f302-broker_restart.png",
     "bytes": 178501,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "a828ee9b588137a7508261b61462b683c26a663911dabd37b302736937b60340"
   },
   {
     "path": "docs/week6/member2/screenshots/interrupted_during_send-e8f302-broker_stopped.png",
     "bytes": 173135,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "43b9ce5c5b5249cdd218ac2f36815e45bbb1f8bb008f0784a936f36cedc5bc14"
   },
   {
     "path": "docs/week6/member2/screenshots/interrupted_during_send-e8f302-completed.png",
     "bytes": 174911,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "5f329994f32ac9fd74051c0884a7f79889ea8740213ae2a0f8d5daa320e8ea6f"
   },
   {
     "path": "docs/week6/member2/screenshots/README.md",
-    "bytes": 2630,
+    "bytes": 2788,
     "hash_mode": "utf8-lf",
-    "sha256": "10e87002e2d1e8ae356611e617dab8d53156c830dc97ba51ce646f61bc5393e4"
+    "sha256": "300f5d2c1b865a1970051bb2ad70459f26bc4f5888066181c219ba9c418b9801"
   },
   {
     "path": "docs/week6/member2/screenshots/reliability-100-r1-ecfdd3.png",
     "bytes": 137878,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "c1a98c27a4e89030eb8ad0d61e23064e929ab6f729f51c5d4dc51078f4ddb06e"
   },
   {
     "path": "docs/week6/member2/screenshots/reliability-100-r2-428214.png",
     "bytes": 172081,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "ded24aa3e795f9e60c8d3996cdf368c0668d309035fdf7c918d5050f497678cd"
   },
   {
     "path": "docs/week6/member2/screenshots/reliability-1000-r1-cdc301.png",
     "bytes": 180004,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "1bf9344842e524bd1fe8a25ae65279a478a72b9f7b3a9a95caa09c31f42af1bd"
   },
   {
     "path": "docs/week6/member2/screenshots/reliability-1000-r2-62870f.png",
     "bytes": 176133,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "0b6166a4e51bf7607c4130a08c13f43dfa59f1bd45939a58207fe95f6790d142"
   },
   {
     "path": "docs/week6/member2/screenshots/reliability-10000-r1-46a274.png",
     "bytes": 177309,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "3c6d20641426dfeaec959915665db7b636d1107bd2aeda43ffcb72a6079b15b1"
   },
   {
     "path": "docs/week6/member2/screenshots/reliability-10000-r2-a85259.png",
     "bytes": 181732,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "ff4ab94e6cad90269933f21d9e64bc62bb7abc77f43cfab2aa883ae38228673d"
   },
   {
     "path": "docs/week6/member2/screenshots/reliability-50000-r1-da16b5.png",
     "bytes": 132086,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "3d0e6e084875f31d3604ddaf9f68c4bd2d0193962b7cce250abcb5ac41c164af"
   },
   {
     "path": "docs/week6/member2/screenshots/reliability-50000-r2-144865.png",
     "bytes": 182605,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "484d1abb8734be72565eb071fb8361850da91f4ab67f4809c6c0e167ea695c72"
   },
   {
     "path": "docs/week6/member2/screenshots/results_1000.png",
     "bytes": 37003,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "fa2906075c82cc3a11741c97d94df5543f65d311bd1ddc7a766c3424ba58edd9"
   },
   {
     "path": "docs/week6/member2/screenshots/results_10000.png",
     "bytes": 35608,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "c38680bf78fb1be34b5e2f86cc64f1bedff37f6a65cdc7b13eb155d3e2acee34"
   },
   {
     "path": "docs/week6/member2/screenshots/results_50000.png",
     "bytes": 37568,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "32a111dee302024514bf03a7224991accf2062669157ec0211b4ddd125da2e1b"
   },
   {
     "path": "docs/week6/member2/screenshots/throughput-100-r1-897a5f.png",
     "bytes": 175520,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "d510fec8f569c6a77e97d97cddc361c7c05be271d71fc8b9bda7e0fbbad4aaea"
   },
   {
     "path": "docs/week6/member2/screenshots/throughput-100-r2-e96efe.png",
     "bytes": 168103,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "fa405c8a9083c37936277d124afa8d582cb91504e76cb8500e443566fa969135"
   },
   {
     "path": "docs/week6/member2/screenshots/throughput-1000-r1-852c89.png",
     "bytes": 181123,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "86eab356e61b0c19ccb3c86d34a430222b62b81d4078817929466cff11a6c2bc"
   },
   {
     "path": "docs/week6/member2/screenshots/throughput-1000-r2-d8f882.png",
     "bytes": 182410,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "a45015a8b63b0e5a1bf97801c828187e73985316c5f5b263c1d60f4a87f9edd2"
   },
   {
     "path": "docs/week6/member2/screenshots/throughput-10000-r1-50ed92.png",
     "bytes": 133718,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "a96989dc7b738d888a844cd74c5833fff01d326e0508cd2519d8a1e3b263488d"
   },
   {
     "path": "docs/week6/member2/screenshots/throughput-10000-r2-393990.png",
     "bytes": 182190,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "23f4632d3eeef93f94aa6986a4bd580137d3a1121b5c5195e8f637780a4ee39f"
   },
   {
     "path": "docs/week6/member2/screenshots/throughput-50000-r1-492eeb.png",
     "bytes": 179880,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "cb4f9ead3e4fecfaa0d10ced4946e5e15a72564570f3cf71bcd324bd6d06ffdd"
   },
   {
     "path": "docs/week6/member2/screenshots/throughput-50000-r2-543466.png",
     "bytes": 183576,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "284fdcfa7d032c7d85fe990d914507c04f02cbfcdf3acb83fb561a7e7aa11f0c"
   },
   {
     "path": "docs/week6/member2/screenshots/unavailable_at_start-f9b60b-broker_restart.png",
     "bytes": 175731,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "0ab52c235cd23525091747d624a029e4e8240230c39c8def529b56810982886f"
   },
   {
     "path": "docs/week6/member2/screenshots/unavailable_at_start-f9b60b-broker_stopped.png",
     "bytes": 173459,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "2b50ee5c59b5028781accc2f36b9c38b0d73b0c272c3f349869cc5d6379e4e6a"
   },
   {
     "path": "docs/week6/member2/screenshots/unavailable_at_start-f9b60b-completed.png",
     "bytes": 197840,
-    "hash_mode": "raw-binary",
+    "hash_mode": "binary",
     "sha256": "1dc0af1e85af75b8fbe6ccfa1496231c466e3e98258e5c9a62b6df147d5237f4"
   }
 ]

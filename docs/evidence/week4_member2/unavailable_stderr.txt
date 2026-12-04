@@ -1,0 +1,1 @@
+%3|1794299737.912|FAIL|dataco-replay-week4#producer-1| [thrd:127.0.0.1:19093/bootstrap]: 127.0.0.1:19093/bootstrap: Connect to ipv4#127.0.0.1:19093 failed: Unknown error (after 2003ms in state CONNECT)

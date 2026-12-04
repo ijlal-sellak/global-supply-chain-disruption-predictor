@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><style>body{font:17px Consolas,monospace;background:#f4f6fa;color:#172334;padding:30px;}h1{font:28px Segoe UI}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:22px;}</style><h1>Semaine 5 — 19_docker_linux</h1><p>Sortie réelle de commande — document de preuve, sans reconstitution du terminal.</p><pre>{
+  &quot;exit_code&quot;: 0,
+  &quot;command&quot;: [
+    &quot;docker&quot;,
+    &quot;--context&quot;,
+    &quot;desktop-linux&quot;,
+    &quot;ps&quot;,
+    &quot;-a&quot;,
+    &quot;--format&quot;,
+    &quot;{{.Names}}|{{.Image}}|{{.Status}}|{{.Ports}}&quot;
+  ],
+  &quot;captured_utc&quot;: &quot;2026-11-21T13:58:54.194774+00:00&quot;
+}
+
+STDOUT
+aya-week4-kafka-kafka-1|apache/kafka:4.4.0|Exited (255) 2 hours ago|9092/tcp, 127.0.0.1:19092-&gt;19092/tcp
+chu-al-amal-openmetadata-server-1|docker.getcollate.io/openmetadata/server:1.13.6|Created|
+chu-al-amal-execute-migrate-all-1|docker.getcollate.io/openmetadata/server:1.13.6|Created|
+chu-al-amal-mysql-1|docker.getcollate.io/openmetadata/db:1.13.6|Up About a minute (healthy)|3306/tcp,
+33060-33061/tcp
+chu-al-amal-elasticsearch-1|docker.elastic.co/elasticsearch/elasticsearch:9.3.0|Up About a minute (health:
+starting)|9200/tcp, 9300/tcp
+kafka-member2|apache/kafka:4.4.0|Exited (255) 2 weeks ago|0.0.0.0:9092-&gt;9092/tcp
+hadoop-slave2|liliasfaxi/hadoop-cluster|Exited (255) 4 weeks ago|
+hadoop-slave1|liliasfaxi/hadoop-cluster|Exited (255) 4 weeks ago|
+hadoop-master|liliasfaxi/hadoop-cluster|Exited (255) 4 weeks ago|0.0.0.0:8088-&gt;8088/tcp, 0.0.0.0:9870-&gt;9870/tcp
+
+STDERR</pre>

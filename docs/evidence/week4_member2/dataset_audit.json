@@ -1,0 +1,27 @@
+{
+  "rows": 65752,
+  "distinct_orders": 65752,
+  "columns": [
+    "order_id",
+    "order_time",
+    "shipping_time",
+    "actual_shipping_days",
+    "scheduled_shipping_days",
+    "late_delivery_risk",
+    "delivery_status",
+    "shipping_mode",
+    "destination_country",
+    "destination_region",
+    "market",
+    "event_id",
+    "event_time",
+    "delay_days",
+    "delay_hours"
+  ],
+  "sha256": "9795746a4b88482876cbb923090a445681c4ae6552fb317a0cd1946867b7f2f3",
+  "labels": {
+    "0": 29704,
+    "1": 36048,
+    "": 0
+  }
+}

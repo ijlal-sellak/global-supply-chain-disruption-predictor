@@ -1,0 +1,3 @@
+# Infrastructure shell scripts
+infra/hdfs/scripts/*.sh text eol=lf
+infra/spark/scripts/*.sh text eol=lf

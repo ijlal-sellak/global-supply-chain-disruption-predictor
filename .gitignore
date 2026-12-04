@@ -17,3 +17,28 @@ __pycache__/
 *.log
 tmp/
 data/
+
+# Python environment
+.venv/
+__pycache__/
+*.pyc
+
+# Notebook generated files
+.ipynb_checkpoints/
+
+# Ignore real and generated datasets
+ingestion/data/raw/
+ingestion/data/processed/
+
+# Keep small sample datasets
+!ingestion/data/sample/
+
+# Local credentials
+.env
+.env.local
+
+# IDE
+.vscode/
+
+# Week 6 - Local infrastructure backups
+infra/backups/

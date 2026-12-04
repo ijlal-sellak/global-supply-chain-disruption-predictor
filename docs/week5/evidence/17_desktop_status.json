@@ -1,0 +1,11 @@
+{
+  "exit_code": 0,
+  "stdout": "Name                Value\nStatus              running\nSessionID           1265ab96-9940-4b54-80b1-936d4ed7d74b\n",
+  "stderr": "",
+  "command": [
+    "docker",
+    "desktop",
+    "status"
+  ],
+  "captured_utc": "2026-11-21T13:57:34.560276+00:00"
+}

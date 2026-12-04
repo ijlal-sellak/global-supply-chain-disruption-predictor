@@ -1,0 +1,7 @@
+{
+  "status": "blocked_or_failed",
+  "broker": "127.0.0.1:9094",
+  "topic": "supply_chain_week5_test",
+  "error_type": "KafkaException",
+  "detail": "KafkaError{code=_TRANSPORT,val=-195,str=\"Failed to get metadata: Local: Broker transport failure\"}"
+}

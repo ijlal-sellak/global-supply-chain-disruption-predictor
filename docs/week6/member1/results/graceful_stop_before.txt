@@ -1,0 +1,9 @@
+NAME                    IMAGE                                             COMMAND                  SERVICE          CREATED          STATUS                    PORTS
+hdfs-datanode-1         bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8   "/entrypoint.sh /run…"   datanode1        4 weeks ago      Up 37 minutes (healthy)   9864/tcp
+hdfs-datanode-2         bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8   "/entrypoint.sh /run…"   datanode2        4 weeks ago      Up 37 minutes (healthy)   9864/tcp
+hdfs-namenode           bde2020/hadoop-namenode:2.0.0-hadoop3.2.1-java8   "/entrypoint.sh /run…"   namenode         4 weeks ago      Up 37 minutes (healthy)   0.0.0.0:9000->9000/tcp, [::]:9000->9000/tcp, 0.0.0.0:9870->9870/tcp, [::]:9870->9870/tcp
+kafka                   bitnamilegacy/kafka:3.6                           "/opt/bitnami/script…"   kafka            7 days ago       Up 26 minutes (healthy)   0.0.0.0:9094->9094/tcp, [::]:9094->9094/tcp
+spark-master            supply-chain-spark:3.5                            "/opt/bitnami/script…"   spark-master     7 days ago       Up 37 minutes (healthy)   0.0.0.0:7077->7077/tcp, [::]:7077->7077/tcp, 0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+spark-worker-1          bitnamilegacy/spark:3.5                           "/opt/bitnami/script…"   spark-worker-1   20 minutes ago   Up 20 minutes (healthy)   
+spark-worker-2          bitnamilegacy/spark:3.5                           "/opt/bitnami/script…"   spark-worker-2   20 minutes ago   Up 3 minutes (healthy)    
+supply-chain-postgres   postgres:16                                       "docker-entrypoint.s…"   postgres         7 days ago       Up 6 minutes (healthy)    127.0.0.1:5433->5432/tcp

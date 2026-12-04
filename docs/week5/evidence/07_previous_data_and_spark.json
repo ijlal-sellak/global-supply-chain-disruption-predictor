@@ -1,0 +1,15 @@
+{
+  "exit_code": 0,
+  "stdout": "{\"source_root\": \"C:\\\\Users\\\\sdour\\\\Documents\\\\global-supply-chain-team\", \"source_hashes\": {\"ingestion/prepare_data.py\": \"ed061c0d8d2df063a66262c730296d9e9fad5e5e0ba9bd67605658558ae7b7f6\", \"ingestion/producer.py\": \"d01e3899f11ac91c48f34a6906e36845daef23e6b74d345967cddac053dd3ac6\", \"ingestion/consumer_check.py\": \"42c14f90f553ae41098221707405e334a42f5617d7cc302400c90ee03fd31660\", \"ingestion/contract.py\": \"6cd11a1fefc53a4f88bf9d1772416a45720660cc39ba7ab33df6a17426bdd0a0\", \"ingestion/schemas/order_event.schema.json\": \"28f883b3501ed78283926680441c588f6707b331f3dd0b8ed74a7e4ec741eab7\", \"ingestion/requirements.txt\": \"271483fe4bb49094b4ddfcd711609b26c810b89cc3138a6361d1af5f5017f005\", \"ingestion/requirements-dev.txt\": \"b2cf40cfde63ffcd654d233d12aebeb06ea2092d1cbd22aa25c34efacfcfd804\", \"tests/test_ingestion_week4.py\": \"a659b376649cae17c00827e9d7377f802ec5e7157e5bb874cd849058004a0724\", \"streaming/schema.py\": \"1ef8dbcfff12aa34f1346acd8e2b768aac174bc73847ec5f14712a21387dbf06\", \"streaming/transformations.py\": \"3413cf7f6bb406ea2855c356e5b42de2d86b008dc9dbc763c3a84f1bf364d8ad\", \"infra/docker-compose.yml\": \"dced71751ed0b6a52ed0afef7c4322628b101801bafde31661c9d823b1416071\"}, \"schema_check\": \"static AST comparison; Spark runtime not executed\", \"spark_fields\": {\"order_id\": \"StringType\", \"order_time\": \"StringType\", \"shipping_time\": \"StringType\", \"actual_shipping_days\": \"DoubleType\", \"scheduled_shipping_days\": \"DoubleType\", \"late_delivery_risk\": \"IntegerType\", \"delivery_status\": \"StringType\", \"shipping_mode\": \"StringType\", \"destination_country\": \"StringType\", \"destination_region\": \"StringType\", \"market\": \"StringType\", \"event_id\": \"StringType\", \"event_time\": \"StringType\", \"delay_days\": \"DoubleType\", \"delay_hours\": \"DoubleType\", \"ingestion_time\": \"StringType\"}, \"schema_mismatches\": [], \"prepared_data\": {\"sha256\": \"9795746a4b88482876cbb923090a445681c4ae6552fb317a0cd1946867b7f2f3\", \"read\": 65752, \"accepted\": 65752, \"rejected\": 0, \"reasons\": {}}, \"status\": \"passed\"}\n",
+  "stderr": "",
+  "command": [
+    "tmp/week5-venv/Scripts/python.exe",
+    "-m",
+    "ingestion.week5_audit",
+    "--source-root",
+    "C:/Users/sdour/Documents/global-supply-chain-team",
+    "--output",
+    "docs/week5/evidence/source_audit.json"
+  ],
+  "captured_utc": "2026-11-21T13:41:05.134098+00:00"
+}

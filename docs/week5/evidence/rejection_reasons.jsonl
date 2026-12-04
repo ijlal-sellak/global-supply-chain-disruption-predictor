@@ -1,0 +1,6 @@
+{"row": 1, "reason": "actual_shipping_days: schema/type"}
+{"row": 2, "reason": "event_time: invalid timestamp"}
+{"row": 3, "reason": "delay_hours: inconsistent delay_days"}
+{"row": 4, "reason": "order_id: schema/type"}
+{"row": 5, "reason": "late_delivery_risk: schema/type"}
+{"row": 6, "reason": "event: missing required fields: market"}

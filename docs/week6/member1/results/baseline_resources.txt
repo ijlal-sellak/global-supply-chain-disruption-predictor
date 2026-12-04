@@ -1,0 +1,9 @@
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O          BLOCK I/O         PIDS
+4473749f9841   spark-worker-1          0.12%     229.3MiB / 7.646GiB   2.93%     15.1kB / 101kB   57.3MB / 786kB    49
+7361fd9095bf   spark-worker-2          0.12%     221.6MiB / 7.646GiB   2.83%     16.8kB / 104kB   51.1MB / 803kB    49
+4b34869d00d6   spark-master            0.26%     249.8MiB / 7.646GiB   3.19%     206kB / 28.4kB   66MB / 852kB      56
+797e6448a3a8   kafka                   125.82%   601.2MiB / 7.646GiB   7.68%     2.82kB / 126B    108MB / 10.2MB    136
+356e4fa0b65f   supply-chain-postgres   0.01%     43.19MiB / 7.646GiB   0.55%     1.16kB / 126B    65.5MB / 311kB    6
+4a18c1e2ac28   hdfs-datanode-1         0.38%     235.6MiB / 7.646GiB   3.01%     47kB / 195kB     3.69MB / 1.07MB   74
+e0dd6a4985a2   hdfs-datanode-2         0.45%     259.4MiB / 7.646GiB   3.31%     48.2kB / 198kB   6.66MB / 1.08MB   74
+81e2360a9745   hdfs-namenode           0.30%     286MiB / 7.646GiB     3.65%     395kB / 92.7kB   209MB / 2.26MB    64

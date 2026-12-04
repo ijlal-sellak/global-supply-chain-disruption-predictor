@@ -1,0 +1,68 @@
+kafka                  | 2026-11-28T13:56:15.634209451Z [2026-11-28 13:56:15,633] INFO [ExpirationReaper-0-Fetch]: Shutdown completed (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+kafka                  | 2026-11-28T13:56:15.635332675Z [2026-11-28 13:56:15,635] INFO [ExpirationReaper-0-RemoteFetch]: Shutting down (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+kafka                  | 2026-11-28T13:56:15.641036307Z [2026-11-28 13:56:15,640] INFO [ExpirationReaper-0-RemoteFetch]: Shutdown completed (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+kafka                  | 2026-11-28T13:56:15.642251541Z [2026-11-28 13:56:15,641] INFO [ExpirationReaper-0-Produce]: Shutting down (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+kafka                  | 2026-11-28T13:56:15.645355385Z [2026-11-28 13:56:15,644] INFO [ExpirationReaper-0-Produce]: Shutdown completed (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+kafka                  | 2026-11-28T13:56:15.649025791Z [2026-11-28 13:56:15,646] INFO [ExpirationReaper-0-DeleteRecords]: Shutting down (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+kafka                  | 2026-11-28T13:56:15.654726322Z [2026-11-28 13:56:15,653] INFO [ExpirationReaper-0-DeleteRecords]: Shutdown completed (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+kafka                  | 2026-11-28T13:56:15.655761937Z [2026-11-28 13:56:15,655] INFO [ExpirationReaper-0-ElectLeader]: Shutting down (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+kafka                  | 2026-11-28T13:56:15.662683103Z [2026-11-28 13:56:15,662] INFO [ExpirationReaper-0-ElectLeader]: Shutdown completed (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+kafka                  | 2026-11-28T13:56:16.003641791Z [2026-11-28 13:56:16,003] INFO [AddPartitionsToTxnSenderThread-0]: Shutting down (kafka.server.AddPartitionsToTxnManager)
+hdfs-datanode-1        | 2026-11-28T13:56:09.754396050Z 2026-11-28 13:56:09,754 INFO datanode.DataNode: SHUTDOWN_MSG: 
+kafka                  | 2026-11-28T13:56:16.089386796Z [2026-11-28 13:56:16,003] INFO [AddPartitionsToTxnSenderThread-0]: Shutdown completed (kafka.server.AddPartitionsToTxnManager)
+hdfs-datanode-1        | 2026-11-28T13:56:09.754457357Z SHUTDOWN_MSG: Shutting down DataNode at f437f10091ae/172.20.0.7
+kafka                  | 2026-11-28T13:56:16.096241568Z [2026-11-28 13:56:16,095] INFO [broker-0-to-controller-alter-partition-channel-manager]: Shutting down (kafka.server.BrokerToControllerRequestThread)
+kafka                  | 2026-11-28T13:56:16.099214986Z [2026-11-28 13:56:16,098] INFO [broker-0-to-controller-alter-partition-channel-manager]: Shutdown completed (kafka.server.BrokerToControllerRequestThread)
+kafka                  | 2026-11-28T13:56:16.103664363Z [2026-11-28 13:56:16,102] INFO [broker-0-to-controller-forwarding-channel-manager]: Shutting down (kafka.server.BrokerToControllerRequestThread)
+kafka                  | 2026-11-28T13:56:16.104826509Z [2026-11-28 13:56:16,103] INFO [broker-0-to-controller-forwarding-channel-manager]: Shutdown completed (kafka.server.BrokerToControllerRequestThread)
+kafka                  | 2026-11-28T13:56:16.111509774Z [2026-11-28 13:56:16,110] INFO Shutting down. (kafka.log.LogManager)
+kafka                  | 2026-11-28T13:56:16.120864046Z [2026-11-28 13:56:16,119] INFO Shutting down the log cleaner. (kafka.log.LogCleaner)
+kafka                  | 2026-11-28T13:56:16.123841664Z [2026-11-28 13:56:16,122] INFO [kafka-log-cleaner-thread-0]: Shutting down (kafka.log.LogCleaner$CleanerThread)
+kafka                  | 2026-11-28T13:56:16.125151916Z [2026-11-28 13:56:16,123] INFO [kafka-log-cleaner-thread-0]: Shutdown completed (kafka.log.LogCleaner$CleanerThread)
+kafka                  | 2026-11-28T13:56:26.139727417Z [2026-11-28 13:56:26,139] INFO Shutdown complete. (kafka.log.LogManager)
+kafka                  | 2026-11-28T13:56:26.141859646Z [2026-11-28 13:56:26,141] INFO [broker-0-ThrottledChannelReaper-Fetch]: Shutting down (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+kafka                  | 2026-11-28T13:56:26.161455741Z [2026-11-28 13:56:26,161] INFO [broker-0-ThrottledChannelReaper-Fetch]: Shutdown completed (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+kafka                  | 2026-11-28T13:56:26.161458542Z [2026-11-28 13:56:26,161] INFO [broker-0-ThrottledChannelReaper-Produce]: Shutting down (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+kafka                  | 2026-11-28T13:56:26.162035339Z [2026-11-28 13:56:26,161] INFO [broker-0-ThrottledChannelReaper-Produce]: Shutdown completed (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+kafka                  | 2026-11-28T13:56:26.162141776Z [2026-11-28 13:56:26,162] INFO [broker-0-ThrottledChannelReaper-Request]: Shutting down (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+kafka                  | 2026-11-28T13:56:26.162734078Z [2026-11-28 13:56:26,162] INFO [broker-0-ThrottledChannelReaper-Request]: Shutdown completed (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+kafka                  | 2026-11-28T13:56:26.162968258Z [2026-11-28 13:56:26,162] INFO [broker-0-ThrottledChannelReaper-ControllerMutation]: Shutting down (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+kafka                  | 2026-11-28T13:56:26.163288568Z [2026-11-28 13:56:26,163] INFO [broker-0-ThrottledChannelReaper-ControllerMutation]: Shutdown completed (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+kafka                  | 2026-11-28T13:56:26.164936130Z [2026-11-28 13:56:26,164] INFO [SocketServer listenerType=BROKER, nodeId=0] Shutting down socket server (kafka.network.SocketServer)
+kafka                  | 2026-11-28T13:56:26.235682803Z [2026-11-28 13:56:26,235] INFO [SocketServer listenerType=BROKER, nodeId=0] Shutdown completed (kafka.network.SocketServer)
+kafka                  | 2026-11-28T13:56:26.269293387Z [2026-11-28 13:56:26,268] INFO [ControllerServer id=0] shutting down (kafka.server.ControllerServer)
+kafka                  | 2026-11-28T13:56:26.293650209Z [2026-11-28 13:56:26,293] INFO [raft-expiration-reaper]: Shutting down (kafka.raft.TimingWheelExpirationService$ExpiredOperationReaper)
+kafka                  | 2026-11-28T13:56:26.302134408Z [2026-11-28 13:56:26,301] INFO [raft-expiration-reaper]: Shutdown completed (kafka.raft.TimingWheelExpirationService$ExpiredOperationReaper)
+supply-chain-postgres  | 2026-11-28T12:18:44.611323382Z 2026-11-28 12:18:44.610 UTC [39] LOG:  shutting down
+supply-chain-postgres  | 2026-11-28T12:52:02.478875432Z 2026-11-28 12:52:02.478 UTC [27] LOG:  shutting down
+supply-chain-postgres  | 2026-11-28T12:52:03.820702685Z 2026-11-28 12:52:03.819 UTC [1] LOG:  database system is shut down
+kafka                  | 2026-11-28T13:56:26.303495973Z [2026-11-28 13:56:26,303] INFO [kafka-0-raft-io-thread]: Shutting down (kafka.raft.KafkaRaftManager$RaftIoThread)
+kafka                  | 2026-11-28T13:56:26.334519673Z [2026-11-28 13:56:26,334] INFO [RaftManager id=0] Graceful shutdown completed (org.apache.kafka.raft.KafkaRaftClient)
+kafka                  | 2026-11-28T13:56:26.351665632Z [2026-11-28 13:56:26,351] INFO [kafka-0-raft-io-thread]: Shutdown completed (kafka.raft.KafkaRaftManager$RaftIoThread)
+kafka                  | 2026-11-28T13:56:26.363042719Z [2026-11-28 13:56:26,362] INFO [kafka-0-raft-outbound-request-thread]: Shutting down (kafka.raft.RaftSendThread)
+kafka                  | 2026-11-28T13:56:26.363565097Z [2026-11-28 13:56:26,363] INFO [kafka-0-raft-outbound-request-thread]: Shutdown completed (kafka.raft.RaftSendThread)
+kafka                  | 2026-11-28T13:56:26.573052374Z [2026-11-28 13:56:26,572] INFO [QuorumController id=0] QuorumController#beginShutdown: shutting down event queue. (org.apache.kafka.queue.KafkaEventQueue)
+kafka                  | 2026-11-28T13:56:26.574576495Z [2026-11-28 13:56:26,573] INFO [SocketServer listenerType=CONTROLLER, nodeId=0] Shutting down socket server (kafka.network.SocketServer)
+kafka                  | 2026-11-28T13:56:26.751045491Z [2026-11-28 13:56:26,750] INFO [SocketServer listenerType=CONTROLLER, nodeId=0] Shutdown completed (kafka.network.SocketServer)
+kafka                  | 2026-11-28T13:56:26.752535400Z [2026-11-28 13:56:26,752] INFO [data-plane Kafka Request Handler on Broker 0], shutting down (kafka.server.KafkaRequestHandlerPool)
+kafka                  | 2026-11-28T13:56:26.755792613Z [2026-11-28 13:56:26,755] INFO [ExpirationReaper-0-AlterAcls]: Shutting down (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+kafka                  | 2026-11-28T13:56:26.757864320Z [2026-11-28 13:56:26,757] INFO [ExpirationReaper-0-AlterAcls]: Shutdown completed (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+supply-chain-postgres  | 2026-11-28T12:58:19.433732141Z 2026-11-28 12:58:19.433 UTC [27] LOG:  shutting down
+supply-chain-postgres  | 2026-11-28T12:58:20.310216246Z 2026-11-28 12:58:20.309 UTC [1] LOG:  database system is shut down
+kafka                  | 2026-11-28T13:56:26.759312015Z [2026-11-28 13:56:26,758] INFO [controller-0-ThrottledChannelReaper-Fetch]: Shutting down (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+kafka                  | 2026-11-28T13:56:26.759810385Z [2026-11-28 13:56:26,759] INFO [controller-0-ThrottledChannelReaper-Fetch]: Shutdown completed (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+supply-chain-postgres  | 2026-11-28T13:56:11.272183772Z 2026-11-28 13:56:11.271 UTC [27] LOG:  shutting down
+supply-chain-postgres  | 2026-11-28T13:56:11.396100290Z 2026-11-28 13:56:11.395 UTC [2664] FATAL:  the database system is shutting down
+kafka                  | 2026-11-28T13:56:26.759827691Z [2026-11-28 13:56:26,759] INFO [controller-0-ThrottledChannelReaper-Produce]: Shutting down (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+kafka                  | 2026-11-28T13:56:26.760907360Z [2026-11-28 13:56:26,760] INFO [controller-0-ThrottledChannelReaper-Produce]: Shutdown completed (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+kafka                  | 2026-11-28T13:56:26.760912162Z [2026-11-28 13:56:26,760] INFO [controller-0-ThrottledChannelReaper-Request]: Shutting down (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+kafka                  | 2026-11-28T13:56:26.762134079Z [2026-11-28 13:56:26,761] INFO [controller-0-ThrottledChannelReaper-Request]: Shutdown completed (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+kafka                  | 2026-11-28T13:56:26.762146183Z [2026-11-28 13:56:26,761] INFO [controller-0-ThrottledChannelReaper-ControllerMutation]: Shutting down (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+kafka                  | 2026-11-28T13:56:26.763254462Z [2026-11-28 13:56:26,762] INFO [controller-0-ThrottledChannelReaper-ControllerMutation]: Shutdown completed (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+kafka                  | 2026-11-28T13:56:26.773488559Z [2026-11-28 13:56:26,773] INFO [MetadataLoader id=0] beginShutdown: shutting down event queue. (org.apache.kafka.queue.KafkaEventQueue)
+supply-chain-postgres  | 2026-11-28T13:56:14.739379996Z 2026-11-28 13:56:14.734 UTC [1] LOG:  database system is shut down
+hdfs-namenode          | 2026-11-28T13:56:18.031057402Z 2026-11-28 13:56:18,015 INFO namenode.NameNode: SHUTDOWN_MSG: 
+hdfs-namenode          | 2026-11-28T13:56:18.031095703Z SHUTDOWN_MSG: Shutting down NameNode at 4a0339d9adb0/172.20.0.5
+kafka                  | 2026-11-28T13:56:26.774360357Z [2026-11-28 13:56:26,773] INFO [SnapshotGenerator id=0] close: shutting down event queue. (org.apache.kafka.queue.KafkaEventQueue)
+hdfs-datanode-2        | 2026-11-28T13:56:09.778553125Z 2026-11-28 13:56:09,777 INFO datanode.DataNode: SHUTDOWN_MSG: 
+hdfs-datanode-2        | 2026-11-28T13:56:09.778591829Z SHUTDOWN_MSG: Shutting down DataNode at 32393feff01e/172.20.0.6

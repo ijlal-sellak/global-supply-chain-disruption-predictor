@@ -1,0 +1,6 @@
+{
+  "model": "random_forest",
+  "selection_dataset": "train-only order-hash validation",
+  "criterion": "Max positive-class F1; ties: recall, PR-AUC, model name; require TN>0 and precision>prevalence",
+  "preprocessing_caveat": "Existing preprocessing fitted on all original train, including validation; final test stays held out."
+}
