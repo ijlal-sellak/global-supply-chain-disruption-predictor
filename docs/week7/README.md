@@ -1,10 +1,14 @@
 # Semaine 7 — intégration finale
 
+Contribution ingestion et intégration : **aya — Membre 2**, en réutilisant les
+composants et contributions des autres membres décrits dans l’audit.
+
 Travail sur `integration/week7-final`, dans un nouveau clone. La branche locale
 `main` et les anciens dossiers de travail sont conservés.
 
 ## Livrables
 
+- [Démonstration d’aya : 10 nouvelles commandes et résultats à 1 120 prédictions](05_demonstration_aya.md)
 - [Nouveau frontend fourni : connexion, tests et captures](04_dashboard_frontend.md)
 - [Rapport français illustré, HTML](rapport_fr/rapport.html)
 - [Rapport PDF prêt à partager](rapport_fr/captures/20261205T103341Z/rapport.pdf)

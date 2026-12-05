@@ -1,0 +1,16 @@
+{
+  "verified_at": "2026-12-05T10:53:30.754645+00:00",
+  "note": "Spark screenshot appeared after the initial 45-second wait; both complete PNG files subsequently verified.",
+  "files": [
+    {
+      "file": "dashboard.png",
+      "bytes": 57951,
+      "sha256": "e5d92ea86e2d109e8dc998bcfca58a97178a996440d5b98bfe354099476feed1"
+    },
+    {
+      "file": "spark.png",
+      "bytes": 55383,
+      "sha256": "6710cd7d61a921876e3d5600c0e84a8173fbe2c677eba6930e80097c990c5f16"
+    }
+  ]
+}
