@@ -409,8 +409,8 @@ L'objectif : faire communiquer les quatre modules comme une seule chaîne logist
 
 | | |
 |---|---|
-|  [Documentation générale](docs/) |  [Rapports](reports/) |
-|  [Tests](tests/) |  [Livrables Week 6](docs/week6/) |
+|  Livrables |  [librables](docs/) |
+
 
 
 <p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
