@@ -5,6 +5,7 @@ Travail sur `integration/week7-final`, dans un nouveau clone. La branche locale
 
 ## Livrables
 
+- [Nouveau frontend fourni : connexion, tests et captures](04_dashboard_frontend.md)
 - [Rapport français illustré, HTML](rapport_fr/rapport.html)
 - [Rapport PDF prêt à partager](rapport_fr/captures/20261205T103341Z/rapport.pdf)
 - [Captures réelles : dashboard, Spark, HDFS et rapport](rapport_fr/captures/20261205T103341Z/)
