@@ -69,7 +69,7 @@
 
 ```mermaid
 flowchart LR
-    A[( DataCo Dataset)] --> B[🛫 Kafka Producer]
+    A[( DataCo Dataset)] --> B[Kafka Producer]
     B --> C{{Apache Kafka}}
     C --> D[ Spark Structured Streaming]
     A --> E[( Hadoop HDFS)]
