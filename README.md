@@ -35,10 +35,10 @@
 
 <table>
 <tr>
-<td align="center" width="25%"><img src="docs/assets/icon-ingestion.svg" width="72" alt="Ingérer"><br><b>Ingérer</b><br><sub>les événements logistiques en continu</sub></td>
-<td align="center" width="25%"><img src="docs/assets/icon-gear.svg" width="72" alt="Traiter"><br><b>Traiter</b><br><sub>en batch et en streaming</sub></td>
-<td align="center" width="25%"><img src="docs/assets/icon-ml.svg" width="72" alt="Prédire"><br><b>Prédire</b><br><sub>les risques de retard</sub></td>
-<td align="center" width="25%"><img src="docs/assets/icon-chart.svg" width="72" alt="Visualiser"><br><b>Visualiser</b><br><sub>indicateurs et prédictions</sub></td>
+<td align="center" width="25%"><br><b>Ingérer</b><br><sub>les événements logistiques en continu</sub></td>
+<td align="center" width="25%"><br><b>Traiter</b><br><sub>en batch et en streaming</sub></td>
+<td align="center" width="25%"><br><b>Prédire</b><br><sub>les risques de retard</sub></td>
+<td align="center" width="25%"><br><b>Visualiser</b><br><sub>indicateurs et prédictions</sub></td>
 </tr>
 </table>
 
