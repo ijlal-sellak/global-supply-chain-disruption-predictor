@@ -46,14 +46,14 @@
 
 | | Objectif |
 |---|---|
-| 📥 | Collecter et ingérer les événements logistiques |
-| ✅ | Assurer la qualité et la fiabilité des données |
-| 🗄️ | Stocker les données dans un environnement distribué |
-| 🔁 | Réaliser des traitements Batch et Streaming |
-| 🔍 | Identifier les facteurs de risque logistique |
-| ⏱️ | Prédire les risques de retard de livraison |
-| 📈 | Visualiser les indicateurs et les résultats prédictifs |
-| 🛡️ | Garantir la disponibilité et la résilience de l'infrastructure |
+|  | Collecter et ingérer les événements logistiques |
+|  | Assurer la qualité et la fiabilité des données |
+|  | Stocker les données dans un environnement distribué |
+|  | Réaliser des traitements Batch et Streaming |
+|  | Identifier les facteurs de risque logistique |
+|  | Prédire les risques de retard de livraison |
+|  | Visualiser les indicateurs et les résultats prédictifs |
+|  | Garantir la disponibilité et la résilience de l'infrastructure |
 
 <p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
