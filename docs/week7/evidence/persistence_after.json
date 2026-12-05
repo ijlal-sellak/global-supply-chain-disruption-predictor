@@ -1,0 +1,136 @@
+{
+  "dashboard": {
+    "total": 1110,
+    "risk": 440,
+    "countries": [
+      [
+        "Argentina",
+        43,
+        "30.23"
+      ],
+      [
+        "Bolivia",
+        9,
+        "44.44"
+      ],
+      [
+        "Brasil",
+        130,
+        "32.31"
+      ],
+      [
+        "Chile",
+        28,
+        "32.14"
+      ],
+      [
+        "Colombia",
+        61,
+        "39.34"
+      ],
+      [
+        "Costa Rica",
+        1,
+        "100.00"
+      ],
+      [
+        "Cuba",
+        83,
+        "28.92"
+      ],
+      [
+        "El Salvador",
+        82,
+        "52.44"
+      ],
+      [
+        "Guatemala",
+        52,
+        "32.69"
+      ],
+      [
+        "Haití",
+        10,
+        "10.00"
+      ],
+      [
+        "Honduras",
+        70,
+        "32.86"
+      ],
+      [
+        "Jamaica",
+        7,
+        "42.86"
+      ],
+      [
+        "Martinica",
+        5,
+        "40.00"
+      ],
+      [
+        "México",
+        285,
+        "49.47"
+      ],
+      [
+        "Nicaragua",
+        56,
+        "44.64"
+      ],
+      [
+        "Panamá",
+        38,
+        "26.32"
+      ],
+      [
+        "Paraguay",
+        3,
+        "100.00"
+      ],
+      [
+        "Perú",
+        24,
+        "45.83"
+      ],
+      [
+        "República Dominicana",
+        93,
+        "41.94"
+      ],
+      [
+        "Surinam",
+        1,
+        "0.00"
+      ],
+      [
+        "Uruguay",
+        5,
+        "20.00"
+      ],
+      [
+        "Venezuela",
+        24,
+        "16.67"
+      ]
+    ],
+    "models": [
+      "week7-full-20261204"
+    ]
+  },
+  "hdfs": {
+    "directoryCount": 40,
+    "fileCount": 50,
+    "length": 301330
+  },
+  "kafka_offsets": {
+    "supply_chain_events": [
+      0,
+      1122
+    ],
+    "supply_chain_week6_week7_transport": [
+      0,
+      1110
+    ]
+  }
+}

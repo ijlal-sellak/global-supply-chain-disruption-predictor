@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/workspace/integration/train_models.py", line 8, in <module>
+    from pyspark.ml import Pipeline, PipelineModel
+  File "<frozen zipimport>", line 259, in load_module
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/ml/__init__.py", line 22, in <module>
+  File "<frozen zipimport>", line 259, in load_module
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/ml/base.py", line 40, in <module>
+  File "<frozen zipimport>", line 259, in load_module
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/ml/param/__init__.py", line 32, in <module>
+ModuleNotFoundError: No module named 'numpy'
+26/12/04 15:12:14 INFO ShutdownHookManager: Shutdown hook called
+26/12/04 15:12:14 INFO ShutdownHookManager: Deleting directory /tmp/spark-94df3746-7b1d-4e3f-b8c5-d38ed8c22573
+Training failed; existing model outputs preserved
+Au caractère C:\Users\sdour\Documents\global-supply-chain-week7-final\scripts\train_models.ps1:6 : 28
++ ... DE -ne 0) { throw 'Training failed; existing model outputs preserved' ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Training failed...tputs preserved:String) [], RuntimeException
+    + FullyQualifiedErrorId : Training failed; existing model outputs preserved

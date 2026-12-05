@@ -1,0 +1,26 @@
+{
+  "command": [
+    "docker",
+    "--context",
+    "desktop-linux",
+    "compose",
+    "--env-file",
+    ".env.week7",
+    "-f",
+    "infra/week7/compose.yml",
+    "exec",
+    "-T",
+    "spark-client",
+    "python3",
+    "-m",
+    "pip",
+    "install",
+    "--timeout",
+    "120",
+    "-r",
+    "infra/week7/requirements-runtime-test.txt"
+  ],
+  "started": "2026-12-04T22:19:53.672548+00:00",
+  "finished": "2026-12-04T22:21:21.938601+00:00",
+  "exit_code": 0
+}

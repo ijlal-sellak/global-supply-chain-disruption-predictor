@@ -1,0 +1,7 @@
+FROM apache/spark:3.5.7-python3
+USER root
+RUN pip install --no-cache-dir psycopg2-binary==2.9.10 jsonschema==4.21.1 numpy==1.24.4
+RUN pip install --no-cache-dir --timeout 120 --retries 3 pandas==2.0.3 pyarrow==14.0.2
+WORKDIR /workspace
+ENV PYTHONPATH=/workspace
+RUN PYTHONPATH=/opt/spark/python:/opt/spark/python/lib/py4j-0.10.9.7-src.zip python3 -c "from pyspark.ml.functions import vector_to_array; from pyspark.ml.classification import LogisticRegression, RandomForestClassifier, GBTClassifier; import psycopg2, jsonschema; print('Spark ML imports PASS')"

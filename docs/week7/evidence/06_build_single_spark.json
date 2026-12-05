@@ -1,0 +1,18 @@
+{
+  "command": [
+    "docker",
+    "--context",
+    "desktop-linux",
+    "compose",
+    "--env-file",
+    ".env.week7",
+    "-f",
+    "infra/week7/compose.yml",
+    "build",
+    "spark-master",
+    "dashboard"
+  ],
+  "started": "2026-12-04T15:03:34.833891+00:00",
+  "finished": "2026-12-04T15:04:09.299557+00:00",
+  "exit_code": 1
+}

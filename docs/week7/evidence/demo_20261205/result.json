@@ -1,0 +1,337 @@
+{
+  "status": "passed",
+  "checked_at": "2026-12-05T10:51:14.070089+00:00",
+  "before": {
+    "total": 1110,
+    "risk": 440,
+    "countries": [
+      [
+        "México",
+        285,
+        "49.47"
+      ],
+      [
+        "Brasil",
+        130,
+        "32.31"
+      ],
+      [
+        "República Dominicana",
+        93,
+        "41.94"
+      ],
+      [
+        "Cuba",
+        83,
+        "28.92"
+      ],
+      [
+        "El Salvador",
+        82,
+        "52.44"
+      ],
+      [
+        "Honduras",
+        70,
+        "32.86"
+      ],
+      [
+        "Colombia",
+        61,
+        "39.34"
+      ],
+      [
+        "Nicaragua",
+        56,
+        "44.64"
+      ],
+      [
+        "Guatemala",
+        52,
+        "32.69"
+      ],
+      [
+        "Argentina",
+        43,
+        "30.23"
+      ],
+      [
+        "Panamá",
+        38,
+        "26.32"
+      ],
+      [
+        "Chile",
+        28,
+        "32.14"
+      ],
+      [
+        "Venezuela",
+        24,
+        "16.67"
+      ],
+      [
+        "Perú",
+        24,
+        "45.83"
+      ],
+      [
+        "Haití",
+        10,
+        "10.00"
+      ],
+      [
+        "Bolivia",
+        9,
+        "44.44"
+      ],
+      [
+        "Jamaica",
+        7,
+        "42.86"
+      ],
+      [
+        "Uruguay",
+        5,
+        "20.00"
+      ],
+      [
+        "Martinica",
+        5,
+        "40.00"
+      ],
+      [
+        "Paraguay",
+        3,
+        "100.00"
+      ],
+      [
+        "Surinam",
+        1,
+        "0.00"
+      ],
+      [
+        "Costa Rica",
+        1,
+        "100.00"
+      ]
+    ],
+    "models": [
+      "week7-full-20261204"
+    ]
+  },
+  "after": {
+    "total": 1120,
+    "risk": 446,
+    "countries": [
+      [
+        "México",
+        286,
+        "49.65"
+      ],
+      [
+        "Brasil",
+        130,
+        "32.31"
+      ],
+      [
+        "República Dominicana",
+        95,
+        "41.05"
+      ],
+      [
+        "Cuba",
+        83,
+        "28.92"
+      ],
+      [
+        "El Salvador",
+        82,
+        "52.44"
+      ],
+      [
+        "Honduras",
+        70,
+        "32.86"
+      ],
+      [
+        "Colombia",
+        62,
+        "40.32"
+      ],
+      [
+        "Nicaragua",
+        56,
+        "44.64"
+      ],
+      [
+        "Guatemala",
+        52,
+        "32.69"
+      ],
+      [
+        "Argentina",
+        44,
+        "29.55"
+      ],
+      [
+        "Panamá",
+        39,
+        "28.21"
+      ],
+      [
+        "Chile",
+        28,
+        "32.14"
+      ],
+      [
+        "Perú",
+        27,
+        "51.85"
+      ],
+      [
+        "Venezuela",
+        24,
+        "16.67"
+      ],
+      [
+        "Haití",
+        11,
+        "9.09"
+      ],
+      [
+        "Bolivia",
+        9,
+        "44.44"
+      ],
+      [
+        "Jamaica",
+        7,
+        "42.86"
+      ],
+      [
+        "Uruguay",
+        5,
+        "20.00"
+      ],
+      [
+        "Martinica",
+        5,
+        "40.00"
+      ],
+      [
+        "Paraguay",
+        3,
+        "100.00"
+      ],
+      [
+        "Surinam",
+        1,
+        "0.00"
+      ],
+      [
+        "Costa Rica",
+        1,
+        "100.00"
+      ]
+    ],
+    "models": [
+      "week7-full-20261204"
+    ]
+  },
+  "new_ids": [
+    "dataco-order-1150",
+    "dataco-order-1219",
+    "dataco-order-1288",
+    "dataco-order-1357",
+    "dataco-order-1423",
+    "dataco-order-1424",
+    "dataco-order-1425",
+    "dataco-order-1426",
+    "dataco-order-1429",
+    "dataco-order-1430"
+  ],
+  "kafka": {
+    "low": 0,
+    "high": 1132,
+    "received_after_first_attempt": [
+      {
+        "offset": 1122,
+        "event_id": "dataco-order-1423"
+      },
+      {
+        "offset": 1123,
+        "event_id": "dataco-order-1150"
+      },
+      {
+        "offset": 1124,
+        "event_id": "dataco-order-1424"
+      },
+      {
+        "offset": 1125,
+        "event_id": "dataco-order-1219"
+      },
+      {
+        "offset": 1126,
+        "event_id": "dataco-order-1288"
+      },
+      {
+        "offset": 1127,
+        "event_id": "dataco-order-1425"
+      },
+      {
+        "offset": 1128,
+        "event_id": "dataco-order-1357"
+      },
+      {
+        "offset": 1129,
+        "event_id": "dataco-order-1426"
+      },
+      {
+        "offset": 1130,
+        "event_id": "dataco-order-1429"
+      },
+      {
+        "offset": 1131,
+        "event_id": "dataco-order-1430"
+      }
+    ]
+  },
+  "batches": [
+    {
+      "run_id": "week7-final-20261204",
+      "invalid": 0,
+      "offsets": {
+        "0": {
+          "max": 1131,
+          "min": 1122
+        }
+      },
+      "accepted": 10,
+      "batch_id": 4,
+      "received": 10,
+      "rejected": 0,
+      "hdfs_root": "hdfs://namenode:9000/week7/week7-final-20261204",
+      "duplicates": 0,
+      "predictions": 10,
+      "duration_seconds": 155.53647255100077
+    }
+  ],
+  "hdfs": {
+    "/week7/week7-final-20261204/bronze/batch_4": {
+      "fileCount": 2,
+      "length": 4748
+    },
+    "/week7/week7-final-20261204/silver/batch_4": {
+      "fileCount": 3,
+      "length": 10572
+    }
+  },
+  "spark_applications": [
+    {
+      "id": "app-20261205104115-0000",
+      "state": "RUNNING"
+    }
+  ],
+  "note": "Producer acknowledgements timed out; exact Kafka read-back verified all ten IDs. No republication performed."
+}

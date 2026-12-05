@@ -1,0 +1,31 @@
+{
+  "verified_at": "2026-12-05T10:33:40.447310+00:00",
+  "note": "Original captures.json checked too early; all five artifacts now exist and signatures are valid. Original metadata retained.",
+  "files": [
+    {
+      "file": "dashboard.png",
+      "bytes": 57236,
+      "sha256": "7e1bcef7c1169c87e8a244228040412dba8462c38a6b2d4db93166a5437b7469"
+    },
+    {
+      "file": "hdfs.png",
+      "bytes": 63859,
+      "sha256": "fbc20c498f273a3adcefaca9c37548fa97a089690c795e4910ec595b8b571785"
+    },
+    {
+      "file": "rapport.pdf",
+      "bytes": 196105,
+      "sha256": "36db455a72a5a72bb40dce6fa64ba1225260d0354d74b94393dfce386ab4cc08"
+    },
+    {
+      "file": "rapport.png",
+      "bytes": 81088,
+      "sha256": "47db91c8f2d3fffa8618506d49b10f89eea1b98f58063867fec994e1e7551801"
+    },
+    {
+      "file": "spark.png",
+      "bytes": 49379,
+      "sha256": "894acd2ee1fb8390ff504c31c2f3276adda1b1e0511d4041c25ad33db7cdd0e3"
+    }
+  ]
+}

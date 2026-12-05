@@ -1,0 +1,53 @@
+{
+  "status": "passed",
+  "checked_at": "2026-12-05T11:18:33.154Z",
+  "results": [
+    {
+      "name": "Existing API contract and real prediction totals preserved",
+      "status": "passed",
+      "total": 1120,
+      "risk": 446,
+      "models": [
+        "week7-full-20261204"
+      ]
+    },
+    {
+      "name": "KPI cards, model badges, bars and donut use live API data",
+      "status": "passed",
+      "total": "1 120",
+      "risk": "446",
+      "rate": "39.8 %",
+      "models": "1",
+      "rows": 22,
+      "bars": 15,
+      "ring": "39.8 100"
+    },
+    {
+      "name": "Country search and no-match state",
+      "status": "passed"
+    },
+    {
+      "name": "Numeric table sorting in both directions",
+      "status": "passed"
+    },
+    {
+      "name": "Manual refresh and automatic refresh every 15 seconds",
+      "status": "passed"
+    },
+    {
+      "name": "Visible network error and recovery without changing services",
+      "status": "passed"
+    },
+    {
+      "name": "Responsive mobile layout and actual browser screenshots",
+      "status": "passed",
+      "width": 390,
+      "body": 375,
+      "grid": "335px"
+    },
+    {
+      "name": "No browser JavaScript exceptions",
+      "status": "passed"
+    }
+  ]
+}

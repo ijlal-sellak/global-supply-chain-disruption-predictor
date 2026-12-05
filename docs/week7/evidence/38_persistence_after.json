@@ -1,0 +1,16 @@
+{
+  "command": [
+    ".venv/Scripts/python.exe",
+    "-m",
+    "integration.check_persistence",
+    "--run-id",
+    "week7-final-20261204",
+    "--output",
+    "docs/week7/evidence/persistence_after.json",
+    "--compare",
+    "docs/week7/evidence/persistence_before.json"
+  ],
+  "started": "2026-12-04T22:36:06.567778+00:00",
+  "finished": "2026-12-04T22:36:09.098294+00:00",
+  "exit_code": 0
+}

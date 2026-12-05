@@ -1,0 +1,27 @@
+{
+  "command": [
+    "docker",
+    "--context",
+    "desktop-linux",
+    "compose",
+    "--env-file",
+    ".env.week7",
+    "-f",
+    "infra/week7/compose.yml",
+    "exec",
+    "-T",
+    "-e",
+    "PYTHONPATH=/workspace:/opt/spark/python:/opt/spark/python/lib/py4j-0.10.9.7-src.zip",
+    "-e",
+    "PYSPARK_SUBMIT_ARGS=--master local[1] --driver-memory 512m pyspark-shell",
+    "spark-client",
+    "python3",
+    "-m",
+    "pytest",
+    "tests/test_ml.py",
+    "-q"
+  ],
+  "started": "2026-12-04T22:29:33.976664+00:00",
+  "finished": "2026-12-04T22:31:29.934637+00:00",
+  "exit_code": 0
+}

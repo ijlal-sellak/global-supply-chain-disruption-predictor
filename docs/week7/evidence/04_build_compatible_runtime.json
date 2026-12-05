@@ -1,0 +1,16 @@
+{
+  "command": [
+    "docker",
+    "--context",
+    "desktop-linux",
+    "compose",
+    "--env-file",
+    ".env.week7",
+    "-f",
+    "infra/week7/compose.yml",
+    "build"
+  ],
+  "started": "2026-12-04T14:44:25.141021+00:00",
+  "finished": "2026-12-04T14:47:31.616820+00:00",
+  "exit_code": 1
+}

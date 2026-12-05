@@ -1,0 +1,15 @@
+{
+  "command": [
+    ".venv/Scripts/python.exe",
+    "-m",
+    "integration.run_acceptance",
+    "--model-manifest",
+    "tmp/week7/models/week7-full-20261204/manifest.json",
+    "--run-id",
+    "week7-final-20261204",
+    "--resume"
+  ],
+  "started": "2026-12-04T22:05:57.239438+00:00",
+  "finished": "2026-12-04T22:29:31.942665+00:00",
+  "exit_code": 0
+}

@@ -1,0 +1,12 @@
+{
+  "command": [
+    ".venv/Scripts/python.exe",
+    "-m",
+    "pytest",
+    "tests/test_week7_contracts.py",
+    "-q"
+  ],
+  "started": "2026-12-04T14:42:36.455261+00:00",
+  "finished": "2026-12-04T14:42:39.858451+00:00",
+  "exit_code": 0
+}

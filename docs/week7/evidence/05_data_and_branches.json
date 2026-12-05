@@ -1,0 +1,137 @@
+{
+  "source": "ingestion\\data\\processed\\events.csv",
+  "sha256": "9795746a4b88482876cbb923090a445681c4ae6552fb317a0cd1946867b7f2f3",
+  "bytes": 10638518,
+  "accepted": 65752,
+  "rejected": 0,
+  "reasons": [],
+  "python": "3.12.0",
+  "branches": [
+    {
+      "branch": "team/feature/complete-ingestion-datasets",
+      "behind": 74,
+      "ahead": 0,
+      "sha": "af0011ce4be4dfc0008a0a0f54fd66ab559837cc"
+    },
+    {
+      "branch": "team/feature/data-quality-pyspark",
+      "behind": 64,
+      "ahead": 0,
+      "sha": "71a8f668616439e5bf4e3651878e58de01890d06"
+    },
+    {
+      "branch": "team/feature/infrastructure",
+      "behind": 96,
+      "ahead": 0,
+      "sha": "1e3852ae43fee499689ba42bcc4fcf05aa0043a3"
+    },
+    {
+      "branch": "team/feature/kafka-ingestion",
+      "behind": 80,
+      "ahead": 0,
+      "sha": "c6ecd6b645ebbe4f0c99783ce1be6fd2389c1f29"
+    },
+    {
+      "branch": "team/feature/member1-week6",
+      "behind": 16,
+      "ahead": 0,
+      "sha": "a855fba7fb5eb03c096ee977475069bc7b2f003b"
+    },
+    {
+      "branch": "team/feature/member2-week6",
+      "behind": 18,
+      "ahead": 0,
+      "sha": "56edee7734619bcf7599f872b508dd6066c422d8"
+    },
+    {
+      "branch": "team/feature/member3-week6",
+      "behind": 5,
+      "ahead": 0,
+      "sha": "2b262bdaaa10eb50fc4c2e0d0edf39b2e0269f9d"
+    },
+    {
+      "branch": "team/feature/member4-week6",
+      "behind": 54,
+      "ahead": 1,
+      "sha": "c52cd66f141725c7feb0ea6bc51c18b02948a6b5"
+    },
+    {
+      "branch": "team/feature/member4-week6-no-compose",
+      "behind": 2,
+      "ahead": 0,
+      "sha": "13d80c7d15839dc15919096a92f83ba5e12cad09"
+    },
+    {
+      "branch": "team/feature/s3-feature-engineering",
+      "behind": 60,
+      "ahead": 0,
+      "sha": "cea7b4fb9d501fa6e847901d3c3629e1c8ce79bc"
+    },
+    {
+      "branch": "team/feature/s3-ml-training",
+      "behind": 58,
+      "ahead": 0,
+      "sha": "046c0a670d1caecd2612a09b50382774ff1b4618"
+    },
+    {
+      "branch": "team/feature/share-ingestion-data",
+      "behind": 77,
+      "ahead": 0,
+      "sha": "90089980dabf00eb82615de2920c1499767ab5e3"
+    },
+    {
+      "branch": "team/feature/spark-streaming",
+      "behind": 72,
+      "ahead": 0,
+      "sha": "ca148d60891a00af6140895d3556697fbdd9f36e"
+    },
+    {
+      "branch": "team/feature/week4-integration",
+      "behind": 49,
+      "ahead": 0,
+      "sha": "16ad2749fab5b6ec8c337b2af0ffb39b2a602591"
+    },
+    {
+      "branch": "team/feature/week4-member2-kafka-ingestion",
+      "behind": 51,
+      "ahead": 1,
+      "sha": "ae1390611900a7c64521d01cb2672cd4d5f87642"
+    },
+    {
+      "branch": "team/feature/week4-postgres-kpi-dashboard",
+      "behind": 54,
+      "ahead": 0,
+      "sha": "844c66c246ca54b98e00d51bdab353b2c8e6cd0f"
+    },
+    {
+      "branch": "team/feature/week4-streaming-inference",
+      "behind": 47,
+      "ahead": 2,
+      "sha": "25904f332da84a5e35b380d49ac6212b15cdee6a"
+    },
+    {
+      "branch": "team/feature/week5-dashboard",
+      "behind": 54,
+      "ahead": 0,
+      "sha": "ea8494f0a7cedd4aaf129574466bb59be42e92ad"
+    },
+    {
+      "branch": "team/feature/week5-infra",
+      "behind": 40,
+      "ahead": 0,
+      "sha": "8fd759e80885b046a836b9c82efcca9e311d7d3e"
+    },
+    {
+      "branch": "team/feature/week5-spark-ml",
+      "behind": 29,
+      "ahead": 0,
+      "sha": "b99de903e2a139fc1eefb7cc1f0b5cfbc00d0d13"
+    },
+    {
+      "branch": "team/main",
+      "behind": 0,
+      "ahead": 0,
+      "sha": "9f7fefcc47d38e05e6fe43b095de2fc130f774e5"
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+ Network supply-chain-week7_pipeline  Creating
+ Network supply-chain-week7_pipeline  Created
+ Volume "supply-chain-week7_datanode"  Creating
+ Volume "supply-chain-week7_datanode"  Created
+ Volume "supply-chain-week7_postgres"  Creating
+ Volume "supply-chain-week7_postgres"  Created
+ Volume "supply-chain-week7_ivy"  Creating
+ Volume "supply-chain-week7_ivy"  Created
+ Volume "supply-chain-week7_kafka"  Creating
+ Volume "supply-chain-week7_kafka"  Created
+ Volume "supply-chain-week7_namenode"  Creating
+ Volume "supply-chain-week7_namenode"  Created
+ Container supply-chain-week7-namenode-1  Creating
+ Container supply-chain-week7-postgres-1  Creating
+ Container supply-chain-week7-kafka-1  Creating
+ Container supply-chain-week7-spark-master-1  Creating
+ Container supply-chain-week7-namenode-1  Created
+ Container supply-chain-week7-datanode-1  Creating
+ Container supply-chain-week7-spark-master-1  Created
+ Container supply-chain-week7-spark-worker-1  Creating
+ Container supply-chain-week7-postgres-1  Created
+ Container supply-chain-week7-dashboard-1  Creating
+ Container supply-chain-week7-kafka-1  Created
+ Container supply-chain-week7-datanode-1  Created
+ Container supply-chain-week7-spark-worker-1  Created
+ Container supply-chain-week7-spark-client-1  Creating
+ Container supply-chain-week7-spark-client-1  Created
+ Container supply-chain-week7-dashboard-1  Created
+ Container supply-chain-week7-spark-master-1  Starting
+ Container supply-chain-week7-kafka-1  Starting
+ Container supply-chain-week7-namenode-1  Starting
+ Container supply-chain-week7-postgres-1  Starting
+ Container supply-chain-week7-namenode-1  Started
+ Container supply-chain-week7-datanode-1  Starting
+ Container supply-chain-week7-spark-master-1  Started
+ Container supply-chain-week7-spark-master-1  Waiting
+ Container supply-chain-week7-postgres-1  Started
+ Container supply-chain-week7-postgres-1  Waiting
+ Container supply-chain-week7-kafka-1  Started
+ Container supply-chain-week7-datanode-1  Started
+ Container supply-chain-week7-postgres-1  Healthy
+ Container supply-chain-week7-dashboard-1  Starting
+ Container supply-chain-week7-dashboard-1  Started
+ Container supply-chain-week7-spark-master-1  Healthy
+ Container supply-chain-week7-spark-worker-1  Starting
+ Container supply-chain-week7-spark-worker-1  Started
+ Container supply-chain-week7-datanode-1  Waiting
+ Container supply-chain-week7-spark-worker-1  Waiting
+ Container supply-chain-week7-kafka-1  Waiting
+ Container supply-chain-week7-postgres-1  Waiting
+ Container supply-chain-week7-postgres-1  Healthy
+ Container supply-chain-week7-datanode-1  Healthy
+ Container supply-chain-week7-spark-worker-1  Healthy
+ Container supply-chain-week7-kafka-1  Healthy
+ Container supply-chain-week7-spark-client-1  Starting
+ Container supply-chain-week7-spark-client-1  Started
+ Container supply-chain-week7-spark-master-1  Waiting
+ Container supply-chain-week7-spark-worker-1  Waiting
+ Container supply-chain-week7-spark-client-1  Waiting
+ Container supply-chain-week7-dashboard-1  Waiting
+ Container supply-chain-week7-kafka-1  Waiting
+ Container supply-chain-week7-namenode-1  Waiting
+ Container supply-chain-week7-datanode-1  Waiting
+ Container supply-chain-week7-postgres-1  Waiting
+ Container supply-chain-week7-datanode-1  Healthy
+ Container supply-chain-week7-postgres-1  Healthy
+ Container supply-chain-week7-spark-worker-1  Healthy
+ Container supply-chain-week7-spark-master-1  Healthy
+ Container supply-chain-week7-kafka-1  Healthy
+ Container supply-chain-week7-dashboard-1  Healthy
+ Container supply-chain-week7-namenode-1  Healthy
+ Container supply-chain-week7-spark-client-1  Healthy
+Configured Capacity: 1081101176832 (1006.85 GB)
+Present Capacity: 997541904384 (929.03 GB)
+DFS Remaining: 997541879808 (929.03 GB)
+DFS Used: 24576 (24 KB)
+DFS Used%: 0.00%
+Replicated Blocks:
+	Under replicated blocks: 0
+	Blocks with corrupt replicas: 0
+	Missing blocks: 0
+	Missing blocks (with replication factor 1): 0
+	Low redundancy blocks with highest priority to recover: 0
+	Pending deletion blocks: 0
+Erasure Coded Block Groups:
+	Low redundancy block groups: 0
+	Block groups with corrupt internal blocks: 0
+	Missing block groups: 0
+	Low redundancy blocks with highest priority to recover: 0
+	Pending deletion blocks: 0
+
+-------------------------------------------------
+Live datanodes (1):
+
+Name: 172.22.0.6:9866 (supply-chain-week7-datanode-1.supply-chain-week7_pipeline)
+Hostname: 0728b4230364
+Decommission Status : Normal
+Configured Capacity: 1081101176832 (1006.85 GB)
+DFS Used: 24576 (24 KB)
+Non DFS Used: 28566917120 (26.61 GB)
+DFS Remaining: 997541879808 (929.03 GB)
+DFS Used%: 0.00%
+DFS Remaining%: 92.27%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 1
+Last contact: Fri Dec 04 15:11:33 UTC 2026
+Last Block Report: Fri Dec 04 15:10:09 UTC 2026
+Num of Blocks: 0
+
+
+ count
+-------
+     0
+(1 row)
+
+PASS: services healthy, HDFS queried, schema queried, Spark worker registered

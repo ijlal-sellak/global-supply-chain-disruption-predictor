@@ -1,0 +1,26 @@
+{
+  "command": [
+    ".venv/Scripts/python.exe",
+    "-m",
+    "ingestion.benchmark",
+    "--input",
+    "ingestion/data/processed/events.csv",
+    "--records",
+    "1000",
+    "--topic",
+    "supply_chain_week6_week7_transport",
+    "--bootstrap-servers",
+    "127.0.0.1:39092",
+    "--rate",
+    "0",
+    "--profile",
+    "throughput",
+    "--output",
+    "docs/week7/evidence/transport_1000.json",
+    "--run-id",
+    "week7-transport-1000"
+  ],
+  "started": "2026-12-04T20:38:06.122018+00:00",
+  "finished": "2026-12-04T20:38:12.350336+00:00",
+  "exit_code": 0
+}

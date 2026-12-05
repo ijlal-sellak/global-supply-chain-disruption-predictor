@@ -1,0 +1,66 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 486B 0.1s done
+#1 DONE 0.1s
+
+#2 [internal] load build definition from Dockerfile.spark
+#2 transferring dockerfile: 36B 0.1s
+#2 transferring dockerfile: 604B 0.1s done
+#2 DONE 0.2s
+
+#3 [internal] load metadata for docker.io/apache/spark:3.5.7-python3
+#3 DONE 0.2s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [1/5] FROM docker.io/apache/spark:3.5.7-python3@sha256:936ff39fd63e2bb5ed064f0fbe1518198473f1cdbfa2f863d087a9a8e58116ba
+#5 resolve docker.io/apache/spark:3.5.7-python3@sha256:936ff39fd63e2bb5ed064f0fbe1518198473f1cdbfa2f863d087a9a8e58116ba 0.1s done
+#5 DONE 0.1s
+
+#6 [2/5] RUN pip install --no-cache-dir psycopg2-binary==2.9.10 jsonschema==4.21.1 numpy==1.24.4
+#6 CACHED
+
+#7 [3/5] RUN pip install --no-cache-dir --timeout 120 --retries 3 pandas==2.0.3 pyarrow==14.0.2
+#7 28.04 Collecting pandas==2.0.3
+#7 28.52   Downloading pandas-2.0.3-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (12.4 MB)
+#7 493.3 Collecting pyarrow==14.0.2
+#7 494.2   Downloading pyarrow-14.0.2-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (38.2 MB)
+
+TIMEOUT: command exceeded configured duration
+#7 1161.9 Collecting pytz>=2020.1
+#7 1162.0   Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+#7 1163.5 Collecting python-dateutil>=2.8.2
+#7 1163.6   Downloading python_dateutil-3.0.0-py2.py3-none-any.whl (94 kB)
+#7 1163.9 Requirement already satisfied: numpy>=1.20.3; python_version < "3.10" in /usr/local/lib/python3.8/dist-packages (from pandas==2.0.3) (1.24.4)
+#7 1164.0 Collecting tzdata>=2022.1
+#7 1164.1   Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+#7 1166.2 Collecting six>=1.6
+#7 1166.3   Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+#7 1166.9 Installing collected packages: pytz, six, tzdata, python-dateutil, pandas, pyarrow
+#7 1198.4 Successfully installed pandas-2.0.3 pyarrow-14.0.2 python-dateutil-3.0.0 pytz-2026.6 six-1.17.0 tzdata-2026.6
+#7 DONE 1199.9s
+
+#8 [4/5] WORKDIR /workspace
+#8 DONE 0.3s
+
+#9 [5/5] RUN PYTHONPATH=/opt/spark/python:/opt/spark/python/lib/py4j-0.10.9.7-src.zip python3 -c "from pyspark.ml.functions import vector_to_array; from pyspark.ml.classification import LogisticRegression, RandomForestClassifier, GBTClassifier; import psycopg2, jsonschema; print('Spark ML imports PASS')"
+#9 5.188 Spark ML imports PASS
+#9 DONE 5.7s
+
+#10 exporting to image
+#10 exporting layers
+#10 exporting layers 15.7s done
+#10 exporting manifest sha256:0072621cc31bb95e67ac0691d493a3026f91a43edf9c39767d1ce5cf5e01ff22 0.1s done
+#10 exporting config sha256:c09abfc0ddcd18b0094de83ccea21c4888de9b0d1a979d4506665bf2198bfddc 0.0s done
+#10 exporting attestation manifest sha256:a098cbd47e84ff9fc7137ceb7160a58a130f1365b283e4fa0a67d42deff6d99d 0.1s done
+#10 exporting manifest list sha256:932d89bc641e7126abbd299e61737cfb7df8eddf53f5bb50321f9a42371652a8
+#10 exporting manifest list sha256:932d89bc641e7126abbd299e61737cfb7df8eddf53f5bb50321f9a42371652a8 0.1s done
+#10 naming to docker.io/library/supply-chain-week7-spark:3.5.7 0.0s done
+#10 unpacking to docker.io/library/supply-chain-week7-spark:3.5.7
+#10 unpacking to docker.io/library/supply-chain-week7-spark:3.5.7 5.5s done
+#10 DONE 21.7s
+
+#11 resolving provenance for metadata file
+#11 DONE 0.2s
+ spark-master  Built

@@ -1,0 +1,53 @@
+{
+  "status": "passed",
+  "checked_at": "2026-12-05T11:19:05.160360+00:00",
+  "total": 1120,
+  "risk": 446,
+  "countries": 22,
+  "models": [
+    "week7-full-20261204"
+  ],
+  "api_matches_postgres": true,
+  "served_html_identical_to_attachment": true,
+  "frontend_sha256": "ea6eaba152224fd5452eb20ff08fe3e4b1cc8253820a96cb8df71e85f87fed45",
+  "services": [
+    {
+      "service": "dashboard",
+      "health": "healthy"
+    },
+    {
+      "service": "datanode",
+      "health": "healthy"
+    },
+    {
+      "service": "kafka",
+      "health": "healthy"
+    },
+    {
+      "service": "namenode",
+      "health": "healthy"
+    },
+    {
+      "service": "postgres",
+      "health": "healthy"
+    },
+    {
+      "service": "spark-client",
+      "health": "healthy"
+    },
+    {
+      "service": "spark-master",
+      "health": "healthy"
+    },
+    {
+      "service": "spark-worker",
+      "health": "healthy"
+    }
+  ],
+  "spark_applications": [
+    {
+      "id": "app-20261205104115-0000",
+      "state": "RUNNING"
+    }
+  ]
+}
