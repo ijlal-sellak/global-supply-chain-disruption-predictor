@@ -1,0 +1,108 @@
+{
+  "run_id": "week7-transport-10",
+  "timestamp": "2026-12-04T20:38:03.287369+00:00",
+  "profile": "reliability",
+  "volume": 10,
+  "topic": "supply_chain_week6_week7_transport",
+  "broker": "127.0.0.1:39092",
+  "status": "passed",
+  "submitted": 10,
+  "acknowledged": 10,
+  "consumed": 10,
+  "rejected": 0,
+  "duplicates": 0,
+  "missing": 0,
+  "unexpected": 0,
+  "schema_errors": 0,
+  "offset_errors": 0,
+  "offsets_start": 0,
+  "offsets_end": 10,
+  "duration_seconds": 2.030999999959022,
+  "throughput_per_second": 4.9236829149196275,
+  "producer_throughput": 5.614823133200497,
+  "ack_latency": {
+    "count": 10,
+    "mean_ms": 1776.5,
+    "p50_ms": 1781.0,
+    "p95_ms": 1781.0,
+    "p99_ms": 1781.0
+  },
+  "end_to_end_latency": {
+    "count": 10,
+    "mean_ms": 1843.85118,
+    "p50_ms": 1844.03535,
+    "p95_ms": 1845.96145,
+    "p99_ms": 1845.99205
+  },
+  "error_rate": 0.0,
+  "delivery_rate": 1.0,
+  "enqueue_retries": 0,
+  "network_retries_sampled": 0,
+  "lag_peak": 0,
+  "lag_final": 0,
+  "lag_samples": [
+    {
+      "seconds": 0.46899999992456287,
+      "lag": 0
+    },
+    {
+      "seconds": 0.7339999999385327,
+      "lag": 0
+    },
+    {
+      "seconds": 1.0,
+      "lag": 0
+    },
+    {
+      "seconds": 1.265999999945052,
+      "lag": 0
+    },
+    {
+      "seconds": 1.5309999999590218,
+      "lag": 0
+    },
+    {
+      "seconds": 1.875,
+      "lag": 0
+    }
+  ],
+  "cpu_process_mean_percent": 0.7166666666666667,
+  "rss_process_peak_mb": 37.34375,
+  "consumer_errors": [],
+  "validation_errors": [],
+  "producer": {
+    "read": 10,
+    "validated": 10,
+    "rejected": 0,
+    "enqueued": 10,
+    "confirmed": 10,
+    "delivery_errors": 0,
+    "enqueue_errors": 0,
+    "retries": 0,
+    "pending": 0,
+    "interrupted": false,
+    "dry_run": false,
+    "topic": "supply_chain_week6_week7_transport",
+    "run_id": "week7-transport-10",
+    "profile": "reliability",
+    "kafka_errors": 0,
+    "network_retries": 0,
+    "broker_connects": 1,
+    "broker_disconnects": 0,
+    "duration_seconds": 1.7809999999590218,
+    "confirmed_per_second": 5.614823133200497,
+    "requested_rate": 0.0,
+    "fatal_error": null,
+    "ack_latency": {
+      "count": 10,
+      "mean_ms": 1776.5,
+      "p50_ms": 1781.0,
+      "p95_ms": 1781.0,
+      "p99_ms": 1781.0
+    },
+    "dlq_confirmed": 0,
+    "dlq_errors": 0,
+    "dlq_durable_fallback": false,
+    "status": "completed"
+  }
+}

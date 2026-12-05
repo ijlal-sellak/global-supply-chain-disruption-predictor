@@ -1,0 +1,168 @@
+{
+  "status": "passed",
+  "run_id": "week7-final-20261204",
+  "source_paths": [
+    "hdfs://namenode:9000/week7/week7-final-20261204/silver/batch_0",
+    "hdfs://namenode:9000/week7/week7-final-20261204/silver/batch_1",
+    "hdfs://namenode:9000/week7/week7-final-20261204/silver/batch_2"
+  ],
+  "rows": 1110,
+  "ids_match": true,
+  "bronze_messages": 1122,
+  "quarantine_rows": 12,
+  "kafka_coordinates_unique": true,
+  "queries": {
+    "total": {
+      "sql": "SELECT COUNT(*) AS orders FROM events",
+      "rows": [
+        {
+          "orders": 1110
+        }
+      ]
+    },
+    "regions": {
+      "sql": "SELECT destination_region, COUNT(*) AS orders, AVG(late_delivery_risk) AS historical_late_rate FROM events GROUP BY destination_region ORDER BY orders DESC",
+      "rows": [
+        {
+          "destination_region": "Central America",
+          "orders": 584,
+          "historical_late_rate": 0.5325342465753424
+        },
+        {
+          "destination_region": "South America",
+          "orders": 328,
+          "historical_late_rate": 0.5152439024390244
+        },
+        {
+          "destination_region": "Caribbean",
+          "orders": 198,
+          "historical_late_rate": 0.494949494949495
+        }
+      ]
+    },
+    "modes": {
+      "sql": "SELECT shipping_mode, COUNT(*) AS orders, AVG(delay_days) AS mean_delay_days FROM events GROUP BY shipping_mode",
+      "rows": [
+        {
+          "shipping_mode": "Standard Class",
+          "orders": 670,
+          "mean_delay_days": -0.11044776119402985
+        },
+        {
+          "shipping_mode": "First Class",
+          "orders": 155,
+          "mean_delay_days": 1.0
+        },
+        {
+          "shipping_mode": "Second Class",
+          "orders": 225,
+          "mean_delay_days": 1.8311111111111111
+        },
+        {
+          "shipping_mode": "Same Day",
+          "orders": 60,
+          "mean_delay_days": 0.43333333333333335
+        }
+      ]
+    },
+    "daily": {
+      "sql": "SELECT to_date(event_time) AS day, COUNT(*) AS orders FROM events GROUP BY to_date(event_time) ORDER BY day",
+      "rows": [
+        {
+          "day": "2015-01-03",
+          "orders": 20
+        },
+        {
+          "day": "2015-01-04",
+          "orders": 27
+        },
+        {
+          "day": "2015-01-05",
+          "orders": 41
+        },
+        {
+          "day": "2015-01-06",
+          "orders": 56
+        },
+        {
+          "day": "2015-01-07",
+          "orders": 54
+        },
+        {
+          "day": "2015-01-08",
+          "orders": 47
+        },
+        {
+          "day": "2015-01-09",
+          "orders": 68
+        },
+        {
+          "day": "2015-01-10",
+          "orders": 61
+        },
+        {
+          "day": "2015-01-11",
+          "orders": 55
+        },
+        {
+          "day": "2015-01-12",
+          "orders": 64
+        },
+        {
+          "day": "2015-01-13",
+          "orders": 59
+        },
+        {
+          "day": "2015-01-14",
+          "orders": 61
+        },
+        {
+          "day": "2015-01-15",
+          "orders": 54
+        },
+        {
+          "day": "2015-01-16",
+          "orders": 61
+        },
+        {
+          "day": "2015-01-17",
+          "orders": 64
+        },
+        {
+          "day": "2015-01-18",
+          "orders": 53
+        },
+        {
+          "day": "2015-01-19",
+          "orders": 58
+        },
+        {
+          "day": "2015-01-20",
+          "orders": 51
+        },
+        {
+          "day": "2015-01-21",
+          "orders": 54
+        },
+        {
+          "day": "2015-01-22",
+          "orders": 55
+        },
+        {
+          "day": "2015-01-23",
+          "orders": 47
+        }
+      ]
+    },
+    "delays": {
+      "sql": "SELECT MIN(delay_days) AS minimum, MAX(delay_days) AS maximum, AVG(delay_days) AS mean FROM events",
+      "rows": [
+        {
+          "minimum": -2.0,
+          "maximum": 4.0,
+          "mean": 0.46756756756756757
+        }
+      ]
+    }
+  }
+}

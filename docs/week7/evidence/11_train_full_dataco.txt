@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/workspace/integration/train_models.py", line 11, in <module>
+    from ml.evaluate_models import evaluate
+  File "/workspace/ml/evaluate_models.py", line 4, in <module>
+    from pyspark.ml.functions import vector_to_array
+  File "<frozen zipimport>", line 259, in load_module
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/ml/functions.py", line 21, in <module>
+ModuleNotFoundError: No module named 'pandas'
+26/12/04 20:12:34 INFO ShutdownHookManager: Shutdown hook called
+26/12/04 20:12:34 INFO ShutdownHookManager: Deleting directory /tmp/spark-60981157-bdc9-4c04-8708-a4495404eaa8
+Training failed; existing model outputs preserved
+Au caractère C:\Users\sdour\Documents\global-supply-chain-week7-final\scripts\train_models.ps1:6 : 28
++ ... DE -ne 0) { throw 'Training failed; existing model outputs preserved' ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Training failed...tputs preserved:String) [], RuntimeException
+    + FullyQualifiedErrorId : Training failed; existing model outputs preserved

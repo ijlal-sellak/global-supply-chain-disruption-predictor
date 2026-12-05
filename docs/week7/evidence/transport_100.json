@@ -1,0 +1,96 @@
+{
+  "run_id": "week7-transport-100",
+  "timestamp": "2026-12-04T20:38:05.760233+00:00",
+  "profile": "reliability",
+  "volume": 100,
+  "topic": "supply_chain_week6_week7_transport",
+  "broker": "127.0.0.1:39092",
+  "status": "passed",
+  "submitted": 100,
+  "acknowledged": 100,
+  "consumed": 100,
+  "rejected": 0,
+  "duplicates": 0,
+  "missing": 0,
+  "unexpected": 0,
+  "schema_errors": 0,
+  "offset_errors": 0,
+  "offsets_start": 10,
+  "offsets_end": 110,
+  "duration_seconds": 0.859000000054948,
+  "throughput_per_second": 116.41443538254163,
+  "producer_throughput": 149.0312965782788,
+  "ack_latency": {
+    "count": 100,
+    "mean_ms": 610.63,
+    "p50_ms": 609.0,
+    "p95_ms": 625.0,
+    "p99_ms": 640.0
+  },
+  "end_to_end_latency": {
+    "count": 100,
+    "mean_ms": 627.787688,
+    "p50_ms": 626.84565,
+    "p95_ms": 636.84253,
+    "p99_ms": 640.831097
+  },
+  "error_rate": 0.0,
+  "delivery_rate": 1.0,
+  "enqueue_retries": 0,
+  "network_retries_sampled": 0,
+  "lag_peak": 39,
+  "lag_final": 0,
+  "lag_samples": [
+    {
+      "seconds": 0.125,
+      "lag": 0
+    },
+    {
+      "seconds": 0.39000000001396984,
+      "lag": 0
+    },
+    {
+      "seconds": 0.6709999999729916,
+      "lag": 39
+    }
+  ],
+  "cpu_process_mean_percent": 1.9666666666666668,
+  "rss_process_peak_mb": 37.70703125,
+  "consumer_errors": [],
+  "validation_errors": [],
+  "producer": {
+    "read": 100,
+    "validated": 100,
+    "rejected": 0,
+    "enqueued": 100,
+    "confirmed": 100,
+    "delivery_errors": 0,
+    "enqueue_errors": 0,
+    "retries": 0,
+    "pending": 0,
+    "interrupted": false,
+    "dry_run": false,
+    "topic": "supply_chain_week6_week7_transport",
+    "run_id": "week7-transport-100",
+    "profile": "reliability",
+    "kafka_errors": 0,
+    "network_retries": 0,
+    "broker_connects": 1,
+    "broker_disconnects": 0,
+    "duration_seconds": 0.6709999999729916,
+    "confirmed_per_second": 149.0312965782788,
+    "requested_rate": 0.0,
+    "fatal_error": null,
+    "ack_latency": {
+      "count": 100,
+      "mean_ms": 610.63,
+      "p50_ms": 609.0,
+      "p95_ms": 625.0,
+      "p99_ms": 640.0
+    },
+    "dlq_confirmed": 0,
+    "dlq_errors": 0,
+    "dlq_durable_fallback": false,
+    "status": "completed"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "command": [
+    "docker",
+    "--context",
+    "desktop-linux",
+    "compose",
+    "--env-file",
+    ".env.week7",
+    "-f",
+    "infra/week7/compose.yml",
+    "exec",
+    "-T",
+    "spark-client",
+    "/opt/spark/bin/spark-submit",
+    "--driver-memory",
+    "512m",
+    "--conf",
+    "spark.jars.ivySettings=/workspace/infra/week7/ivysettings.xml",
+    "--packages",
+    "org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.7",
+    "integration/check_runtime.py"
+  ],
+  "started": "2026-12-04T21:55:53.077036+00:00",
+  "finished": "2026-12-04T22:03:11.604973+00:00",
+  "exit_code": 0
+}

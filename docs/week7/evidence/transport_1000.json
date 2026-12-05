@@ -1,0 +1,132 @@
+{
+  "run_id": "week7-transport-1000",
+  "timestamp": "2026-12-04T20:38:12.285814+00:00",
+  "profile": "throughput",
+  "volume": 1000,
+  "topic": "supply_chain_week6_week7_transport",
+  "broker": "127.0.0.1:39092",
+  "status": "passed",
+  "submitted": 1000,
+  "acknowledged": 1000,
+  "consumed": 1000,
+  "rejected": 0,
+  "duplicates": 0,
+  "missing": 0,
+  "unexpected": 0,
+  "schema_errors": 0,
+  "offset_errors": 0,
+  "offsets_start": 110,
+  "offsets_end": 1110,
+  "duration_seconds": 4.469000000040978,
+  "throughput_per_second": 223.76370552491173,
+  "producer_throughput": 263.3658151157766,
+  "ack_latency": {
+    "count": 1000,
+    "mean_ms": 3067.269,
+    "p50_ms": 3047.0,
+    "p95_ms": 3593.0,
+    "p99_ms": 3640.16
+  },
+  "end_to_end_latency": {
+    "count": 1000,
+    "mean_ms": 3333.3613445,
+    "p50_ms": 3310.2832,
+    "p95_ms": 3657.2,
+    "p99_ms": 3687.8272660000002
+  },
+  "error_rate": 0.0,
+  "delivery_rate": 1.0,
+  "enqueue_retries": 0,
+  "network_retries_sampled": 0,
+  "lag_peak": 483,
+  "lag_final": 0,
+  "lag_samples": [
+    {
+      "seconds": 0.7660000000614673,
+      "lag": 0
+    },
+    {
+      "seconds": 1.047000000020489,
+      "lag": 0
+    },
+    {
+      "seconds": 1.6410000000614673,
+      "lag": 0
+    },
+    {
+      "seconds": 1.9540000000270084,
+      "lag": 0
+    },
+    {
+      "seconds": 2.23499999998603,
+      "lag": 0
+    },
+    {
+      "seconds": 2.5160000000614673,
+      "lag": 0
+    },
+    {
+      "seconds": 2.844000000040978,
+      "lag": 0
+    },
+    {
+      "seconds": 3.1410000000614673,
+      "lag": 0
+    },
+    {
+      "seconds": 3.422000000020489,
+      "lag": 0
+    },
+    {
+      "seconds": 3.7040000000270084,
+      "lag": 201
+    },
+    {
+      "seconds": 4.032000000006519,
+      "lag": 483
+    },
+    {
+      "seconds": 4.297000000020489,
+      "lag": 23
+    }
+  ],
+  "cpu_process_mean_percent": 81.35833333333333,
+  "rss_process_peak_mb": 39.9375,
+  "consumer_errors": [],
+  "validation_errors": [],
+  "producer": {
+    "read": 1000,
+    "validated": 1000,
+    "rejected": 0,
+    "enqueued": 1000,
+    "confirmed": 1000,
+    "delivery_errors": 0,
+    "enqueue_errors": 0,
+    "retries": 0,
+    "pending": 0,
+    "interrupted": false,
+    "dry_run": false,
+    "topic": "supply_chain_week6_week7_transport",
+    "run_id": "week7-transport-1000",
+    "profile": "throughput",
+    "kafka_errors": 0,
+    "network_retries": 0,
+    "broker_connects": 1,
+    "broker_disconnects": 0,
+    "duration_seconds": 3.797000000020489,
+    "confirmed_per_second": 263.3658151157766,
+    "requested_rate": 0.0,
+    "fatal_error": null,
+    "ack_latency": {
+      "count": 1000,
+      "mean_ms": 3067.269,
+      "p50_ms": 3047.0,
+      "p95_ms": 3593.0,
+      "p99_ms": 3640.16
+    },
+    "dlq_confirmed": 0,
+    "dlq_errors": 0,
+    "dlq_durable_fallback": false,
+    "status": "completed"
+  }
+}

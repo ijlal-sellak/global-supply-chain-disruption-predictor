@@ -1,0 +1,47 @@
+26/12/04 21:33:13 INFO SparkContext: Running Spark version 3.5.7
+26/12/04 21:33:13 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/04 21:33:13 INFO SparkContext: Java version 11.0.27
+26/12/04 21:33:13 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/04 21:33:14 INFO ResourceUtils: ==============================================================
+26/12/04 21:33:14 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/04 21:33:14 INFO ResourceUtils: ==============================================================
+26/12/04 21:33:14 INFO SparkContext: Submitted application: Week7-Complete-ML-Pipelines
+26/12/04 21:33:14 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memory -> name: memory, amount: 768, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/04 21:33:14 INFO ResourceProfile: Limiting resource is cpu
+26/12/04 21:33:14 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/04 21:33:15 INFO SecurityManager: Changing view acls to: root
+26/12/04 21:33:15 INFO SecurityManager: Changing modify acls to: root
+26/12/04 21:33:15 INFO SecurityManager: Changing view acls groups to:
+26/12/04 21:33:15 INFO SecurityManager: Changing modify acls groups to:
+26/12/04 21:33:15 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY
+26/12/04 21:33:15 INFO Utils: Successfully started service 'sparkDriver' on port 41273.
+26/12/04 21:33:16 INFO SparkEnv: Registering MapOutputTracker
+26/12/04 21:33:16 INFO SparkEnv: Registering BlockManagerMaster
+26/12/04 21:33:16 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/04 21:33:16 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/04 21:33:16 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/04 21:33:16 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-ef66aa0f-97a6-4c9f-991d-6b3a23e71bf6
+26/12/04 21:33:16 INFO MemoryStore: MemoryStore started with capacity 280.8 MiB
+26/12/04 21:33:16 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/04 21:33:17 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/04 21:33:18 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/04 21:33:19 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
+26/12/04 21:33:19 INFO TransportClientFactory: Successfully created connection to spark-master/172.22.0.4:7077 after 92 ms (0 ms spent in bootstraps)
+26/12/04 21:33:19 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261204213319-0000
+26/12/04 21:33:20 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261204213319-0000/0 on worker-20261204213133-172.22.0.8-36375 (172.22.0.8:36375) with 1 core(s)
+26/12/04 21:33:20 INFO StandaloneSchedulerBackend: Granted executor ID app-20261204213319-0000/0 on hostPort 172.22.0.8:36375 with 1 core(s), 768.0 MiB RAM
+26/12/04 21:33:20 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 46741.
+26/12/04 21:33:20 INFO NettyBlockTransferService: Server created on spark-client 0.0.0.0:46741
+26/12/04 21:33:20 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/04 21:33:20 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, spark-client, 46741, None)
+26/12/04 21:33:20 INFO BlockManagerMasterEndpoint: Registering block manager spark-client:46741 with 280.8 MiB RAM, BlockManagerId(driver, spark-client, 46741, None)
+26/12/04 21:33:20 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, spark-client, 46741, None)
+26/12/04 21:33:20 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, spark-client, 46741, None)
+26/12/04 21:33:20 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261204213319-0000/0 is now RUNNING
+26/12/04 21:33:21 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+26/12/04 21:37:16 WARN InstanceBuilder: Failed to load implementation from:dev.ludovic.netlib.blas.JNIBLAS
+{"stage": "validation", "model": "logistic_regression", "training_seconds": 38.933378669000376, "accuracy": 0.6894384755726738, "precision_late": 0.8394010569583089, "recall_late": 0.5318080357142857, "f1_late": 0.6511045319972671, "weighted_f1": 0.6825418665458655, "tn": 3943, "fp": 547, "fn": 2517, "tp": 2859, "roc_auc": 0.7272227594058225, "pr_auc": 0.7931314973617686}
+{"stage": "validation", "model": "random_forest", "training_seconds": 18.131166873998154, "accuracy": 0.6884248935738901, "precision_late": 0.7974160206718346, "recall_late": 0.5740327380952381, "f1_late": 0.6675319056889466, "weighted_f1": 0.6854242412989784, "tn": 3706, "fp": 784, "fn": 2290, "tp": 3086, "roc_auc": 0.7257590859979848, "pr_auc": 0.7960794024352257}
+{"stage": "validation", "model": "gbt", "training_seconds": 107.1120534110014, "accuracy": 0.6905534157713359, "precision_late": 0.843334318652084, "recall_late": 0.5306919642857143, "f1_late": 0.6514442287932413, "weighted_f1": 0.683450106772216, "tn": 3960, "fp": 530, "fn": 2523, "tp": 2853, "roc_auc": 0.7272666524154204, "pr_auc": 0.8092332582396305}
+{"status": "passed", "selected": "random_forest", "split": {"train": 46065, "validation": 9866, "test": 9821}, "output": "tmp/week7/models/week7-full-20261204"}
+MODEL_MANIFEST=tmp/week7/models/week7-full-20261204/manifest.json

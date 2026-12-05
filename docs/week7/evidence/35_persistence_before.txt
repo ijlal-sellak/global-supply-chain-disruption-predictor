@@ -1,0 +1,1 @@
+PASS persistence snapshot recorded

@@ -1,0 +1,215 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 486B 0.1s done
+#1 DONE 0.1s
+
+#2 [internal] load build definition from Dockerfile.spark
+#2 transferring dockerfile: 547B 0.1s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/apache/spark:3.5.7-python3
+#3 DONE 0.2s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/apache/spark:3.5.7-python3@sha256:936ff39fd63e2bb5ed064f0fbe1518198473f1cdbfa2f863d087a9a8e58116ba
+#5 resolve docker.io/apache/spark:3.5.7-python3@sha256:936ff39fd63e2bb5ed064f0fbe1518198473f1cdbfa2f863d087a9a8e58116ba 0.1s done
+#5 CACHED
+
+#6 [2/4] RUN pip install --no-cache-dir psycopg2-binary==2.9.10 jsonschema==4.21.1 numpy==1.24.4 pandas==2.0.3 pyarrow==14.0.2
+#6 11.90 Collecting psycopg2-binary==2.9.10
+#6 20.68   Downloading psycopg2_binary-2.9.10-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.0 MB)
+#6 39.42 Collecting jsonschema==4.21.1
+#6 39.48   Downloading jsonschema-4.21.1-py3-none-any.whl (85 kB)
+#6 43.50 Collecting numpy==1.24.4
+#6 43.59   Downloading numpy-1.24.4-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (17.3 MB)
+#6 102.3 ERROR: Exception:
+#6 102.3 Traceback (most recent call last):
+#6 102.3   File "/usr/share/python-wheels/urllib3-1.25.8-py2.py3-none-any.whl/urllib3/response.py", line 425, in _error_catcher
+#6 102.3     yield
+#6 102.3   File "/usr/share/python-wheels/urllib3-1.25.8-py2.py3-none-any.whl/urllib3/response.py", line 507, in read
+#6 102.3     data = self._fp.read(amt) if not fp_closed else b""
+#6 102.3   File "/usr/lib/python3.8/http/client.py", line 459, in read
+#6 102.3     n = self.readinto(b)
+#6 102.3   File "/usr/lib/python3.8/http/client.py", line 503, in readinto
+#6 102.3     n = self.fp.readinto(b)
+#6 102.3   File "/usr/lib/python3.8/socket.py", line 669, in readinto
+#6 102.3     return self._sock.recv_into(b)
+#6 102.3   File "/usr/lib/python3.8/ssl.py", line 1270, in recv_into
+#6 102.3     return self.read(nbytes, buffer)
+#6 102.3   File "/usr/lib/python3.8/ssl.py", line 1128, in read
+#6 102.3     return self._sslobj.read(len, buffer)
+#6 102.3 socket.timeout: The read operation timed out
+#6 102.3
+#6 102.3 During handling of the above exception, another exception occurred:
+#6 102.3
+#6 102.3 Traceback (most recent call last):
+#6 102.3   File "/usr/lib/python3/dist-packages/pip/_internal/cli/base_command.py", line 186, in _main
+#6 102.3     status = self.run(options, args)
+#6 102.3   File "/usr/lib/python3/dist-packages/pip/_internal/commands/install.py", line 357, in run
+#6 102.3     resolver.resolve(requirement_set)
+#6 102.3   File "/usr/lib/python3/dist-packages/pip/_internal/legacy_resolve.py", line 177, in resolve
+#6 102.3     discovered_reqs.extend(self._resolve_one(requirement_set, req))
+#6 102.3   File "/usr/lib/python3/dist-packages/pip/_internal/legacy_resolve.py", line 333, in _resolve_one
+#6 102.3     abstract_dist = self._get_abstract_dist_for(req_to_install)
+#6 102.3   File "/usr/lib/python3/dist-packages/pip/_internal/legacy_resolve.py", line 282, in _get_abstract_dist_for
+#6 102.3     abstract_dist = self.preparer.prepare_linked_requirement(req)
+#6 102.3   File "/usr/lib/python3/dist-packages/pip/_internal/operations/prepare.py", line 480, in prepare_linked_requirement
+#6 102.3     local_path = unpack_url(
+#6 102.3   File "/usr/lib/python3/dist-packages/pip/_internal/operations/prepare.py", line 282, in unpack_url
+#6 102.3     return unpack_http_url(
+#6 102.3   File "/usr/lib/python3/dist-packages/pip/_internal/operations/prepare.py", line 158, in unpack_http_url
+#6 102.3     from_path, content_type = _download_http_url(
+#6 102.3   File "/usr/lib/python3/dist-packages/pip/_internal/operations/prepare.py", line 303, in _download_http_url
+#6 102.3     for chunk in download.chunks:
+#6 102.3   File "/usr/lib/python3/dist-packages/pip/_internal/utils/ui.py", line 160, in iter
+#6 102.3     for x in it:
+#6 102.3   File "/usr/lib/python3/dist-packages/pip/_internal/network/utils.py", line 15, in response_chunks
+#6 102.3     for chunk in response.raw.stream(
+#6 102.3   File "/usr/share/python-wheels/urllib3-1.25.8-py2.py3-none-any.whl/urllib3/response.py", line 564, in stream
+#6 102.3     data = self.read(amt=amt, decode_content=decode_content)
+#6 102.3   File "/usr/share/python-wheels/urllib3-1.25.8-py2.py3-none-any.whl/urllib3/response.py", line 529, in read
+#6 102.3     raise IncompleteRead(self._fp_bytes_read, self.length_remaining)
+#6 102.3   File "/usr/lib/python3.8/contextlib.py", line 131, in __exit__
+#6 102.3     self.gen.throw(type, value, traceback)
+#6 102.3   File "/usr/share/python-wheels/urllib3-1.25.8-py2.py3-none-any.whl/urllib3/response.py", line 430, in _error_catcher
+#6 102.3     raise ReadTimeoutError(self._pool, None, "Read timed out.")
+#6 102.3 urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='files.pythonhosted.org', port=443): Read timed out.
+#6 ERROR: process "/bin/sh -c pip install --no-cache-dir psycopg2-binary==2.9.10 jsonschema==4.21.1 numpy==1.24.4 pandas==2.0.3 pyarrow==14.0.2" did not complete successfully: exit code: 2
+------
+ > [2/4] RUN pip install --no-cache-dir psycopg2-binary==2.9.10 jsonschema==4.21.1 numpy==1.24.4 pandas==2.0.3 pyarrow==14.0.2:
+102.3     for chunk in response.raw.stream(
+102.3   File "/usr/share/python-wheels/urllib3-1.25.8-py2.py3-none-any.whl/urllib3/response.py", line 564, in stream
+102.3     data = self.read(amt=amt, decode_content=decode_content)
+102.3   File "/usr/share/python-wheels/urllib3-1.25.8-py2.py3-none-any.whl/urllib3/response.py", line 529, in read
+102.3     raise IncompleteRead(self._fp_bytes_read, self.length_remaining)
+102.3   File "/usr/lib/python3.8/contextlib.py", line 131, in __exit__
+102.3     self.gen.throw(type, value, traceback)
+102.3   File "/usr/share/python-wheels/urllib3-1.25.8-py2.py3-none-any.whl/urllib3/response.py", line 430, in _error_catcher
+102.3     raise ReadTimeoutError(self._pool, None, "Read timed out.")
+102.3 urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='files.pythonhosted.org', port=443): Read timed out.
+------
+2026/12/04 20:16:00 http2: server: error reading preface from client //./pipe/dockerDesktopLinuxEngine: file has already been closed
+
+Dockerfile.spark:3
+
+--------------------
+
+   1 |     FROM apache/spark:3.5.7-python3
+
+   2 |     USER root
+
+   3 | >>> RUN pip install --no-cache-dir psycopg2-binary==2.9.10 jsonschema==4.21.1 numpy==1.24.4 pandas==2.0.3 pyarrow==14.0.2
+
+   4 |     WORKDIR /workspace
+
+   5 |     ENV PYTHONPATH=/workspace
+
+--------------------
+
+failed to solve: process "/bin/sh -c pip install --no-cache-dir psycopg2-binary==2.9.10 jsonschema==4.21.1 numpy==1.24.4 pandas==2.0.3 pyarrow==14.0.2" did not complete successfully: exit code: 2
+
+122  /usr/local/bin/dockerd --config-file /run/config/docker/daemon.json --containerd /run/containerd/containerd.sock --pidfile /run/desktop/docker.pid --swarm-default-advertise-addr=192.168.65.3 --host-gateway-ip 192.168.65.254
+
+github.com/moby/buildkit/executor/runcexecutor.exitError
+
+	/root/build-deb/engine/vendor/github.com/moby/buildkit/executor/runcexecutor/executor.go:391
+
+github.com/moby/buildkit/executor/runcexecutor.(*runcExecutor).Run
+
+	/root/build-deb/engine/vendor/github.com/moby/buildkit/executor/runcexecutor/executor.go:339
+
+github.com/moby/buildkit/solver/llbsolver/ops.(*ExecOp).Exec
+
+	/root/build-deb/engine/vendor/github.com/moby/buildkit/solver/llbsolver/ops/exec.go:492
+
+github.com/moby/buildkit/solver.(*sharedOp).Exec.func2
+
+	/root/build-deb/engine/vendor/github.com/moby/buildkit/solver/jobs.go:1120
+
+github.com/moby/buildkit/util/flightcontrol.(*call[...]).run
+
+	/root/build-deb/engine/vendor/github.com/moby/buildkit/util/flightcontrol/flightcontrol.go:122
+
+sync.(*Once).doSlow
+
+	/usr/local/go/src/sync/once.go:78
+
+sync.(*Once).Do
+
+	/usr/local/go/src/sync/once.go:69
+
+runtime.goexit
+
+	/usr/local/go/src/runtime/asm_amd64.s:1700
+
+
+
+4356 v0.25.0-desktop.1 C:\Program Files\Docker\cli-plugins\docker-buildx.exe bake --file - --progress rawjson --metadata-file C:\Users\sdour\AppData\Local\Temp\compose-build-metadataFile-607041359.json --allow fs.read=C:\Users\sdour\Documents\global-supply-chain-week7-final\infra\week7
+
+google.golang.org/grpc.(*ClientConn).Invoke
+
+	google.golang.org/grpc@v1.72.2/call.go:35
+
+github.com/moby/buildkit/api/services/control.(*controlClient).Solve
+
+	github.com/moby/buildkit@v0.23.0/api/services/control/control_grpc.pb.go:88
+
+github.com/moby/buildkit/client.(*Client).solve.func2
+
+	github.com/moby/buildkit@v0.23.0/client/solve.go:268
+
+golang.org/x/sync/errgroup.(*Group).add.func1
+
+	golang.org/x/sync@v0.14.0/errgroup/errgroup.go:130
+
+runtime.goexit
+
+	runtime/asm_amd64.s:1700
+
+
+
+122  /usr/local/bin/dockerd --config-file /run/config/docker/daemon.json --containerd /run/containerd/containerd.sock --pidfile /run/desktop/docker.pid --swarm-default-advertise-addr=192.168.65.3 --host-gateway-ip 192.168.65.254
+
+github.com/moby/buildkit/solver.(*edge).execOp
+
+	/root/build-deb/engine/vendor/github.com/moby/buildkit/solver/edge.go:963
+
+github.com/moby/buildkit/solver/internal/pipe.NewWithFunction[...].func2
+
+	/root/build-deb/engine/vendor/github.com/moby/buildkit/solver/internal/pipe/pipe.go:78
+
+runtime.goexit
+
+	/usr/local/go/src/runtime/asm_amd64.s:1700
+
+
+
+4356 v0.25.0-desktop.1 C:\Program Files\Docker\cli-plugins\docker-buildx.exe bake --file - --progress rawjson --metadata-file C:\Users\sdour\AppData\Local\Temp\compose-build-metadataFile-607041359.json --allow fs.read=C:\Users\sdour\Documents\global-supply-chain-week7-final\infra\week7
+
+github.com/moby/buildkit/client.(*Client).solve.func2
+
+	github.com/moby/buildkit@v0.23.0/client/solve.go:285
+
+golang.org/x/sync/errgroup.(*Group).add.func1
+
+	golang.org/x/sync@v0.14.0/errgroup/errgroup.go:130
+
+
+
+122  /usr/local/bin/dockerd --config-file /run/config/docker/daemon.json --containerd /run/containerd/containerd.sock --pidfile /run/desktop/docker.pid --swarm-default-advertise-addr=192.168.65.3 --host-gateway-ip 192.168.65.254
+
+github.com/moby/buildkit/solver/llbsolver/ops.(*ExecOp).Exec
+
+	/root/build-deb/engine/vendor/github.com/moby/buildkit/solver/llbsolver/ops/exec.go:513
+
+github.com/moby/buildkit/solver.(*sharedOp).Exec.func2
+
+	/root/build-deb/engine/vendor/github.com/moby/buildkit/solver/jobs.go:1120
+
+
+
+
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/hoqwfztz9hubmb83ryt07x5ya

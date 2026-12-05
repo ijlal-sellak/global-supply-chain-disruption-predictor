@@ -1,0 +1,13 @@
+{
+  "command": [
+    "powershell",
+    "-NoProfile",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-File",
+    "scripts/start_all.ps1"
+  ],
+  "started": "2026-12-04T22:33:58.638006+00:00",
+  "finished": "2026-12-04T22:36:06.318043+00:00",
+  "exit_code": 0
+}

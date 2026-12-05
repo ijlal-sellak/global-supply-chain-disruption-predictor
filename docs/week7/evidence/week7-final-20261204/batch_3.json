@@ -1,0 +1,18 @@
+{
+  "run_id": "week7-final-20261204",
+  "batch_id": 3,
+  "received": 12,
+  "accepted": 0,
+  "rejected": 12,
+  "duplicates": 10,
+  "invalid": 2,
+  "duration_seconds": 18.279140904000087,
+  "hdfs_root": "hdfs://namenode:9000/week7/week7-final-20261204",
+  "offsets": {
+    "0": {
+      "min": 1110,
+      "max": 1121
+    }
+  },
+  "predictions": 0
+}

@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "model": "random_forest",
+  "test_rows": 9821,
+  "tolerance": 1e-10,
+  "metrics": {
+    "model": "random_forest",
+    "accuracy": 0.6877100091640362,
+    "precision_late": 0.7937547217325611,
+    "recall_late": 0.5837037037037037,
+    "f1_late": 0.6727136911749013,
+    "weighted_f1": 0.685623577618279,
+    "tn": 3602,
+    "fp": 819,
+    "fn": 2248,
+    "tp": 3152,
+    "roc_auc": 0.7258537535499763,
+    "pr_auc": 0.7959227587977564
+  }
+}

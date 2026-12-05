@@ -1,0 +1,59 @@
+{
+  "isStreaming": true,
+  "query_id": "3ed42e99-b16f-4874-b919-3405cda49d0b",
+  "checkpoint": "hdfs://namenode:9000/week7/week7-final-20261204/checkpoint",
+  "progress": [
+    {
+      "id": "3ed42e99-b16f-4874-b919-3405cda49d0b",
+      "runId": "f5d4f174-8b76-4296-823a-501d5ba5f9b8",
+      "name": null,
+      "timestamp": "2026-12-04T22:17:06.145Z",
+      "batchId": 2,
+      "numInputRows": 1000,
+      "inputRowsPerSecond": 0.0,
+      "processedRowsPerSecond": 10.13243087149038,
+      "durationMs": {
+        "addBatch": 40538,
+        "commitOffsets": 211,
+        "getBatch": 20,
+        "latestOffset": 53731,
+        "queryPlanning": 501,
+        "triggerExecution": 98692,
+        "walCommit": 2749
+      },
+      "stateOperators": [],
+      "sources": [
+        {
+          "description": "KafkaV2[Subscribe[supply_chain_events]]",
+          "startOffset": {
+            "supply_chain_events": {
+              "0": 110
+            }
+          },
+          "endOffset": {
+            "supply_chain_events": {
+              "0": 1110
+            }
+          },
+          "latestOffset": {
+            "supply_chain_events": {
+              "0": 1110
+            }
+          },
+          "numInputRows": 1000,
+          "inputRowsPerSecond": 0.0,
+          "processedRowsPerSecond": 10.13243087149038,
+          "metrics": {
+            "avgOffsetsBehindLatest": "0.0",
+            "maxOffsetsBehindLatest": "0",
+            "minOffsetsBehindLatest": "0"
+          }
+        }
+      ],
+      "sink": {
+        "description": "ForeachBatchSink",
+        "numOutputRows": -1
+      }
+    }
+  ]
+}

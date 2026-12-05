@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\sdour\Documents\global-supply-chain-week7-final\integration\run_acceptance.py", line 138, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "C:\Users\sdour\Documents\global-supply-chain-week7-final\integration\run_acceptance.py", line 78, in main
+    try:low,high=check.get_watermark_offsets(TopicPartition(TOPIC,0),timeout=15)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cimpl.KafkaException: KafkaError{code=NOT_LEADER_FOR_PARTITION,val=6,str="Failed to get watermark offsets: Broker: Not leader for partition"}

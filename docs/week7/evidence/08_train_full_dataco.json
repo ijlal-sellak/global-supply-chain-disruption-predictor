@@ -1,0 +1,13 @@
+{
+  "command": [
+    "powershell",
+    "-NoProfile",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-Command",
+    "while (-not (Test-Path 'docs/week7/evidence/07_start_services.json')) { Start-Sleep -Seconds 5 }; if ((Get-Content 'docs/week7/evidence/07_start_services.json' | ConvertFrom-Json).exit_code -ne 0) { throw 'Startup failed' }; & scripts/train_models.ps1 -Version week7-full-20261204"
+  ],
+  "started": "2026-12-04T15:09:59.479059+00:00",
+  "finished": "2026-12-04T15:12:15.682654+00:00",
+  "exit_code": 1
+}
