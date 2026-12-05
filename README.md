@@ -427,7 +427,7 @@ L'objectif : faire communiquer les quatre modules comme une seule chaîne logist
 
 <div align="center">
 
-** École des Sciences de l'Information — ESI Rabat**
+ École des Sciences de l'Information — ESI Rabat
 
 Big Data Plateformes & Big Data Analytics · Encadrante : Pr. El Ghali Btihal · 2026–2027
 
