@@ -4,7 +4,7 @@
 
 <div align="center">
 
-# 🚢 Global Supply Chain Disruption Predictor
+#  Global Supply Chain Disruption Predictor
 
 ### *Anticiper la perturbation avant qu'elle n'atteigne le quai.*
 
