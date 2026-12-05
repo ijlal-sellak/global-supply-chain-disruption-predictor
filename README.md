@@ -412,18 +412,6 @@ L'objectif : faire communiquer les quatre modules comme une seule chaîne logist
 |  [Documentation générale](docs/) |  [Rapports](reports/) |
 |  [Tests](tests/) |  [Livrables Week 6](docs/week6/) |
 
-<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
-
-##  Sécurité et bonnes pratiques
-
-> [!WARNING]
-> Ne jamais publier le fichier `.env`, ni aucun mot de passe ou clé d'accès.
-> Ne pas lancer `docker compose down -v` sans sauvegarde : cette commande supprime les volumes persistants.
-
-- Utiliser `.env.example` comme modèle de configuration
-- Préserver les volumes persistants
-- Développer dans des branches dédiées et vérifier avant d'intégrer dans `main`
-- Documenter les résultats **et** les limites des validations
 
 <p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
@@ -443,6 +431,6 @@ L'objectif : faire communiquer les quatre modules comme une seule chaîne logist
 
 Big Data Plateformes & Big Data Analytics · Encadrante : Pr. El Ghali Btihal · 2026–2027
 
-<sub>Fait avec ☕, Spark et beaucoup de conteneurs.</sub>
+<sub>Made with coffee, LOVE, Spark et beaucoup de conteneurs.</sub>
 
 </div>
