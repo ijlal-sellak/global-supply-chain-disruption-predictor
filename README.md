@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/assets/hero-banner.svg" alt="Global Supply Chain Disruption Predictor : porte-conteneurs, portique et camion au quai" width="100%">
+</p>
+
 <div align="center">
 
 # 🚢 Global Supply Chain Disruption Predictor
@@ -21,7 +25,7 @@
 
 </div>
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
 ## 🌍 La vision
 
@@ -31,10 +35,10 @@
 
 <table>
 <tr>
-<td align="center" width="25%">📡<br><b>Ingérer</b><br><sub>les événements logistiques en continu</sub></td>
-<td align="center" width="25%">⚙️<br><b>Traiter</b><br><sub>en batch et en streaming</sub></td>
-<td align="center" width="25%">🧠<br><b>Prédire</b><br><sub>les risques de retard</sub></td>
-<td align="center" width="25%">📊<br><b>Visualiser</b><br><sub>indicateurs et prédictions</sub></td>
+<td align="center" width="25%"><img src="docs/assets/icon-ingestion.svg" width="72" alt="Ingérer"><br><b>Ingérer</b><br><sub>les événements logistiques en continu</sub></td>
+<td align="center" width="25%"><img src="docs/assets/icon-gear.svg" width="72" alt="Traiter"><br><b>Traiter</b><br><sub>en batch et en streaming</sub></td>
+<td align="center" width="25%"><img src="docs/assets/icon-ml.svg" width="72" alt="Prédire"><br><b>Prédire</b><br><sub>les risques de retard</sub></td>
+<td align="center" width="25%"><img src="docs/assets/icon-chart.svg" width="72" alt="Visualiser"><br><b>Visualiser</b><br><sub>indicateurs et prédictions</sub></td>
 </tr>
 </table>
 
@@ -51,13 +55,17 @@
 | 📈 | Visualiser les indicateurs et les résultats prédictifs |
 | 🛡️ | Garantir la disponibilité et la résilience de l'infrastructure |
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
 ## 🧭 Architecture du pipeline
 
 ![Pipeline Big Data — Vue simplifiée](Pipeline%20Big%20Data%20_%20Vue%20simplifi%C3%A9e.png)
 
 ### Le voyage d'une commande, du dataset au dashboard
+
+<p align="center">
+  <img src="docs/assets/pipeline-route.svg" alt="Route du pipeline : DataCo, Kafka Producer, Kafka, Spark Streaming, HDFS, Spark Batch, Feature Engineering, Spark MLlib, PostgreSQL, Dashboard" width="100%">
+</p>
 
 ```mermaid
 flowchart LR
@@ -93,7 +101,7 @@ flowchart LR
 | 🐘 Persistance | PostgreSQL | Stockage des résultats |
 | 📊 Visualisation | Dashboard | Indicateurs et prédictions |
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
 ## 📦 Le dataset
 
@@ -107,7 +115,7 @@ Le projet exploite le **DataCo Supply Chain Dataset** : commandes, produits, cli
  Délais ────┘     Simulation des flux événementiels
 ```
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
 ## 🗂️ Structure du projet
 
@@ -132,7 +140,7 @@ global-supply-chain-disruption-predictor/
 └── README.md        Documentation principale
 ```
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
 ## 🛠️ Stack technique
 
@@ -147,7 +155,7 @@ global-supply-chain-disruption-predictor/
 | ![](https://img.shields.io/badge/-PowerShell-5391FE?logo=powershell&logoColor=white) | Automatisation et validation |
 | ![](https://img.shields.io/badge/-Git%20%26%20GitHub-181717?logo=github&logoColor=white) | Versionnement et collaboration |
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
 ## 👩‍✈️ L'équipage
 
@@ -155,16 +163,16 @@ Projet académique du module **Big Data Plateformes & Big Data Analytics**, **É
 
 <table>
 <tr>
-<td align="center" width="25%">🏗️<br><b>Ijlal Sellak</b><br><sub>Member 1</sub><br>Infrastructure &amp; Orchestration</td>
-<td align="center" width="25%">📡<br><b>Aya Sdour</b><br><sub>Member 2</sub><br>Data Ingestion &amp; Kafka</td>
-<td align="center" width="25%">⚡<br><b>Douae Oukaddi</b><br><sub>Member 3</sub><br>Spark Batch &amp; Streaming</td>
-<td align="center" width="25%">🧠<br><b>Kawtar El-bay</b><br><sub>Member 4</sub><br>Machine Learning &amp; Dashboard</td>
+<td align="center" width="25%"><img src="docs/assets/icon-infrastructure.svg" width="88" alt=""><br><b>Ijlal Sellak</b><br><sub>Member 1</sub><br>Infrastructure &amp; Orchestration</td>
+<td align="center" width="25%"><img src="docs/assets/icon-ingestion.svg" width="88" alt=""><br><b>Aya Sdour</b><br><sub>Member 2</sub><br>Data Ingestion &amp; Kafka</td>
+<td align="center" width="25%"><img src="docs/assets/icon-processing.svg" width="88" alt=""><br><b>Douae Oukaddi</b><br><sub>Member 3</sub><br>Spark Batch &amp; Streaming</td>
+<td align="center" width="25%"><img src="docs/assets/icon-ml.svg" width="88" alt=""><br><b>Kawtar El-bay</b><br><sub>Member 4</sub><br>Machine Learning &amp; Dashboard</td>
 </tr>
 </table>
 
 <p align="center"><b>Encadrante :</b> Pr. El Ghali Btihal</p>
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
 ## 🚦 Tableau de bord du projet
 
@@ -202,7 +210,7 @@ Projet académique du module **Big Data Plateformes & Big Data Analytics**, **É
 
 <sub>🟢 DONE : contribution individuelle terminée · 🔵 IN PROGRESS : travail collectif en cours · 🟡 À valider · ⚪ PENDING : tâche restante</sub>
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
 ## 🧩 Contributions
 
@@ -287,7 +295,7 @@ Projet académique du module **Big Data Plateformes & Big Data Analytics**, **É
 
 </details>
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
 ## 🏭 Infrastructure technique
 
@@ -321,7 +329,7 @@ flowchart TB
 
 ![Architecture de l'infrastructure](docs/week6/member1/figures/01_infrastructure_architecture.png)
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
 ## 🚀 Démarrage rapide
 
@@ -362,7 +370,7 @@ infra\scripts\stop.bat
 | Kafka externe | `localhost:9094` |
 | PostgreSQL | `127.0.0.1:5433` |
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
 ## 🔗 Intégration collective
 
@@ -383,7 +391,7 @@ L'objectif : faire communiquer les quatre modules comme une seule chaîne logist
 - [ ] Installation indépendante depuis un nouveau clone
 - [ ] Validation finale de la version v0.9
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
 ## 🗺️ Feuille de route
 
@@ -395,7 +403,7 @@ L'objectif : faire communiquer les quatre modules comme une seule chaîne logist
                                                                            PENDING           PENDING
 ```
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
 ## 📚 Documentation
 
@@ -404,7 +412,7 @@ L'objectif : faire communiquer les quatre modules comme une seule chaîne logist
 | 📚 [Documentation générale](docs/) | 📑 [Rapports](reports/) |
 | 🧪 [Tests](tests/) | 📦 [Livrables Week 6](docs/week6/) |
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
 ## 🔐 Sécurité et bonnes pratiques
 
@@ -417,7 +425,7 @@ L'objectif : faire communiquer les quatre modules comme une seule chaîne logist
 - Développer dans des branches dédiées et vérifier avant d'intégrer dans `main`
 - Documenter les résultats **et** les limites des validations
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
 ## 🔭 Perspectives
 
@@ -427,7 +435,7 @@ L'objectif : faire communiquer les quatre modules comme une seule chaîne logist
 - Valider les prédictions et les indicateurs métier
 - Préparer la démonstration finale
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
 <div align="center">
 
