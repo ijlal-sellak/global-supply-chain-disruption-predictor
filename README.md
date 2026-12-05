@@ -27,7 +27,7 @@
 
 <p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## 🌍 La vision
+##  La vision
 
 > Un porte-conteneurs bloqué, un entrepôt saturé, une commande qui part en retard : chaque perturbation laisse des traces dans les données **avant** de devenir visible.
 
@@ -42,7 +42,7 @@
 </tr>
 </table>
 
-### 🎯 Objectifs
+###  Objectifs
 
 | | Objectif |
 |---|---|
@@ -57,7 +57,7 @@
 
 <p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## 🧭 Architecture du pipeline
+##  Architecture du pipeline
 
 ![Pipeline Big Data — Vue simplifiée](Pipeline%20Big%20Data%20_%20Vue%20simplifi%C3%A9e.png)
 
@@ -69,16 +69,16 @@
 
 ```mermaid
 flowchart LR
-    A[(📦 DataCo Dataset)] --> B[🛫 Kafka Producer]
-    B --> C{{📡 Apache Kafka}}
-    C --> D[⚡ Spark Structured Streaming]
-    A --> E[(🗄️ Hadoop HDFS)]
-    E --> F[🧮 Spark Batch]
-    D --> G[🧪 Feature Engineering]
+    A[( DataCo Dataset)] --> B[🛫 Kafka Producer]
+    B --> C{{Apache Kafka}}
+    C --> D[ Spark Structured Streaming]
+    A --> E[( Hadoop HDFS)]
+    E --> F[ Spark Batch]
+    D --> G[ Feature Engineering]
     F --> G
-    G --> H[🧠 Spark MLlib]
-    H --> I[(🐘 PostgreSQL)]
-    I --> J[📊 Dashboard]
+    G --> H[ Spark MLlib]
+    H --> I[( PostgreSQL)]
+    I --> J[ Dashboard]
 
     classDef src fill:#0b2545,color:#fff,stroke:#e8702a;
     classDef proc fill:#e8702a,color:#fff,stroke:#0b2545;
@@ -92,18 +92,18 @@ flowchart LR
 
 | Couche | Technologie | Rôle |
 |---|---|---|
-| 🏗️ Infrastructure | Docker Compose | Orchestration des services |
-| 📡 Ingestion | Apache Kafka | Collecte des événements |
-| 🗄️ Stockage | Hadoop HDFS | Stockage distribué |
-| 🧮 Batch Processing | Spark SQL | Analyse historique |
-| ⚡ Stream Processing | Spark Structured Streaming | Traitement des flux |
-| 🧠 Machine Learning | Spark MLlib | Prédiction des risques |
-| 🐘 Persistance | PostgreSQL | Stockage des résultats |
-| 📊 Visualisation | Dashboard | Indicateurs et prédictions |
+|  Infrastructure | Docker Compose | Orchestration des services |
+|  Ingestion | Apache Kafka | Collecte des événements |
+|  Stockage | Hadoop HDFS | Stockage distribué |
+|  Batch Processing | Spark SQL | Analyse historique |
+|  Stream Processing | Spark Structured Streaming | Traitement des flux |
+|  Machine Learning | Spark MLlib | Prédiction des risques |
+|  Persistance | PostgreSQL | Stockage des résultats |
+|  Visualisation | Dashboard | Indicateurs et prédictions |
 
 <p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## 📦 Le dataset
+##  Le dataset
 
 Le projet exploite le **DataCo Supply Chain Dataset** : commandes, produits, clients, expéditions et délais de livraison.
 
@@ -117,23 +117,23 @@ Le projet exploite le **DataCo Supply Chain Dataset** : commandes, produits, cli
 
 <p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## 🗂️ Structure du projet
+##  Structure du projet
 
 ```text
 global-supply-chain-disruption-predictor/
 │
-├── 🏗️ infra/        Infrastructure et orchestration Docker
-├── 📡 ingestion/    Production et ingestion Kafka
-├── 🧮 batch/        Traitements Batch
-├── ⚡ streaming/    Traitements Streaming
-├── ✨ spark/        Composants Spark
-├── 🧠 ml/           Machine Learning
-├── 📊 dashboard/    Visualisation des résultats
-├── 🐘 db/           Persistance des données
-├── 🧾 sql/          Scripts SQL
-├── 🧪 tests/        Tests et validation
-├── 📑 reports/      Rapports et résultats
-├── 📚 docs/         Documentation et livrables
+├──  infra/        Infrastructure et orchestration Docker
+├──  ingestion/    Production et ingestion Kafka
+├──  batch/        Traitements Batch
+├──  streaming/    Traitements Streaming
+├──  spark/        Composants Spark
+├──  ml/           Machine Learning
+├──  dashboard/    Visualisation des résultats
+├──  db/           Persistance des données
+├──  sql/          Scripts SQL
+├──  tests/        Tests et validation
+├──  reports/      Rapports et résultats
+├──  docs/         Documentation et livrables
 │
 ├── .env.example     Configuration de référence
 ├── .gitignore       Exclusions Git
@@ -142,7 +142,7 @@ global-supply-chain-disruption-predictor/
 
 <p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## 🛠️ Stack technique
+##  Stack technique
 
 | Technologie | Utilisation |
 |---|---|
@@ -157,7 +157,7 @@ global-supply-chain-disruption-predictor/
 
 <p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## 👩‍✈️ L'équipage
+##  L'équipage
 
 Projet académique du module **Big Data Plateformes & Big Data Analytics**, **École des Sciences de l'Information (ESI), Rabat**.
 
@@ -174,20 +174,20 @@ Projet académique du module **Big Data Plateformes & Big Data Analytics**, **É
 
 <p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## 🚦 Tableau de bord du projet
+##  Tableau de bord du projet
 
 **Version cible :** `v0.9` · **Phase actuelle :** intégration, stabilisation et validation collective.
 
-> ℹ️ Chaque contribution est développée et documentée séparément avant son intégration. **DONE ne signifie pas** que le pipeline a déjà été validé de bout en bout.
+>  Chaque contribution est développée et documentée séparément avant son intégration. **DONE ne signifie pas** que le pipeline a déjà été validé de bout en bout.
 
 ### Par membre
 
 | Membre | Module | Individuel | Intégration |
 |---|---|:---:|:---:|
-| Ijlal Sellak | Infrastructure & Orchestration | 🟢 DONE | 🟡 À valider |
-| Aya Sdour | Data Ingestion & Kafka | 🟢 DONE | 🟡 À valider |
-| Douae Oukaddi | Spark Batch & Streaming | 🟢 DONE | 🟡 À valider |
-| Kawtar El-bay | Machine Learning & Dashboard | 🟢 DONE | 🟡 À valider |
+| Ijlal Sellak | Infrastructure & Orchestration | 🟢 DONE |🟢 DONE |
+| Aya Sdour | Data Ingestion & Kafka | 🟢 DONE | 🟢 DONE  |
+| Douae Oukaddi | Spark Batch & Streaming | 🟢 DONE | 🟢 DONE |
+| Kawtar El-bay | Machine Learning & Dashboard | 🟢 DONE | 🟢 DONE |
 
 ### Par composant
 
@@ -201,21 +201,21 @@ Projet académique du module **Big Data Plateformes & Big Data Analytics**, **É
 | Validation des événements | Member 2 | 🟢 DONE |
 | Traitements Batch | Member 3 | 🟢 DONE |
 | Traitements Streaming | Member 3 | 🟢 DONE |
-| Feature Engineering | Member 3 / Member 4 | 🟡 À valider collectivement |
+| Feature Engineering | Member 3 / Member 4 | 🟢 DONE |
 | Modèles de prédiction | Member 4 | 🟢 DONE |
 | Persistance des résultats | Member 4 | 🟢 DONE |
 | Dashboard analytique | Member 4 | 🟢 DONE |
-| Intégration de bout en bout | Tous | 🔵 IN PROGRESS |
-| Validation finale | Tous | ⚪ PENDING |
+| Intégration de bout en bout | Tous | 🟢 DONE |
+| Validation finale | Tous | 🟢 DONE |
 
 <sub>🟢 DONE : contribution individuelle terminée · 🔵 IN PROGRESS : travail collectif en cours · 🟡 À valider · ⚪ PENDING : tâche restante</sub>
 
 <p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## 🧩 Contributions
+##  Contributions
 
 <details>
-<summary><b>🏗️ Member 1 — Infrastructure & Orchestration · Ijlal Sellak</b></summary>
+<summary><b> Member 1 — Infrastructure & Orchestration · Ijlal Sellak</b></summary>
 
 <br>
 
@@ -238,7 +238,7 @@ Projet académique du module **Big Data Plateformes & Big Data Analytics**, **É
 | DataNodes actifs | **2** |
 | Spark Workers actifs | **2** |
 
-> ⚠️ La reproductibilité des arrêts contrôlés reste à confirmer.
+>  La reproductibilité des arrêts contrôlés reste à confirmer.
 
 📎 [Infrastructure](infra/) · [Documentation Week 6](docs/week6/member1/) · [Guide de déploiement](docs/week6/member1/deployment_guide.md) · [Rapport final](docs/week6/member1/final_report.md)
 
@@ -262,7 +262,7 @@ Projet académique du module **Big Data Plateformes & Big Data Analytics**, **É
 </details>
 
 <details>
-<summary><b>⚡ Member 3 — Spark Batch & Streaming · Douae Oukaddi</b></summary>
+<summary><b> Member 3 — Spark Batch & Streaming · Douae Oukaddi</b></summary>
 
 <br>
 
@@ -279,7 +279,7 @@ Projet académique du module **Big Data Plateformes & Big Data Analytics**, **É
 </details>
 
 <details>
-<summary><b>🧠 Member 4 — Machine Learning & Dashboard · Kawtar El-bay</b></summary>
+<summary><b> Member 4 — Machine Learning & Dashboard · Kawtar El-bay</b></summary>
 
 <br>
 
@@ -297,23 +297,23 @@ Projet académique du module **Big Data Plateformes & Big Data Analytics**, **É
 
 <p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## 🏭 Infrastructure technique
+##  Infrastructure technique
 
 Huit services Docker composent l'environnement local.
 
 ```mermaid
 flowchart TB
-    subgraph HDFS[🗄️ Hadoop HDFS]
+    subgraph HDFS[ Hadoop HDFS]
         NN[NameNode] --- DN1[DataNode 1]
         NN --- DN2[DataNode 2]
     end
-    subgraph SPARK[⚡ Apache Spark]
+    subgraph SPARK[ Apache Spark]
         SM[Spark Master] --- SW1[Worker 1]
         SM --- SW2[Worker 2]
     end
-    K{{📡 Kafka}} --> SPARK
+    K{{ Kafka}} --> SPARK
     HDFS <--> SPARK
-    SPARK --> PG[(🐘 PostgreSQL)]
+    SPARK --> PG[( PostgreSQL)]
 ```
 
 | Service | Fonction |
@@ -331,7 +331,7 @@ flowchart TB
 
 <p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## 🚀 Démarrage rapide
+##  Démarrage rapide
 
 **Prérequis :** Git · Docker Desktop · Docker Compose · Python · PowerShell
 
@@ -360,7 +360,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File infra\scripts\smoke_test.ps1
 infra\scripts\stop.bat
 ```
 
-### 🔌 Interfaces
+###  Interfaces
 
 | Service | Adresse |
 |---|---|
@@ -372,7 +372,7 @@ infra\scripts\stop.bat
 
 <p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## 🔗 Intégration collective
+##  Intégration collective
 
 L'objectif : faire communiquer les quatre modules comme une seule chaîne logistique de données.
 
@@ -393,7 +393,7 @@ L'objectif : faire communiquer les quatre modules comme une seule chaîne logist
 
 <p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## 🗺️ Feuille de route
+##  Feuille de route
 
 ```text
  Semaine 1        Dév. individuel     Semaine 6         Intégration       Validation        Livraison
@@ -405,16 +405,16 @@ L'objectif : faire communiquer les quatre modules comme une seule chaîne logist
 
 <p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## 📚 Documentation
+##  Documentation
 
 | | |
 |---|---|
-| 📚 [Documentation générale](docs/) | 📑 [Rapports](reports/) |
-| 🧪 [Tests](tests/) | 📦 [Livrables Week 6](docs/week6/) |
+|  [Documentation générale](docs/) |  [Rapports](reports/) |
+|  [Tests](tests/) |  [Livrables Week 6](docs/week6/) |
 
 <p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## 🔐 Sécurité et bonnes pratiques
+##  Sécurité et bonnes pratiques
 
 > [!WARNING]
 > Ne jamais publier le fichier `.env`, ni aucun mot de passe ou clé d'accès.
@@ -427,7 +427,7 @@ L'objectif : faire communiquer les quatre modules comme une seule chaîne logist
 
 <p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## 🔭 Perspectives
+##  Perspectives
 
 - Finaliser l'intégration des modules
 - Valider complètement le pipeline Big Data
@@ -439,7 +439,7 @@ L'objectif : faire communiquer les quatre modules comme une seule chaîne logist
 
 <div align="center">
 
-**🎓 École des Sciences de l'Information — ESI Rabat**
+** École des Sciences de l'Information — ESI Rabat**
 
 Big Data Plateformes & Big Data Analytics · Encadrante : Pr. El Ghali Btihal · 2026–2027
 
